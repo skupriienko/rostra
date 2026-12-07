@@ -1,0 +1,17 @@
+[package]
+name = "rostra_core"
+version = "0.1.0"
+edition = "2021"
+license = "Apache-2.0"
+description = "Pure Safe Rust core for Rostra bipolar Dung argumentation solver, turn rhetoric/fallacy auditor, and wire protocol compressor."
+
+[lib]
+name = "rostra_core"
+path = "src/lib.rs"
+crate-type = ["rlib"]
+
+[[bin]]
+name = "rostra-worker"
+path = "src/main.rs"
+
+[dependencies]
