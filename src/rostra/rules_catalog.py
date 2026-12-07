@@ -114,6 +114,14 @@ _ARENA_ALIASES: dict[str, str] = {
     "council": "group_deliberation",
     "group": "group_deliberation",
     "social": "group_deliberation",
+    "collaborative_review": "group_deliberation",
+    "review_team": "group_deliberation",
+    "roundtable": "group_deliberation",
+    "workshop": "group_deliberation",
+    "symposium": "group_deliberation",
+    "studio": "group_deliberation",
+    "war_room": "group_deliberation",
+    "colloquium": "group_deliberation",
     "subagent_protocol": "subagent_protocol",
     "subagent": "subagent_protocol",
     "protocol": "subagent_protocol",
@@ -191,7 +199,6 @@ class DisputeRule:
     author: str
     source_work: str
     title: str
-    title_uk: str
     principle: str
     tactical_move: str
     counter_move: str
@@ -210,7 +217,6 @@ class DisputeRule:
             "author": self.author,
             "source_work": self.source_work,
             "title": self.title,
-            "title_uk": self.title_uk,
             "principle": self.principle,
             "tactical_move": self.tactical_move,
             "counter_move": self.counter_move,
@@ -237,7 +243,6 @@ def _build_rules() -> tuple[DisputeRule, ...]:
                 author=str(raw["author"]),
                 source_work=str(raw["source_work"]),
                 title=str(raw["title"]),
-                title_uk=str(raw["title_uk"]),
                 principle=str(raw["principle"]),
                 tactical_move=str(raw["tactical_move"]),
                 counter_move=str(raw["counter_move"]),
@@ -307,7 +312,6 @@ def _score_rule(rule: DisputeRule, phrase: str, tokens: list[str]) -> int:
         return 1000
 
     title_l = rule.title.lower()
-    title_uk_l = rule.title_uk.lower()
     author_l = rule.author.lower()
     source_l = rule.source_work.lower()
     tags_l = " ".join(rule.tags).lower()
@@ -317,7 +321,7 @@ def _score_rule(rule: DisputeRule, phrase: str, tokens: list[str]) -> int:
     ).lower()
 
     score = 0
-    if phrase in title_l or phrase in title_uk_l or phrase in author_l:
+    if phrase in title_l or phrase in author_l:
         score += 40
     elif phrase in source_l or phrase in tags_l:
         score += 25
@@ -330,7 +334,7 @@ def _score_rule(rule: DisputeRule, phrase: str, tokens: list[str]) -> int:
         if tok == rule_id_l or tok in rule_id_l:
             score += 30
             tok_hit = True
-        if tok in title_l or tok in title_uk_l:
+        if tok in title_l:
             score += 12
             tok_hit = True
         if tok in author_l or tok in source_l:
@@ -351,7 +355,7 @@ def _score_rule(rule: DisputeRule, phrase: str, tokens: list[str]) -> int:
 
 
 def search_rules(query: str, limit: int = 15) -> list[DisputeRule]:
-    """Search rules by keyword, author, Ukrainian/English title, or invariant."""
+    """Search rules by keyword, author, title, or invariant."""
     if limit <= 0:
         return []
     cleaned = query.strip().lower()
@@ -381,7 +385,6 @@ def _format_counter_move(fallacy_code: str, rule: DisputeRule) -> dict[str, Any]
         "kind": rule.kind,
         "author": rule.author,
         "title": rule.title,
-        "title_uk": rule.title_uk,
         "counter_move": rule.counter_move,
         "tactical_move": rule.tactical_move,
         "wire_invariant": rule.wire_invariant,

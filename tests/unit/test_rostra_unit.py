@@ -2,8 +2,13 @@
 
 from __future__ import annotations
 
+import json
+import re
+from pathlib import Path
+
 import pytest
 
+import rostra
 from rostra.arenas import (
     audit_turn_with_comm_mechanics,
     check_no_coercion,
@@ -117,22 +122,21 @@ def test_catalog_all_kinds_partition_164_rules() -> None:
     assert total == 164
 
 
-def test_catalog_bilingual_titles_and_counter_moves_non_empty() -> None:
-    """Every rule has non-empty `counter_move`, EN `title`, UK `title_uk`, and valid `to_dict()`."""
+def test_catalog_titles_and_counter_moves_non_empty() -> None:
+    """Every rule has non-empty EN `title`, `counter_move`, and valid `to_dict()` without `title_uk`."""
     for rule in DISPUTE_RULES:
         assert rule.title.strip(), f"Missing EN title on {rule.rule_id}"
-        assert rule.title_uk.strip(), f"Missing UK title on {rule.rule_id}"
         assert rule.counter_move.strip(), f"Missing counter_move on {rule.rule_id}"
         as_dict = rule.to_dict()
         assert as_dict["rule_id"] == rule.rule_id
         assert as_dict["title"] == rule.title
-        assert as_dict["title_uk"] == rule.title_uk
+        assert "title_uk" not in as_dict
         assert as_dict["counter_move"] == rule.counter_move
         assert as_dict["kind"] == rule.kind
 
 
 def test_get_rule_and_search_rules() -> None:
-    """`get_rule` and `search_rules` resolve IDs, EN/UK titles, and edge cases."""
+    """`get_rule` and `search_rules` resolve IDs, English titles/principles, and edge cases."""
     rule = get_rule(" comm-001 ")
     assert rule is not None
     assert rule.rule_id == "COMM-001"
@@ -143,9 +147,9 @@ def test_get_rule_and_search_rules() -> None:
     by_id = search_rules("COMM-007", limit=5)
     assert by_id[0].rule_id == "COMM-007"
 
-    by_uk = search_rules("Аксіома", limit=10)
-    assert len(by_uk) > 0
-    assert any("Аксіома" in r.title_uk or "аксіом" in r.title_uk.lower() for r in by_uk)
+    by_en = search_rules("Axiom", limit=10)
+    assert len(by_en) > 0
+    assert any("axiom" in r.title.lower() or r.kind == "axiom" for r in by_en)
 
     assert search_rules("anything", limit=0) == []
     assert len(search_rules("   ", limit=7)) == 7
@@ -541,9 +545,11 @@ def test_check_no_coercion() -> None:
     assert "you have no choice" in coercive_en["coercion_matches"]
     assert coercive_en["rule_ids"] == ["COMM-003", "COMM-031", "COMM-048"]
 
-    coercive_uk = check_no_coercion("Це ультиматум: виконуйте без обговорень.")
-    assert coercive_uk["coercion_flag"] is True
-    assert "ультиматум" in coercive_uk["coercion_matches"]
+    coercive_ultimatum = check_no_coercion(
+        "This is a non-negotiable ultimatum: comply or face consequences."
+    )
+    assert coercive_ultimatum["coercion_flag"] is True
+    assert "ultimatum" in coercive_ultimatum["coercion_matches"]
 
 
 def test_verify_recap_receipt() -> None:
@@ -659,3 +665,179 @@ def test_check_semantic_alignment_and_combined_audit() -> None:
     )
     assert missing_recap_optional["passed"] is True
     assert missing_recap_optional["recap_verified"] is False
+
+
+# ---------------------------------------------------------------------------
+# 4. English-only repo hygiene, provenance, and CollaborativeReviewTeam
+# ---------------------------------------------------------------------------
+
+
+def test_zero_cyrillic_codepoints_across_repo() -> None:
+    """Every .py, .rs, .toml, and .md file in oss/rostra contains zero Cyrillic codepoints."""
+    repo_root = Path(__file__).resolve().parents[2]
+    skip_dirs = {
+        ".git",
+        ".venv",
+        "target",
+        "__pycache__",
+        ".pytest_cache",
+        ".mypy_cache",
+        ".hypothesis",
+        "build",
+        "dist",
+    }
+    cyrillic_re = re.compile(r"[\u0400-\u04ff]")
+    offenders: list[str] = []
+    checked = 0
+    for path in repo_root.rglob("*"):
+        if not path.is_file():
+            continue
+        if any(part in skip_dirs for part in path.parts):
+            continue
+        if path.suffix not in {".py", ".rs", ".toml", ".md"}:
+            continue
+        checked += 1
+        text = path.read_text(encoding="utf-8")
+        match = cyrillic_re.search(text)
+        if match is not None:
+            offenders.append(f"{path.relative_to(repo_root)}@{match.start()}")
+    assert checked > 0
+    assert offenders == [], f"Cyrillic codepoints found: {offenders}"
+
+
+def test_catalog_author_provenance_and_english_normalization() -> None:
+    """Verify no Nepryakhin/if-ran/Cyrillic entries exist and canonical authors are present."""
+    cyrillic_re = re.compile(r"[\u0400-\u04ff]")
+    authors: set[str] = set()
+    for rule in DISPUTE_RULES:
+        authors.add(rule.author)
+        serialized = json.dumps(rule.to_dict(), ensure_ascii=False)
+        lowered = serialized.lower()
+        assert cyrillic_re.search(serialized) is None, f"Cyrillic found in {rule.rule_id}"
+        assert "nepryakhin" not in lowered, f"Forbidden author token in {rule.rule_id}"
+        assert "nepriakhin" not in lowered, f"Forbidden author token in {rule.rule_id}"
+        assert "if-ran" not in lowered, f"Forbidden token in {rule.rule_id}"
+        assert "\u0440\u0430\u043d" not in lowered, f"Forbidden Cyrillic acronym in {rule.rule_id}"
+
+    expected_authors = {
+        "Sergey Povarnin",
+        "Anatoly Koni",
+        "Pyotr Sergeich (P. S. Porokhovshchikov)",
+        "Fyodor Plevako",
+        "Wlodzimierz Spasowicz",
+    }
+    assert expected_authors <= authors
+
+    comm_036 = get_rule("COMM-036")
+    assert comm_036 is not None
+    assert comm_036.author == "Scott E. Page"
+
+
+def test_collaborative_review_team_media_kinds_disciplines_and_exports() -> None:
+    """CollaborativeReviewTeam supports all media categories, target kinds, custom disciplines, and exports."""
+    assert rostra.__version__ == "1.1.0"
+    expected_exports = {
+        "CollaborativeMediumProfile",
+        "CollaborativeReviewTeam",
+        "DisciplineMember",
+        "MEDIUM_CATEGORIES",
+        "REVIEW_MEDIA",
+        "TARGET_KINDS",
+        "build_review_team_charter",
+        "compose_discipline_team",
+        "infer_target_kind",
+        "render_collaborative_review_markdown",
+        "resolve_medium_profile",
+        "run_collaborative_review",
+    }
+    assert expected_exports <= set(rostra.__all__)
+
+    # All 4 medium categories via presets + custom media
+    assert set(rostra.MEDIUM_CATEGORIES) == {"medium", "collaborative_tool", "arena", "place"}
+    assert rostra.resolve_medium_profile("forum").category == "medium"
+    assert rostra.resolve_medium_profile("workshop").category == "collaborative_tool"
+    assert rostra.resolve_medium_profile("tribunal").category == "arena"
+    assert rostra.resolve_medium_profile("roundtable").category == "place"
+
+    custom_tool = rostra.resolve_medium_profile("Miro Co-Design Board")
+    assert custom_tool.category == "collaborative_tool"
+    custom_arena = rostra.resolve_medium_profile("Architecture Crucible")
+    assert custom_arena.category == "arena"
+    custom_place = rostra.resolve_medium_profile("Launch Control Room")
+    assert custom_place.category == "place"
+    custom_medium = rostra.resolve_medium_profile("Slack RFC Thread")
+    assert custom_medium.category == "medium"
+    forced_type = rostra.resolve_medium_profile("roundtable", medium_type="arena")
+    assert forced_type.category == "arena"
+
+    # All target kinds (inferred + explicit)
+    assert rostra.TARGET_KINDS == ("tool", "topic", "goal", "any")
+    assert rostra.infer_target_kind("Harden REST API Gateway CLI") == "tool"
+    assert rostra.infer_target_kind("Empirical methodology for AI governance debate") == "topic"
+    assert rostra.infer_target_kind("Achieve Q3 zero-downtime migration milestone") == "goal"
+    assert rostra.infer_target_kind("Aurora Borealis") == "any"
+    assert rostra.infer_target_kind("Anything", target_kind="goal") == "goal"
+
+    # Custom disciplines (validation + string/dict normalization)
+    with pytest.raises(ValueError, match="between 2 and 12"):
+        rostra.compose_discipline_team("API Gate", disciplines=["OnlyOne"])
+
+    custom_specs = [
+        "Cryptography",
+        {
+            "discipline": "Reliability",
+            "name": "SRE Lead",
+            "weight": 2.0,
+            "score": 8.4,
+            "strengths": ["Deterministic circuit breakers"],
+            "risks": ["Missing regional failover drill"],
+            "recommendations": ["Schedule monthly failover chaos drill"],
+        },
+        {
+            "discipline": "Product UX",
+            "score": 7.6,
+            "recommendations": ["Document error recovery steps"],
+        },
+    ]
+    team = rostra.compose_discipline_team("API Gate", disciplines=custom_specs)
+    assert len(team) == 3
+    assert sum(m.default_weight for m in team) == pytest.approx(1.0, abs=1e-3)
+
+    # Charter / become mode
+    charter = rostra.build_review_team_charter(
+        "API Gate",
+        medium="Miro Co-Design Board",
+        target_kind="tool",
+        disciplines=custom_specs,
+        brief="Zero-downtime release",
+        aspects=("auth", "telemetry"),
+    )
+    assert "Miro Co-Design Board" in charter["identity"]
+    assert len(charter["subagent_prompts"]) == 3
+
+    charter_res = rostra.run_collaborative_review(
+        "API Gate",
+        medium="workshop",
+        disciplines=custom_specs,
+        mode="charter",
+    )
+    assert charter_res["ok"] is True
+    assert charter_res["status"] == "CHARTER_READY"
+    charter_md = rostra.render_collaborative_review_markdown(charter_res, mode="charter")
+    assert "# Collaborative Review Team Charter: API Gate" in charter_md
+
+    # Run-only mode without charter
+    run_res = rostra.CollaborativeReviewTeam().run(
+        "API Gate",
+        medium="tribunal",
+        target_kind="tool",
+        disciplines=custom_specs,
+        mode="run",
+        include_charter=False,
+    )
+    assert run_res["ok"] is True
+    assert run_res["charter"] is None
+    assert len(run_res["disciplinary_assessments"]) == 3
+    full_md = rostra.render_collaborative_review_markdown(run_res, mode="run")
+    assert "# Collaborative Multi-Discipline Review: API Gate" in full_md
+    assert "## Prioritized Action Plan" in full_md

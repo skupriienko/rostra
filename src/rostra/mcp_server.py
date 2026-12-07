@@ -1,4 +1,4 @@
-"""Zero-dependency 8-tool Stdio JSON-RPC 2.0 MCP server for rostra."""
+"""Zero-dependency 9-tool Stdio JSON-RPC 2.0 MCP server for rostra."""
 
 from __future__ import annotations
 
@@ -13,6 +13,7 @@ from .arenas import (
     run_redteam_crucible,
 )
 from .bridges import compose_wire_compression
+from .review_team import render_collaborative_review_markdown, run_collaborative_review
 from .rules_catalog import (
     catalog_summary,
     get_rule,
@@ -25,7 +26,7 @@ from .rust_core import benchmark_backends, solve_dung_raw
 SUPPORTED_PROTOCOL_VERSIONS = ("2026-07-28", "2025-11-25", "2024-11-05")
 MAX_STDIN_LINE_BYTES = 4_194_304
 SERVER_NAME = "rostra-mcp"
-SERVER_VERSION = "1.0.0"
+SERVER_VERSION = "1.1.0"
 
 MCP_TOOLS: tuple[dict[str, Any], ...] = (
     {
@@ -153,6 +154,42 @@ MCP_TOOLS: tuple[dict[str, Any], ...] = (
             "properties": {"iterations": {"type": "integer", "default": 200}},
         },
     },
+    {
+        "name": "rostra_collaborative_review",
+        "description": (
+            "Compose and run a CollaborativeReviewTeam across any medium, collaborative tool, "
+            "arena, or place (charter/become, full 4-stage review, or both) for any tool, topic, or goal."
+        ),
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "target": {"type": "string"},
+                "medium": {"type": "string", "default": "roundtable"},
+                "medium_type": {
+                    "type": "string",
+                    "enum": ["auto", "medium", "collaborative_tool", "arena", "place"],
+                    "default": "auto",
+                },
+                "target_kind": {
+                    "type": "string",
+                    "enum": ["auto", "tool", "topic", "goal", "any"],
+                    "default": "auto",
+                },
+                "disciplines": {"type": "array"},
+                "brief": {"type": "string", "default": ""},
+                "aspects": {"type": "array"},
+                "mode": {
+                    "type": "string",
+                    "enum": ["both", "run", "charter"],
+                    "default": "both",
+                },
+                "semantics": {"type": "string", "default": "grounded"},
+                "include_charter": {"type": "boolean", "default": True},
+                "markdown": {"type": "boolean", "default": False},
+            },
+            "required": ["target"],
+        },
+    },
 )
 
 
@@ -259,6 +296,23 @@ def handle_tool_call(name: str, args: dict[str, Any]) -> dict[str, Any]:
         )
     if name == "rostra_benchmark":
         return benchmark_backends(iterations=int(args.get("iterations", 200)))
+    if name == "rostra_collaborative_review":
+        mode = str(args.get("mode", "both"))
+        res = run_collaborative_review(
+            str(args["target"]),
+            medium=str(args.get("medium", "roundtable")),
+            medium_type=str(args.get("medium_type", "auto")),
+            target_kind=str(args.get("target_kind", "auto")),
+            disciplines=args.get("disciplines"),
+            brief=str(args.get("brief", "")),
+            aspects=args.get("aspects") or (),
+            mode=mode,
+            semantics=str(args.get("semantics", "grounded")),
+            include_charter=bool(args.get("include_charter", True)),
+        )
+        if args.get("markdown"):
+            res["markdown"] = render_collaborative_review_markdown(res, mode=mode)
+        return res
     raise KeyError(f"Unknown tool: {name}")
 
 

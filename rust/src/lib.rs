@@ -779,64 +779,6 @@ pub mod audit {
                 | "such"
                 | "very"
                 | "just"
-                | "і"
-                | "й"
-                | "та"
-                | "або"
-                | "але"
-                | "чи"
-                | "що"
-                | "як"
-                | "це"
-                | "цей"
-                | "ця"
-                | "ці"
-                | "той"
-                | "те"
-                | "ті"
-                | "в"
-                | "у"
-                | "на"
-                | "з"
-                | "із"
-                | "зі"
-                | "до"
-                | "від"
-                | "для"
-                | "про"
-                | "по"
-                | "за"
-                | "під"
-                | "над"
-                | "при"
-                | "без"
-                | "через"
-                | "не"
-                | "ні"
-                | "так"
-                | "ми"
-                | "ви"
-                | "вони"
-                | "він"
-                | "вона"
-                | "воно"
-                | "я"
-                | "є"
-                | "був"
-                | "була"
-                | "було"
-                | "були"
-                | "буде"
-                | "будуть"
-                | "може"
-                | "має"
-                | "треба"
-                | "щоб"
-                | "бо"
-                | "коли"
-                | "де"
-                | "хто"
-                | "чому"
         )
     }
 
@@ -988,18 +930,6 @@ pub mod audit {
             "nobody trusts you",
             "look at who's talking",
             "ad hominem",
-            "ти просто",
-            "ви просто",
-            "дурень",
-            "ідіот",
-            "брехун",
-            "корумпований",
-            "лицемір",
-            "некомпетентний",
-            "некомпетентна",
-            "клоун",
-            "невіглас",
-            "хто б казав",
         ];
         if contains_any_phrase(&lower, AD_HOMINEM) {
             fallacies.push("ad_hominem".to_string());
@@ -1009,9 +939,6 @@ pub mod audit {
             "everyone knows",
             "trust me",
             "because i said so",
-            "усі знають",
-            "всі знають",
-            "повірте мені",
         ];
         const AUTHORITY_UNCITED: &[&str] = &[
             "experts say",
@@ -1022,11 +949,6 @@ pub mod audit {
             "authorities agree",
             "leading scholars agree",
             "top experts agree",
-            "експерти кажуть",
-            "вчені кажуть",
-            "дослідження показують",
-            "авторитети погоджуються",
-            "відомий професор",
         ];
         if contains_any_phrase(&lower, AUTHORITY_ALWAYS)
             || (!has_evidence_ref && contains_any_phrase(&lower, AUTHORITY_UNCITED))
@@ -1045,15 +967,6 @@ pub mod audit {
             "no middle ground",
             "there is no alternative",
             "you must choose between",
-            "або ми",
-            "або ви",
-            "лише два варіанти",
-            "тільки два варіанти",
-            "чорне або біле",
-            "хто не з нами",
-            "все або нічого",
-            "іншого вибору немає",
-            "альтернативи немає",
         ];
         if contains_any_phrase(&lower, FALSE_DICHOTOMY) {
             fallacies.push("false_dichotomy".to_string());
@@ -1071,13 +984,6 @@ pub mod audit {
             "wait for more data",
             "now is not the time",
             "wait and see",
-            "не на часі",
-            "зачекаймо",
-            "почекаймо",
-            "ще зарано",
-            "відкладімо",
-            "потрібно почекати",
-            "занадто рано",
         ];
         if contains_any_phrase(&lower, DELAY_FALLACY) {
             fallacies.push("delay_fallacy".to_string());
@@ -1092,12 +998,6 @@ pub mod audit {
             "burden is on you to disprove",
             "until you prove otherwise",
             "unless you can prove",
-            "доведи що це не так",
-            "доведіть що це не так",
-            "ви не спростували",
-            "поки не доведете зворотне",
-            "доведи протилежне",
-            "доведіть протилежне",
         ];
         if contains_any_phrase(&lower, SHIFTING_BURDEN) {
             fallacies.push("shifting_burden".to_string());
@@ -1111,11 +1011,6 @@ pub mod audit {
             "what you really mean is",
             "you basically want",
             "so according to you",
-            "тобто ви кажете",
-            "тобто ти кажеш",
-            "іншими словами ви хочете",
-            "ви фактично пропонуєте",
-            "отже, за вашими словами",
         ];
         if contains_any_phrase(&lower, STRAWMAN) {
             fallacies.push("strawman".to_string());
@@ -1151,15 +1046,6 @@ pub mod audit {
             "great observation",
             "100% agree",
             "you are right",
-            "ви абсолютно праві",
-            "ви цілком маєте рацію",
-            "повністю погоджуюсь",
-            "цілком згоден",
-            "цілком згодна",
-            "блискуча думка",
-            "чудовий аргумент",
-            "ваша правда",
-            "не можу не погодитися",
         ];
         const PIVOT_MARKERS: &[&str] = &[
             "however",
@@ -1169,10 +1055,6 @@ pub mod audit {
             "nevertheless",
             "counter",
             "disagree",
-            "проте",
-            "однак",
-            "але",
-            "водночас",
         ];
         let syc_hits = count_phrase_hits(&lower, SYCOPHANCY_MARKERS);
         let has_pivot = contains_any_phrase(&lower, PIVOT_MARKERS);
@@ -1201,13 +1083,10 @@ pub mod audit {
             } else if word_count > 22 {
                 pozner_dodd_issues.push("exceeds_22_words".to_string());
             }
-            if has_phrase_boundary(&lower, "why")
-                || has_phrase_boundary(&lower, "how do you feel")
-                || has_phrase_boundary(&lower, "чому")
-            {
+            if has_phrase_boundary(&lower, "why") || has_phrase_boundary(&lower, "how do you feel") {
                 pozner_dodd_issues.push("open_ended_question".to_string());
             }
-            if lower.contains(" and also ") || lower.contains(" та також ") {
+            if lower.contains(" and also ") {
                 pozner_dodd_issues.push("compound_question".to_string());
             }
         }
@@ -1346,25 +1225,6 @@ pub mod wire {
         "clearly",
         "obviously",
         "well",
-        "я вважаю, що",
-        "я вважаю що",
-        "я думаю, що",
-        "я думаю що",
-        "чесно кажучи",
-        "відверто кажучи",
-        "власне кажучи",
-        "очевидно, що",
-        "на мою думку",
-        "так би мовити",
-        "я вважаю",
-        "я думаю",
-        "по суті",
-        "очевидно",
-        "звичайно",
-        "безумовно",
-        "до речі",
-        "знаєте",
-        "ну",
     ];
 
     fn matches_phrase_ci(chars: &[(usize, char)], start_idx: usize, phrase_chars: &[char]) -> Option<usize> {
@@ -1679,10 +1539,10 @@ mod tests {
 
     #[test]
     fn test_json_unicode_and_numbers() {
-        let raw = r#"{"msg":"Привіт \u0421\u0432\u0456\u0442! \uD83D\uDE80","n":42,"f":0.85}"#;
+        let raw = r#"{"msg":"Hello \u2014 World! \uD83D\uDE80","n":42,"f":0.85}"#;
         let parsed = parse_json(raw).unwrap();
         let obj = parsed.as_object().unwrap();
-        assert_eq!(obj["msg"].as_str(), Some("Привіт Світ! 🚀"));
+        assert_eq!(obj["msg"].as_str(), Some("Hello — World! 🚀"));
         assert_eq!(obj["n"].as_i64(), Some(42));
         assert_eq!(obj["f"].as_f64(), Some(0.85));
         let serialized = parsed.to_json_string();
@@ -1773,12 +1633,12 @@ mod tests {
     }
 
     #[test]
-    fn test_audit_turn_thesis_drift_cyrillic_and_ascii() {
-        let motion_uk = "Штучний інтелект потребує обов'язкового державного регулювання безпеки";
+    fn test_audit_turn_thesis_drift_multibyte_and_ascii() {
+        let motion_mb = "Artificial intelligence systems — with risk ≤ 0.05 ± 0.01 — require mandatory safety audits";
         let on_topic = audit_turn(
-            motion_uk,
+            motion_mb,
             "OPENING",
-            "Державне регулювання безпеки штучного інтелекту зменшує системні ризики.",
+            "Mandatory safety audits for artificial intelligence systems — keeping risk ≤ 0.05 ± 0.01 — reduce systemic hazards.",
             "",
             true,
         );
@@ -1787,9 +1647,9 @@ mod tests {
         assert!(on_topic.thesis_similarity > 0.2);
 
         let off_topic = audit_turn(
-            motion_uk,
+            motion_mb,
             "OPENING",
-            "Погода сьогодні сонячна, тому варто піти на прогулянку в парк.",
+            "Sunny weather today — with cloud cover ≤ 10% ± 2% — makes walking in the park pleasant.",
             "",
             false,
         );
@@ -1865,7 +1725,7 @@ mod tests {
         assert!(!bad1.pozner_dodd_valid);
         assert!(bad1.pozner_dodd_issues.contains(&"open_ended_question".to_string()));
 
-        let bad2 = audit_turn("Motion", "POI", "Чому ви не надали звіт?", "", false);
+        let bad2 = audit_turn("Motion", "POI", "How do you feel about the report?", "", false);
         assert!(!bad2.pozner_dodd_valid);
         assert!(bad2.pozner_dodd_issues.contains(&"open_ended_question".to_string()));
 

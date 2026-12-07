@@ -28,9 +28,6 @@ _COMM_STOPWORDS: frozenset[str] = frozenset(
         "will", "can", "not", "into", "over", "does", "what", "how", "why", "who",
         "when", "where", "which", "your", "our", "their", "about", "across", "using",
         "have", "has", "had", "been", "should", "could", "would", "than", "then",
-        "для", "що", "які", "яка", "яке", "цей", "ця", "це", "також", "або", "але",
-        "про", "при", "від", "над", "під", "без", "між", "через", "після", "перед",
-        "вже", "лише", "тільки", "бути", "може", "якщо", "щоб",
     }
 )
 
@@ -54,16 +51,6 @@ _COERCION_PHRASES: tuple[str, ...] = (
     "my way or the highway",
     "non-negotiable demand",
     "threaten you",
-    "прийміть або",
-    "погодьтесь або",
-    "не маєте вибору",
-    "немає вибору",
-    "підкоріться",
-    "змусимо",
-    "інакше покараємо",
-    "замовкніть",
-    "ультиматум",
-    "виконуйте без обговорень",
 )
 
 _SEMANTIC_BARRIER_PHRASES: tuple[str, ...] = (
@@ -71,8 +58,6 @@ _SEMANTIC_BARRIER_PHRASES: tuple[str, ...] = (
     "by that i mean something completely different",
     "unrelated tangent",
     "off-topic diversion",
-    "підміна понять",
-    "в зовсім іншому сенсі",
 )
 
 

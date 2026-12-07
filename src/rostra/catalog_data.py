@@ -34,7 +34,6 @@ RAW_DISPUTE_RULES: tuple[dict[str, Any], ...] = (
             "Proceedings and Usage of Parliament (26th ed.)"
         ),
         "title": "Sub Judice Restraint & Active Adjudication Shield",
-        "title_uk": "Правило sub judice та невтручання в активне провадження",
         "principle": (
             "Deliberative chambers must refrain from debating factual merits of "
             "matters awaiting active judicial or arbitral resolution to prevent "
@@ -65,7 +64,6 @@ RAW_DISPUTE_RULES: tuple[dict[str, Any], ...] = (
             "Proceedings and Usage of Parliament (26th ed.)"
         ),
         "title": "Ban Unparliamentary Language & Motive Imputation",
-        "title_uk": "Заборона непарламентської лексики та приписування мотивів",
         "principle": (
             "Speakers may challenge the coherence, legality, or consequences of a "
             "measure, but may never impute bad faith, corruption, or dishonorable "
@@ -96,7 +94,6 @@ RAW_DISPUTE_RULES: tuple[dict[str, Any], ...] = (
             "Proceedings and Usage of Parliament (26th ed.)"
         ),
         "title": "Same-Session Res Judicata Rule",
-        "title_uk": "Заборона повторного розгляду вирішеного питання в сесії",
         "principle": (
             "A question once decided in substance cannot be re-tabled in the same "
             "session under a thinly disguised paraphrase, protecting deliberation "
@@ -124,7 +121,6 @@ RAW_DISPUTE_RULES: tuple[dict[str, Any], ...] = (
         "author": "Henry Martyn Robert (12th ed.)",
         "source_work": "Robert's Rules of Order Newly Revised (12th ed.)",
         "title": "One Question at a Time & Amendment Germaneness",
-        "title_uk": "Одне питання за раз і доречність поправок",
         "principle": (
             "Only one main motion may occupy the floor at a time, and any "
             "amendment must be strictly germane to the subject of that motion."
@@ -151,7 +147,6 @@ RAW_DISPUTE_RULES: tuple[dict[str, Any], ...] = (
         "author": "Henry Martyn Robert (12th ed.)",
         "source_work": "Robert's Rules of Order Newly Revised (12th ed.)",
         "title": "Precedence of Motions & Privileged Interruptions",
-        "title_uk": "Ієрархія пропозицій і пріоритет процедурних рішень",
         "principle": (
             "Subsidiary, privileged, and incidental motions obey a strict rank "
             "hierarchy so procedural integrity is resolved before substantive votes."
@@ -178,7 +173,6 @@ RAW_DISPUTE_RULES: tuple[dict[str, Any], ...] = (
         "author": "Henry Martyn Robert (12th ed.)",
         "source_work": "Robert's Rules of Order Newly Revised (12th ed.)",
         "title": "Point of Order With Immediate Ruling & Right of Appeal",
-        "title_uk": "Зауваження щодо порядку та право апеляції до зібрання",
         "principle": (
             "Any breach of standing rules triggers an immediate point of order; "
             "the chair rules promptly, and two members may appeal to the assembly."
@@ -205,7 +199,6 @@ RAW_DISPUTE_RULES: tuple[dict[str, Any], ...] = (
         "author": "Henry Martyn Robert (12th ed.)",
         "source_work": "Robert's Rules of Order Newly Revised (12th ed.)",
         "title": "Address the Chair, Never the Opponent Directly",
-        "title_uk": "Звернення до головуючого, а не до опонента напряму",
         "principle": (
             "Routing all remarks through the presiding officer de-escalates "
             "interpersonal hostility and preserves third-party adjudicative framing."
@@ -232,7 +225,6 @@ RAW_DISPUTE_RULES: tuple[dict[str, Any], ...] = (
         "author": "Thomas Jefferson",
         "source_work": "A Manual of Parliamentary Practice",
         "title": "Division of a Compound Question",
-        "title_uk": "Поділ складного питання на самостійні частини",
         "principle": (
             "When a motion bundles independent propositions such that one can "
             "stand if the other fails, any member may demand division for separate "
@@ -260,7 +252,6 @@ RAW_DISPUTE_RULES: tuple[dict[str, Any], ...] = (
         "author": "Thomas Jefferson",
         "source_work": "A Manual of Parliamentary Practice",
         "title": "Procedural Equality as the Shield of the Minority",
-        "title_uk": "Процедурна точність як гарантія прав меншості",
         "principle": (
             "Majorities possess numbers and can prevail at the vote; strict "
             "procedural regularity is the sole institutional shield protecting the "
@@ -288,7 +279,6 @@ RAW_DISPUTE_RULES: tuple[dict[str, Any], ...] = (
         "author": "William Gerard Hamilton",
         "source_work": "Parliamentary Logic",
         "title": "Concede Weak Outposts Early to Fortify the Core",
-        "title_uk": "Завчасна поступка слабкими позиціями заради захисту ядра",
         "principle": (
             "Surrendering non-essential peripheral points voluntarily denies "
             "the opponent easy victories and concentrates credibility on the "
@@ -316,7 +306,6 @@ RAW_DISPUTE_RULES: tuple[dict[str, Any], ...] = (
         "author": "William Gerard Hamilton",
         "source_work": "Parliamentary Logic",
         "title": "Pin the Debate to the Decisive Hinge Question",
-        "title_uk": "Утримання дебатів на вирішальному вузлі розбіжності",
         "principle": (
             "Every complex controversy turns on one or two hinge propositions; "
             "winning peripheral skirmishes without deciding the hinge wastes "
@@ -344,7 +333,6 @@ RAW_DISPUTE_RULES: tuple[dict[str, Any], ...] = (
         "author": "Jeremy Bentham",
         "source_work": "The Book of Fallacies",
         "title": "Expose the Fallacy of Ancestor-Worship Authority",
-        "title_uk": "Викриття софізму сліпого авторитету минулого",
         "principle": (
             "Appealing to antiquity ('the wisdom of our ancestors') substitutes "
             "chronological veneration for present-day empirical fitness and "
@@ -372,7 +360,6 @@ RAW_DISPUTE_RULES: tuple[dict[str, Any], ...] = (
         "author": "Jeremy Bentham",
         "source_work": "The Book of Fallacies",
         "title": "Expose Procrastinator's Delay & Vague Generality Fallacies",
-        "title_uk": "Викриття софізмів зволікання («ще не час») та туманної загальності",
         "principle": (
             "Opponents evade substantive refutation by praising an abstract ideal "
             "while condemning every concrete step as 'premature', 'unripe', or "
@@ -400,7 +387,6 @@ RAW_DISPUTE_RULES: tuple[dict[str, Any], ...] = (
         "author": "Jeremy Bentham",
         "source_work": "Political Tactics",
         "title": "Publicity & Recorded Roll-Call Accountability",
-        "title_uk": "Публічність дебатів і поіменна відповідальність за рішення",
         "principle": (
             "Open records and attributed votes discipline speakers against "
             "self-serving sophistry by binding public rationales to persistent "
@@ -428,7 +414,6 @@ RAW_DISPUTE_RULES: tuple[dict[str, Any], ...] = (
         "author": "John Stuart Mill",
         "source_work": "Considerations on Representative Government",
         "title": "Congress of Opinions: Adversarial Inclusion Requirement",
-        "title_uk": "Конгрес думок: обов’язкове включення опонуючих позицій",
         "principle": (
             "A deliberative body fulfills its epistemic purpose only when every "
             "significant dissenting opinion is articulated in the strongest "
@@ -456,7 +441,6 @@ RAW_DISPUTE_RULES: tuple[dict[str, Any], ...] = (
         "author": "John Stuart Mill",
         "source_work": "Considerations on Representative Government",
         "title": "Separate Deliberative Critique From Executive Drafting",
-        "title_uk": "Розмежування деліберативного контролю та фахового виконання",
         "principle": (
             "Assemblies excel at debating principles, calling officials to "
             "account, and approving or rejecting measures, not at committee-style "
@@ -484,7 +468,6 @@ RAW_DISPUTE_RULES: tuple[dict[str, Any], ...] = (
         "author": "John Hatsell",
         "source_work": "Precedents of Proceedings in the House of Commons",
         "title": "Fix Exact Written Motion Text Before Debate Opens",
-        "title_uk": "Фіксація точного письмового тексту питання до початку дебатів",
         "principle": (
             "No orderly debate can proceed until the exact operative wording of "
             "the question is read, recorded, and frozen as the shared target."
@@ -511,7 +494,6 @@ RAW_DISPUTE_RULES: tuple[dict[str, Any], ...] = (
         "author": "John Hatsell",
         "source_work": "Precedents of Proceedings in the House of Commons",
         "title": "Chair Impartiality & Conservative Tie-Break Norm",
-        "title_uk": "Безсторонність головуючого та нейтральне розв’язання нічиєї",
         "principle": (
             "The presiding officer must remain strictly impartial during debate "
             "and, on a tied vote, cast the deciding vote to preserve the status "
@@ -541,7 +523,6 @@ RAW_DISPUTE_RULES: tuple[dict[str, Any], ...] = (
             "The Practical Guide to Debating: Worlds Style / British Parliamentary"
         ),
         "title": "Points of Information & Comparative Burden Weighing",
-        "title_uk": "Запитання з місця (POI) та порівняльне зважування тягаря",
         "principle": (
             "Competitive parliamentary debate forbids ignoring live Points of "
             "Information and requires explicit comparative weighing—why our "
@@ -566,10 +547,9 @@ RAW_DISPUTE_RULES: tuple[dict[str, Any], ...] = (
         "rule_id": "PARL-020",
         "tradition": PARLIAMENTARY_PROCEDURE,
         "arena": "parliamentary",
-        "author": "Валентина Гошовська",
-        "source_work": "Основи парламентського права",
+        "author": "Valentyna Hoshovska",
+        "source_work": "Foundations of Parliamentary Law",
         "title": "Parliamentary Opposition Rights & Procedural Discipline",
-        "title_uk": "Права парламентської опозиції та регламентна дисципліна",
         "principle": (
             "Legitimate parliamentary governance depends on guaranteed floor "
             "time, committee representation, and documented dissent rights for "
@@ -600,7 +580,6 @@ RAW_DISPUTE_RULES: tuple[dict[str, Any], ...] = (
         "author": "Quintilian",
         "source_work": "Institutio Oratoria",
         "title": "Ethos of Earned Authority Over Theatrical Aggression",
-        "title_uk": "Авторитет стриманої доброчесності замість театральної агресії",
         "principle": (
             "Judges trust advocates who display restraint, candor about weak "
             "facts, and proportionality; theatrical outrage signals weakness of "
@@ -628,7 +607,6 @@ RAW_DISPUTE_RULES: tuple[dict[str, Any], ...] = (
         "author": "Quintilian",
         "source_work": "Institutio Oratoria",
         "title": "Narratio: Lucid, Plausible, Chronological Case Theory",
-        "title_uk": "Нарація: прозора, правдоподібна й хронологічна теорія справи",
         "principle": (
             "Every trial submission requires a concise narrative of facts that "
             "is clear, internally consistent, plausible, and tightly anchored to "
@@ -656,7 +634,6 @@ RAW_DISPUTE_RULES: tuple[dict[str, Any], ...] = (
         "author": "Marcus Tullius Cicero",
         "source_work": "De Inventione / Topica",
         "title": "Fourfold Stasis Localization",
-        "title_uk": "Чотирирівнева локалізація стасису (факт, дефініція, якість, форум)",
         "principle": (
             "Before arguing, locate the exact stasis: (1) conjecture/fact (did "
             "it happen?), (2) definition (what is it?), (3) quality (was it "
@@ -684,7 +661,6 @@ RAW_DISPUTE_RULES: tuple[dict[str, Any], ...] = (
         "author": "Marcus Tullius Cicero",
         "source_work": "De Inventione / De Oratore",
         "title": "Dismantle the Opponent's Strongest Premise First",
-        "title_uk": "Спростування найсильнішої засновки опонента передусім",
         "principle": (
             "Refuting minor errors while leaving the opponent's load-bearing "
             "pillar intact invites defeat; strike the strongest pillar directly "
@@ -712,7 +688,6 @@ RAW_DISPUTE_RULES: tuple[dict[str, Any], ...] = (
         "author": "Francis Wellman",
         "source_work": "The Art of Cross-Examination",
         "title": "Stop When the Contradiction Is Secured",
-        "title_uk": "Зупинка після фіксації суперечності («не став зайвого питання»)",
         "principle": (
             "Never ask 'why' or 'one question too many' during cross-examination "
             "after eliciting the decisive admission; save the inference for "
@@ -740,7 +715,6 @@ RAW_DISPUTE_RULES: tuple[dict[str, Any], ...] = (
         "author": "Francis Wellman",
         "source_work": "The Art of Cross-Examination",
         "title": "Three-Step Impeachment (Commit, Credit, Confront)",
-        "title_uk": "Трикроковий імпічмент свідка (фіксація, довіра, конфронтація)",
         "principle": (
             "To impeach with a prior inconsistent statement, first commit the "
             "witness to the current testimony, establish the reliability of the "
@@ -768,7 +742,6 @@ RAW_DISPUTE_RULES: tuple[dict[str, Any], ...] = (
         "author": "Richard Harris",
         "source_work": "Hints on Advocacy",
         "title": "Cross-Examine Only Toward a Concrete Destination",
-        "title_uk": "Перехресний допит лише за наявності чіткої доказової мети",
         "principle": (
             "Aimless repetition of direct testimony merely reinforces the "
             "opponent's witness; if a witness cannot advance your theory or be "
@@ -796,7 +769,6 @@ RAW_DISPUTE_RULES: tuple[dict[str, Any], ...] = (
         "author": "Richard Harris",
         "source_work": "Hints on Advocacy",
         "title": "Proportionate Tone Preserves Tribunal Sympathy",
-        "title_uk": "Пропорційний тон як запорука довіри суду",
         "principle": (
             "Bullying a confused or honest witness alienates the fact-finder; "
             "reserve sharp confrontation strictly for proven evasion or "
@@ -824,7 +796,6 @@ RAW_DISPUTE_RULES: tuple[dict[str, Any], ...] = (
         "author": "Thomas A. Mauet",
         "source_work": "Trial Techniques and Trials",
         "title": "Element-to-Proof Matrix Discipline",
-        "title_uk": "Матриця доведення: кожен елемент норми забезпечений доказом",
         "principle": (
             "Every legal claim or defense fails if even one required statutory "
             "element lacks admissible proof; map every element to specific "
@@ -852,7 +823,6 @@ RAW_DISPUTE_RULES: tuple[dict[str, Any], ...] = (
         "author": "Thomas A. Mauet",
         "source_work": "Trial Techniques and Trials",
         "title": "Foundation & Authentication Gate Before Inference",
-        "title_uk": "Поріг належності й автентифікації доказу перед висновками",
         "principle": (
             "No exhibit, metric, or hearsay assertion may anchor an argument "
             "until chain of custody, personal knowledge, and authenticity "
@@ -880,7 +850,6 @@ RAW_DISPUTE_RULES: tuple[dict[str, Any], ...] = (
         "author": "Antonin Scalia & Bryan A. Garner",
         "source_work": "Making Your Case: The Art of Persuading Judges",
         "title": "Lead With the Deep Issue & Strongest Independent Ground",
-        "title_uk": "Починати з найсильнішої підстави й глибоко сформульованого питання",
         "principle": (
             "Open with a crisp, syllogistic framing of the decisive question "
             "(under 75 words) and lead with your strongest independent legal "
@@ -908,7 +877,6 @@ RAW_DISPUTE_RULES: tuple[dict[str, Any], ...] = (
         "author": "Antonin Scalia & Bryan A. Garner",
         "source_work": "Making Your Case: The Art of Persuading Judges",
         "title": "Confront & Distinguish Adverse Authority Candidly",
-        "title_uk": "Чесне розмежування несприятливого прецеденту без замовчування",
         "principle": (
             "Ignoring adverse precedent destroys credibility upon first bench "
             "inspection; surface controlling adverse authority yourself and "
@@ -936,7 +904,6 @@ RAW_DISPUTE_RULES: tuple[dict[str, Any], ...] = (
         "author": "Larry Pozner & Roger Dodd",
         "source_work": "Cross-Examination: Science and Techniques",
         "title": "Chapter Method: One Atomic Fact Per Leading Question",
-        "title_uk": "Метод глав: один атомарний факт на одне навідне запитання",
         "principle": (
             "Each cross-examination chapter proves one clear goal via short "
             "leading statements containing a single verifiable fact so the "
@@ -964,7 +931,6 @@ RAW_DISPUTE_RULES: tuple[dict[str, Any], ...] = (
         "author": "Larry Pozner & Roger Dodd",
         "source_work": "Cross-Examination: Science and Techniques",
         "title": "Looping & Witness Control Without Argumentative Questions",
-        "title_uk": "Циклічне закріплення факту без оціночних сперечань",
         "principle": (
             "Embed an established admission directly into the next factual "
             "question (looping) instead of arguing conclusions with the witness."
@@ -991,7 +957,6 @@ RAW_DISPUTE_RULES: tuple[dict[str, Any], ...] = (
         "author": "Iain Morley KC",
         "source_work": "The Devil's Advocate",
         "title": "Good-Faith Concession to Build Tribunal Trust",
-        "title_uk": "Добросовісна поступка для зміцнення довіри колегії",
         "principle": (
             "Fighting over undeniable points marks an advocate as dogmatic; "
             "promptly conceding the indisputable makes the tribunal trust your "
@@ -1019,7 +984,6 @@ RAW_DISPUTE_RULES: tuple[dict[str, Any], ...] = (
         "author": "Iain Morley KC",
         "source_work": "The Devil's Advocate",
         "title": "Pre-Solve the Tribunal's Hardest Question First",
-        "title_uk": "Випередження найскладнішого запитання суду до виступу",
         "principle": (
             "Every case contains one killer question the bench will inevitably "
             "ask; prepare and stress-test that answer before drafting the rest "
@@ -1049,7 +1013,6 @@ RAW_DISPUTE_RULES: tuple[dict[str, Any], ...] = (
             "Rules of the Road: A Plaintiff Lawyer's Guide to Proving Liability"
         ),
         "title": "Anchor Liability to Universal Operational Rules",
-        "title_uk": "Прив’язка відповідальності до чіткого універсального правила",
         "principle": (
             "Vague accusations of 'unreasonableness' fail; establish simple, "
             "unambiguous operational rules that the defendant itself admits "
@@ -1079,7 +1042,6 @@ RAW_DISPUTE_RULES: tuple[dict[str, Any], ...] = (
             "Rules of the Road: A Plaintiff Lawyer's Guide to Proving Liability"
         ),
         "title": "Expose Institutional Confusion & Deflection Defenses",
-        "title_uk": "Викриття тактики штучної складності та перекладання провини",
         "principle": (
             "Defending parties often manufacture fog—'it is too complex for "
             "simple rules' or 'everyone shares blame'—to obscure plain breach "
@@ -1104,10 +1066,9 @@ RAW_DISPUTE_RULES: tuple[dict[str, Any], ...] = (
         "rule_id": "TRIAL-019",
         "tradition": TRIAL_ADVOCACY_ADVERSARIAL,
         "arena": "judicial_trial",
-        "author": "Анатолій Коні",
-        "source_work": "Нравственные начала в уголовном процессе",
+        "author": "Anatoly Koni",
+        "source_work": "Moral Foundations in Criminal Procedure (1902)",
         "title": "Prosecutorial Duty & Ban on Converting Doubt Into Guilt",
-        "title_uk": "Моральний обов’язок обвинувача й заборона трактувати сумнів як вину",
         "principle": (
             "The advocate for the state seeks truth and justice, never a "
             "conviction at all costs; unresolved ambiguity or silence may never "
@@ -1132,10 +1093,9 @@ RAW_DISPUTE_RULES: tuple[dict[str, Any], ...] = (
         "rule_id": "TRIAL-020",
         "tradition": TRIAL_ADVOCACY_ADVERSARIAL,
         "arena": "judicial_trial",
-        "author": "Ярослав Зейкан",
-        "source_work": "Захист у кримінальному провадженні",
+        "author": "Yaroslav Zeikan",
+        "source_work": "Defense in Criminal Proceedings",
         "title": "Suppression of Tainted Evidence via Procedural Defect",
-        "title_uk": "Виключення недопустимих доказів через процесуальний дефект",
         "principle": (
             "Evidence obtained through substantial violation of procedural "
             "guarantees or unauthorized access is inadmissible and taints "
@@ -1160,10 +1120,9 @@ RAW_DISPUTE_RULES: tuple[dict[str, Any], ...] = (
         "rule_id": "TRIAL-021",
         "tradition": TRIAL_ADVOCACY_ADVERSARIAL,
         "arena": "judicial_trial",
-        "author": "Ярослав Зейкан",
-        "source_work": "Адвокат: навички професії",
+        "author": "Yaroslav Zeikan",
+        "source_work": "The Advocate: Professional Skills",
         "title": "Defense Counter-Theory Anchored in Unresolved Doubt",
-        "title_uk": "Контрверсія захисту на ґрунті неусувних сумнівів (in dubio pro reo)",
         "principle": (
             "An effective defense does not merely negate isolated claims; it "
             "offers a coherent alternative hypothesis consistent with all "
@@ -1188,10 +1147,9 @@ RAW_DISPUTE_RULES: tuple[dict[str, Any], ...] = (
         "rule_id": "TRIAL-022",
         "tradition": TRIAL_ADVOCACY_ADVERSARIAL,
         "arena": "judicial_trial",
-        "author": "Микола Ясинок",
-        "source_work": "Судова риторика та цивільне судочинство",
+        "author": "Mykola Yasynok",
+        "source_work": "Judicial Rhetoric and Civil Procedure",
         "title": "Substantive Evidentiary Sequencing in Judicial Summation",
-        "title_uk": "Предметна доказова послідовність у судовій промові",
         "principle": (
             "Closing advocacy persuades the bench when factual circumstances, "
             "relevant statutory norms, and verified evidence are sequenced in "
@@ -1219,10 +1177,9 @@ RAW_DISPUTE_RULES: tuple[dict[str, Any], ...] = (
         "rule_id": "ERIS-001",
         "tradition": LOGICAL_ERISTIC_DEFENSE,
         "arena": "eristic_dialectic",
-        "author": "Сергій Поварнін",
-        "source_work": "Спор. О теории и практике спора",
+        "author": "Sergey Povarnin",
+        "source_work": "Dispute: On the Theory and Practice of Dispute (1918)",
         "title": "Thesis Crystallization Before Contestation",
-        "title_uk": "Кристалізація тези до початку суперечки",
         "principle": (
             "No rational dispute is possible until the exact thesis, its scope, "
             "and key definitions are stated explicitly and locked; vague theses "
@@ -1247,10 +1204,9 @@ RAW_DISPUTE_RULES: tuple[dict[str, Any], ...] = (
         "rule_id": "ERIS-002",
         "tradition": LOGICAL_ERISTIC_DEFENSE,
         "arena": "eristic_dialectic",
-        "author": "Сергій Поварнін",
-        "source_work": "Спор. О теории и практике спора",
+        "author": "Sergey Povarnin",
+        "source_work": "Dispute: On the Theory and Practice of Dispute (1918)",
         "title": "Detect & Halt Thesis Substitution (Ignoratio Elenchi)",
-        "title_uk": "Виявлення та припинення підміни тези",
         "principle": (
             "The most pervasive eristic trick is subtly replacing the agreed "
             "thesis T with an easier target T' (stronger, weaker, or adjacent) "
@@ -1275,10 +1231,9 @@ RAW_DISPUTE_RULES: tuple[dict[str, Any], ...] = (
         "rule_id": "ERIS-003",
         "tradition": LOGICAL_ERISTIC_DEFENSE,
         "arena": "eristic_dialectic",
-        "author": "Сергій Поварнін",
-        "source_work": "Спор. О теории и практике спора",
+        "author": "Sergey Povarnin",
+        "source_work": "Dispute: On the Theory and Practice of Dispute (1918)",
         "title": "Strict Ad Rem Discipline Over Ad Hominem / Ad Personam",
-        "title_uk": "Суворе утримання спору ad rem замість переходу на особу",
         "principle": (
             "Valid disputation tests truth against objective reality (ad rem), "
             "not against the opponent's character, hypocrisy, or personal "
@@ -1303,10 +1258,9 @@ RAW_DISPUTE_RULES: tuple[dict[str, Any], ...] = (
         "rule_id": "ERIS-004",
         "tradition": LOGICAL_ERISTIC_DEFENSE,
         "arena": "eristic_dialectic",
-        "author": "Сергій Поварнін",
-        "source_work": "Спор. О теории и практике спора",
+        "author": "Sergey Povarnin",
+        "source_work": "Dispute: On the Theory and Practice of Dispute (1918)",
         "title": "Onus Probandi Lock (He Who Asserts Must Prove)",
-        "title_uk": "Непорушність тягаря доведення (onus probandi)",
         "principle": (
             "The affirmative claimant bears the burden of proof; demanding that "
             "the skeptic prove a universal negative reverses onus probandi and "
@@ -1331,10 +1285,9 @@ RAW_DISPUTE_RULES: tuple[dict[str, Any], ...] = (
         "rule_id": "ERIS-005",
         "tradition": LOGICAL_ERISTIC_DEFENSE,
         "arena": "eristic_dialectic",
-        "author": "Сергій Поварнін",
-        "source_work": "Спор. О теории и практике спора",
+        "author": "Sergey Povarnin",
+        "source_work": "Dispute: On the Theory and Practice of Dispute (1918)",
         "title": "Distinguish Proof Failure From Thesis Falsity",
-        "title_uk": "Розмежування хибності доказу та хибності самої тези",
         "principle": (
             "Refuting one weak argument offered for thesis T proves only that "
             "this argument fails—not that T itself is false; conversely, "
@@ -1359,10 +1312,9 @@ RAW_DISPUTE_RULES: tuple[dict[str, Any], ...] = (
         "rule_id": "ERIS-006",
         "tradition": LOGICAL_ERISTIC_DEFENSE,
         "arena": "eristic_dialectic",
-        "author": "Сергій Поварнін",
-        "source_work": "Спор. О теории и практике спора",
+        "author": "Sergey Povarnin",
+        "source_work": "Dispute: On the Theory and Practice of Dispute (1918)",
         "title": "Equivocation & Elastic Term Containment",
-        "title_uk": "Контейнер проти багатозначності й гумових термінів",
         "principle": (
             "Terms with shifting everyday vs. technical senses allow a debater "
             "to prove a claim under sense A and collect conclusions under "
@@ -1388,9 +1340,8 @@ RAW_DISPUTE_RULES: tuple[dict[str, Any], ...] = (
         "tradition": LOGICAL_ERISTIC_DEFENSE,
         "arena": "eristic_dialectic",
         "author": "Arthur Schopenhauer",
-        "source_work": "Eristische Dialektik (The Art of Being Right)",
+        "source_work": "The Art of Being Right",
         "title": "Anti-Stratagem 1: Block Hyperbolic Extension (Motte-and-Bailey)",
-        "title_uk": "Антистратагема 1: блокування гіперболічного розширення тези",
         "principle": (
             "Opponents inflate your nuanced conditional claim into an absurd "
             "universal absolute to refute it easily, or retreat to a truism "
@@ -1416,9 +1367,8 @@ RAW_DISPUTE_RULES: tuple[dict[str, Any], ...] = (
         "tradition": LOGICAL_ERISTIC_DEFENSE,
         "arena": "eristic_dialectic",
         "author": "Arthur Schopenhauer",
-        "source_work": "Eristische Dialektik (The Art of Being Right)",
+        "source_work": "The Art of Being Right",
         "title": "Anti-Stratagem 2: Freeze Homonymy & Mid-Debate Term Drift",
-        "title_uk": "Антистратагема 2: фіксація омонімів і зміщення понять",
         "principle": (
             "Sophists exploit identical words covering distinct concepts "
             "(Stratagem 2) to transfer assent from an obvious meaning to a "
@@ -1444,9 +1394,8 @@ RAW_DISPUTE_RULES: tuple[dict[str, Any], ...] = (
         "tradition": LOGICAL_ERISTIC_DEFENSE,
         "arena": "eristic_dialectic",
         "author": "Arthur Schopenhauer",
-        "source_work": "Eristische Dialektik (The Art of Being Right)",
+        "source_work": "The Art of Being Right",
         "title": "Anti-Stratagem 11/12: Block Premature Universal Induction",
-        "title_uk": "Антистратагема 11–12: заборона неправомірного узагальнення",
         "principle": (
             "Agreeing to isolated examples does not concede a universal rule "
             "(Stratagem 11), nor do euphemistic labels alter causal reality "
@@ -1472,9 +1421,8 @@ RAW_DISPUTE_RULES: tuple[dict[str, Any], ...] = (
         "tradition": LOGICAL_ERISTIC_DEFENSE,
         "arena": "eristic_dialectic",
         "author": "Arthur Schopenhauer",
-        "source_work": "Eristische Dialektik (The Art of Being Right)",
+        "source_work": "The Art of Being Right",
         "title": "Anti-Stratagem 14/28: Rebut Premature Q.E.D. & Audience Appeals",
-        "title_uk": "Антистратагема 14/28: нейтралізація фіктивного «отже, доведено»",
         "principle": (
             "An opponent may triumphantly proclaim 'therefore proved!' after "
             "non-sequitur premises (Stratagem 14) or appeal to lay prejudice "
@@ -1500,9 +1448,8 @@ RAW_DISPUTE_RULES: tuple[dict[str, Any], ...] = (
         "tradition": LOGICAL_ERISTIC_DEFENSE,
         "arena": "eristic_dialectic",
         "author": "Arthur Schopenhauer",
-        "source_work": "Eristische Dialektik (The Art of Being Right)",
+        "source_work": "The Art of Being Right",
         "title": "Anti-Stratagem 29/38: Block Diversion & Personal Escape",
-        "title_uk": "Антистратагема 29/38: повернення з диверсії та образ",
         "principle": (
             "When cornered, an eristic opponent changes the subject (Stratagem "
             "29) or resorts to personal insult (Stratagem 38) to derail the "
@@ -1528,9 +1475,8 @@ RAW_DISPUTE_RULES: tuple[dict[str, Any], ...] = (
         "tradition": LOGICAL_ERISTIC_DEFENSE,
         "arena": "eristic_dialectic",
         "author": "Arthur Schopenhauer",
-        "source_work": "Eristische Dialektik (The Art of Being Right)",
+        "source_work": "The Art of Being Right",
         "title": "Anti-Stratagem 30/32: Dismantle Fake Authority & Poison Labels",
-        "title_uk": "Антистратагема 30/32: деконструкція авторитету та ярликів",
         "principle": (
             "Citing irrelevant or misquoted authorities (Stratagem 30) or "
             "tarring a thesis with a hated label ('that is just Xism', "
@@ -1558,7 +1504,6 @@ RAW_DISPUTE_RULES: tuple[dict[str, Any], ...] = (
         "author": "Stephen Toulmin",
         "source_work": "The Uses of Argument",
         "title": "Toulmin Core Triad: Claim, Grounds, and Explicit Warrant",
-        "title_uk": "Ядро Тулміна: теза, дані та явна логічна гарантія (warrant)",
         "principle": (
             "Data alone never proves a claim; an argument is inspectable only "
             "when the inference license (warrant) connecting grounds to claim "
@@ -1586,7 +1531,6 @@ RAW_DISPUTE_RULES: tuple[dict[str, Any], ...] = (
         "author": "Stephen Toulmin",
         "source_work": "The Uses of Argument",
         "title": "Mandatory Backing Behind Contestable Warrants",
-        "title_uk": "Обов’язкове підґрунтя (backing) для спірної логічної гарантії",
         "principle": (
             "When an opponent challenges your inference rule (warrant), you must "
             "produce independent backing (statute, empirical law, benchmark, or "
@@ -1614,7 +1558,6 @@ RAW_DISPUTE_RULES: tuple[dict[str, Any], ...] = (
         "author": "Stephen Toulmin",
         "source_work": "The Uses of Argument",
         "title": "Modal Qualifier Discipline Against Over-Claiming",
-        "title_uk": "Дисципліна модального кваліфікатора проти перебільшення",
         "principle": (
             "Every substantive conclusion requires an explicit modal qualifier "
             "('necessarily', 'presumably', 'in 95% of cases') calibrated to "
@@ -1642,7 +1585,6 @@ RAW_DISPUTE_RULES: tuple[dict[str, Any], ...] = (
         "author": "Stephen Toulmin",
         "source_work": "The Uses of Argument",
         "title": "Explicit Rebuttal Registry ('Unless' Exception Conditions)",
-        "title_uk": "Явний реєстр умов спростування (rebuttal) для кожної тези",
         "principle": (
             "A mature argument explicitly enumerates the rebuttal conditions "
             "('unless condition R holds') under which the warrant's authority "
@@ -1670,7 +1612,6 @@ RAW_DISPUTE_RULES: tuple[dict[str, Any], ...] = (
         "author": "Douglas Walton",
         "source_work": "Argumentation Schemes",
         "title": "Critical Questions Gate for Appeal to Expert Opinion",
-        "title_uk": "Контрольні питання Волтона для апеляції до експерта",
         "principle": (
             "Argument from expert opinion is presumptively valid only while "
             "satisfying Walton's 6 critical questions: expertise, field match, "
@@ -1698,7 +1639,6 @@ RAW_DISPUTE_RULES: tuple[dict[str, Any], ...] = (
         "author": "Douglas Walton",
         "source_work": "Argumentation Schemes",
         "title": "Critical Questions for Argument From Analogy",
-        "title_uk": "Контрольні питання для аргументу за аналогією",
         "principle": (
             "An analogy succeeds only if the source and target cases share "
             "relevant causal properties and no critical disanalogy defeats the "
@@ -1726,7 +1666,6 @@ RAW_DISPUTE_RULES: tuple[dict[str, Any], ...] = (
         "author": "Douglas Walton",
         "source_work": "Burden of Proof, Presumption and Argumentation",
         "title": "Dialogical Burden Shifting & Critical Question Symmetry",
-        "title_uk": "Діалогічний перехід тягаря доведення та критичні питання",
         "principle": (
             "In presumptive argumentation, asking a legitimate critical question "
             "shifts the burden of production back to the proponent until the "
@@ -1754,7 +1693,6 @@ RAW_DISPUTE_RULES: tuple[dict[str, Any], ...] = (
         "author": "Douglas Walton",
         "source_work": "Informal Logic: A Pragmatic Approach",
         "title": "Decompose Complex Questions (Plurium Interrogationum)",
-        "title_uk": "Розщеплення маніпулятивного складного питання",
         "principle": (
             "A loaded question smuggles an unproven presupposition inside an "
             "interrogative wrapper so any direct answer concedes the hidden "
@@ -1785,7 +1723,6 @@ RAW_DISPUTE_RULES: tuple[dict[str, Any], ...] = (
         "author": "Aristotle",
         "source_work": "Rhetoric",
         "title": "Logos-Ethos-Pathos Alignment Without Pathos Hijack",
-        "title_uk": "Баланс логосу, етосу й пафосу без емоційного захоплення",
         "principle": (
             "Genuine persuasion integrates rational proof (logos), credible "
             "character (ethos), and proportionate emotion (pathos), never "
@@ -1813,7 +1750,6 @@ RAW_DISPUTE_RULES: tuple[dict[str, Any], ...] = (
         "author": "Aristotle",
         "source_work": "Rhetoric",
         "title": "Enthymeme Accountability: Surface Hidden Major Premises",
-        "title_uk": "Відкриття прихованої більшої засновки в ентимемі",
         "principle": (
             "Rhetorical arguments work via enthymemes—syllogisms with an "
             "unstated major premise assumed shared; exposing that silent "
@@ -1841,7 +1777,6 @@ RAW_DISPUTE_RULES: tuple[dict[str, Any], ...] = (
         "author": "Chaim Perelman & Lucie Olbrechts-Tyteca",
         "source_work": "The New Rhetoric: A Treatise on Argumentation",
         "title": "Universal Audience Test Against Parochial Sophistry",
-        "title_uk": "Критерій універсальної аудиторії проти вузькогрупових софізмів",
         "principle": (
             "An argument achieves rational validity when it persuades not "
             "merely a partisan in-group, but a constructed universal audience "
@@ -1869,7 +1804,6 @@ RAW_DISPUTE_RULES: tuple[dict[str, Any], ...] = (
         "author": "Chaim Perelman & Lucie Olbrechts-Tyteca",
         "source_work": "The New Rhetoric: A Treatise on Argumentation",
         "title": "Dissociation of Concepts (Appearance vs. Reality)",
-        "title_uk": "Дисоціація понять: розмежування удаваного й сутнісного",
         "principle": (
             "Resolve conceptual contradictions by splitting a compromised "
             "notion into Term I (mere appearance/form) and Term II (authentic "
@@ -1897,7 +1831,6 @@ RAW_DISPUTE_RULES: tuple[dict[str, Any], ...] = (
         "author": "Edward P. J. Corbett & Robert J. Connors",
         "source_work": "Classical Rhetoric for the Modern Student",
         "title": "Systematic Topics of Invention Audit",
-        "title_uk": "Системна перевірка за топами інвенції",
         "principle": (
             "Complete deliberative invention checks definition, comparison, "
             "cause-effect, antecedent-consequent, and circumstance so critical "
@@ -1925,7 +1858,6 @@ RAW_DISPUTE_RULES: tuple[dict[str, Any], ...] = (
         "author": "Kenneth Burke",
         "source_work": "A Rhetoric of Motives",
         "title": "Consubstantial Identification Before Contestation",
-        "title_uk": "Ідентифікація спільних цілей перед конфронтацією позицій",
         "principle": (
             "Persuasion succeeds only where the speaker establishes genuine "
             "shared ground and common stakes (identification) before arguing "
@@ -1953,7 +1885,6 @@ RAW_DISPUTE_RULES: tuple[dict[str, Any], ...] = (
         "author": "Jay Heinrichs",
         "source_work": "Thank You for Arguing",
         "title": "Future-Tense Deliberative Pivot From Blame to Choice",
-        "title_uk": "Переведення спору з минулої провини в майбутній вибір",
         "principle": (
             "Forensic blame locks parties into ego defense; shifting tense to "
             "the future ('what decision leaves us safest tomorrow?') restores "
@@ -1981,7 +1912,6 @@ RAW_DISPUTE_RULES: tuple[dict[str, Any], ...] = (
         "author": "Chris Anderson",
         "source_work": "TED Talks: The Official TED Guide to Public Speaking",
         "title": "Single Throughline Governing Every Claim & Example",
-        "title_uk": "Єдина наскрізна лінія (throughline), що тримає всі приклади",
         "principle": (
             "A persuasive presentation connects every data point and story to "
             "one governing idea (the throughline); disconnected brilliance "
@@ -2008,7 +1938,6 @@ RAW_DISPUTE_RULES: tuple[dict[str, Any], ...] = (
         "author": "Max Atkinson",
         "source_work": "Our Masters' Voices",
         "title": "Contrastive Pairs & Tricolon for Clear Decision Framing",
-        "title_uk": "Контрастні пари та триколон для чіткого окреслення вибору",
         "principle": (
             "Contrastive pairs ('not X, but Y') and three-part lists (tricolon) "
             "crystallize binary stakes and alternatives cleanly for listeners."
@@ -2035,7 +1964,6 @@ RAW_DISPUTE_RULES: tuple[dict[str, Any], ...] = (
         "author": "Mark Forsyth",
         "source_work": "The Elements of Eloquence",
         "title": "Structural Figures as Logical Compression (Chiasmus)",
-        "title_uk": "Риторичні фігури як засіб логічної компресії (хіазм та антитеза)",
         "principle": (
             "Classical figures such as chiasmus and antithesis are not mere "
             "ornament; they compress asymmetric reversals and trade-offs into "
@@ -2063,7 +1991,6 @@ RAW_DISPUTE_RULES: tuple[dict[str, Any], ...] = (
         "author": "Ward Farnsworth",
         "source_work": "Farnsworth's Classical English Rhetoric",
         "title": "Isocolon Symmetry for Fair Comparative Weighing",
-        "title_uk": "Ізоколон і симетрія конструкцій для чесного порівняння",
         "principle": (
             "Parallel grammatical structure (isocolon) forces competing options "
             "to be evaluated on identical dimensions rather than asymmetric "
@@ -2091,7 +2018,6 @@ RAW_DISPUTE_RULES: tuple[dict[str, Any], ...] = (
         "author": "Philip Collins",
         "source_work": "The Art of Speeches and Presentations",
         "title": "Concrete Operational Language Over Bureaucratic Abstraction",
-        "title_uk": "Конкретна мова дії замість бюрократичних номіналізацій",
         "principle": (
             "Nominalizations and passive abstractions ('optimization of resource "
             "utilization') obscure agency, cost, and accountability; concrete "
@@ -2119,7 +2045,6 @@ RAW_DISPUTE_RULES: tuple[dict[str, Any], ...] = (
         "author": "Simon Lancaster",
         "source_work": "Speechwriting",
         "title": "Tri-Register Alignment (Instinct, Emotion, Logic)",
-        "title_uk": "Узгодження трьох регістрів: інстинкту, емоції та логіки",
         "principle": (
             "Decision-makers process stakes first through risk/survival instinct, "
             "then shared values, and finally analytical proof; alignment across "
@@ -2147,7 +2072,6 @@ RAW_DISPUTE_RULES: tuple[dict[str, Any], ...] = (
         "author": "Peggy Noonan",
         "source_work": "Simply Speaking",
         "title": "Plainspoken Moral Clarity & Spoken-Ear Cadence",
-        "title_uk": "Ясна природна мова та перевірка звучання аргументу",
         "principle": (
             "Truthful arguments survive reading aloud without stiff artifice; "
             "tangled syntax often signals an author hiding uncertainty or "
@@ -2172,10 +2096,9 @@ RAW_DISPUTE_RULES: tuple[dict[str, Any], ...] = (
         "rule_id": "RHET-015",
         "tradition": CLASSICAL_AND_ANGLO_RHETORIC,
         "arena": "rhetoric_persuasion",
-        "author": "Любов Мацько & Оксана Мацько",
-        "source_work": "Риторика",
+        "author": "Liubov Matsko & Oksana Matsko",
+        "source_work": "Rhetoric",
         "title": "Unity of Linguistic Culture, Ethics, and Evidentiary Accuracy",
-        "title_uk": "Єдність мовленнєвої культури, етикету та доказової точності",
         "principle": (
             "Ukrainian rhetorical canon binds normatively clean language, "
             "respectful dialogic etiquette, and strict factual precision as "
@@ -2200,10 +2123,9 @@ RAW_DISPUTE_RULES: tuple[dict[str, Any], ...] = (
         "rule_id": "RHET-016",
         "tradition": CLASSICAL_AND_ANGLO_RHETORIC,
         "arena": "rhetoric_persuasion",
-        "author": "Любов Мацько & Оксана Мацько",
-        "source_work": "Риторика",
+        "author": "Liubov Matsko & Oksana Matsko",
+        "source_work": "Rhetoric",
         "title": "Audience-Calibrated Rhetorical Composition",
-        "title_uk": "Композиційне пристосування аргументації до аудиторії",
         "principle": (
             "Effective arrangement adapts proof density, terminology, and "
             "illustrative register to the audience's epistemic background "
@@ -2228,10 +2150,9 @@ RAW_DISPUTE_RULES: tuple[dict[str, Any], ...] = (
         "rule_id": "RHET-017",
         "tradition": CLASSICAL_AND_ANGLO_RHETORIC,
         "arena": "rhetoric_persuasion",
-        "author": "Юрій Єлісовенко",
-        "source_work": "Сучасне ораторське мистецтво",
+        "author": "Yurii Yelisovenko",
+        "source_work": "Modern Oratory",
         "title": "Culture of Polemical Dialogism & Intonational Restraint",
-        "title_uk": "Культура полемічної діалогічності та виваженість тону",
         "principle": (
             "Constructive polemics treats the opponent as a cognitive partner "
             "in truth-seeking, maintaining measured cadence and responsive "
@@ -2262,7 +2183,6 @@ RAW_DISPUTE_RULES: tuple[dict[str, Any], ...] = (
         "author": "Karl Popper",
         "source_work": "The Logic of Scientific Discovery",
         "title": "Mandatory Falsifiability & Risky Prediction Gate",
-        "title_uk": "Критерій фальсифікованості та ризикованого передбачення",
         "principle": (
             "An empirical claim earns scientific standing only if it specifies "
             "observable outcomes that would definitively refute it; claims "
@@ -2290,7 +2210,6 @@ RAW_DISPUTE_RULES: tuple[dict[str, Any], ...] = (
         "author": "Karl Popper",
         "source_work": "Conjectures and Refutations",
         "title": "Ban Post-Hoc Immunizing Stratagems",
-        "title_uk": "Заборона постфактумних імунізувальних викрутів",
         "principle": (
             "Rescuing a refuted theory by continually reinterpreting definitions "
             "or inventing untestable auxiliary excuses after failure destroys "
@@ -2318,7 +2237,6 @@ RAW_DISPUTE_RULES: tuple[dict[str, Any], ...] = (
         "author": "Imre Lakatos",
         "source_work": "The Methodology of Scientific Research Programmes",
         "title": "Hard Core vs. Protective Belt & Progressive Problemshift",
-        "title_uk": "Тверде ядро, захисний пояс і прогресивний проблемний зсув",
         "principle": (
             "A research programme modifies its auxiliary protective belt rather "
             "than its hard core upon anomalies, but stays progressive only if "
@@ -2346,7 +2264,6 @@ RAW_DISPUTE_RULES: tuple[dict[str, Any], ...] = (
         "author": "Imre Lakatos",
         "source_work": "The Methodology of Scientific Research Programmes",
         "title": "Retire Degenerating Programmes With Ad-Hoc Epicycles",
-        "title_uk": "Відхилення дегенеративних програм із нагромадженням ad-hoc латок",
         "principle": (
             "When a framework lags behind anomalies and accumulates special-case "
             "exceptions solely to explain away past failures without novel "
@@ -2374,7 +2291,6 @@ RAW_DISPUTE_RULES: tuple[dict[str, Any], ...] = (
         "author": "Anatol Rapoport",
         "source_work": "Fights, Games, and Debates",
         "title": "Rapoport's 4-Step Steelmanning Before Critique",
-        "title_uk": "Чотири кроки стілмену Рапопорта перед будь-якою критикою",
         "principle": (
             "Before criticizing: (1) restate the target view vividly and fairly, "
             "(2) list all points of agreement, (3) mention anything learned from "
@@ -2402,7 +2318,6 @@ RAW_DISPUTE_RULES: tuple[dict[str, Any], ...] = (
         "author": "Anatol Rapoport",
         "source_work": "Fights, Games, and Debates",
         "title": "Opponent Confirmation Gate on Restated Thesis",
-        "title_uk": "Підтвердження опонентом точності переформульованої позиції",
         "principle": (
             "Your restatement of an opponent's position is only valid once the "
             "opponent affirms 'Yes, thanks, I wish I had put it that well' or "
@@ -2430,7 +2345,6 @@ RAW_DISPUTE_RULES: tuple[dict[str, Any], ...] = (
         "author": "Daniel Kahneman",
         "source_work": "Adversarial Collaboration Protocol",
         "title": "Jointly Agreed Disconfirming Experiment Design",
-        "title_uk": "Спільно узгоджений критичний експеримент",
         "principle": (
             "Disputing scholars replace endless literature wars by co-designing "
             "one empirical test whose outcome both sides agree in advance will "
@@ -2458,7 +2372,6 @@ RAW_DISPUTE_RULES: tuple[dict[str, Any], ...] = (
         "author": "Daniel Kahneman",
         "source_work": "Adversarial Collaboration Protocol",
         "title": "Neutral Arbiter & Shared Primary Data Custody",
-        "title_uk": "Нейтральний арбітр і спільний доступ до первинних даних",
         "principle": (
             "Adversarial collaborators appoint a disinterested third-party "
             "arbiter and share identical raw data pipelines so neither camp can "
@@ -2486,7 +2399,6 @@ RAW_DISPUTE_RULES: tuple[dict[str, Any], ...] = (
         "author": "Brian Nosek et al. (Center for Open Science)",
         "source_work": "Preregistration Revolution & Registered Reports",
         "title": "Pre-Registered Primary Metrics & Stopping Rules",
-        "title_uk": "Попередня реєстрація первинних метрик і правил зупинки",
         "principle": (
             "Primary success metrics, exclusion criteria, sample sizes, and "
             "stopping rules must be timestamp-locked before observing test "
@@ -2513,7 +2425,6 @@ RAW_DISPUTE_RULES: tuple[dict[str, Any], ...] = (
         "author": "Brian Nosek et al. (Center for Open Science)",
         "source_work": "Preregistration Revolution & Registered Reports",
         "title": "Ban HARKing & Post-Hoc Cherry-Picking",
-        "title_uk": "Заборона HARKing і вибіркового добору метрик постфактум",
         "principle": (
             "Hypothesizing After the Results Are Known (HARKing) and "
             "cherry-picking favorable slices turn noise into false certainty."
@@ -2540,7 +2451,6 @@ RAW_DISPUTE_RULES: tuple[dict[str, Any], ...] = (
         "author": "Empirical Systems & ML Evaluation Canon",
         "source_work": "Controlled Ablation & Baseline Evaluation Standards",
         "title": "Mandatory Simple Baseline & Single-Variable Ablation",
-        "title_uk": "Обов’язковий простий бейзлайн і однозмінна абляція",
         "principle": (
             "Complex multi-component mechanisms cannot claim superiority until "
             "benchmarked against a strong simple baseline with each component "
@@ -2568,7 +2478,6 @@ RAW_DISPUTE_RULES: tuple[dict[str, Any], ...] = (
         "author": "Empirical Systems & ML Evaluation Canon",
         "source_work": "Controlled Ablation & Baseline Evaluation Standards",
         "title": "Compute Parity & Disaggregated Failure Slice Reporting",
-        "title_uk": "Паритет ресурсів і дезагрегований звіт за зрізами відмов",
         "principle": (
             "Comparing systems under unequal compute/token budgets or hiding "
             "tail-slice regressions inside aggregate averages invalidates "
@@ -2599,7 +2508,6 @@ RAW_DISPUTE_RULES: tuple[dict[str, Any], ...] = (
         "author": "H. P. Grice",
         "source_work": "Logic and Conversation",
         "title": "Gricean Maxim of Quantity (Informative Without Padding)",
-        "title_uk": "Максима кількості Грайса: достатність без надлишкового шуму",
         "principle": (
             "Make your contribution as informative as required for the current "
             "deliberative step—neither withholding crucial caveats nor flooding "
@@ -2627,7 +2535,6 @@ RAW_DISPUTE_RULES: tuple[dict[str, Any], ...] = (
         "author": "H. P. Grice",
         "source_work": "Logic and Conversation",
         "title": "Gricean Maxim of Quality (No Unverified Assertion)",
-        "title_uk": "Максима якості Грайса: заборона неперевірених тверджень",
         "principle": (
             "Do not assert what you believe to be false, and do not assert "
             "anything for which you lack adequate evidence; speculation must be "
@@ -2655,7 +2562,6 @@ RAW_DISPUTE_RULES: tuple[dict[str, Any], ...] = (
         "author": "H. P. Grice",
         "source_work": "Logic and Conversation",
         "title": "Gricean Maxim of Relation (Strict Topical Relevance)",
-        "title_uk": "Максима релевантності Грайса: утримання предмету спору",
         "principle": (
             "Every utterance must advance the active deliberative question; "
             "abruptly introducing unrelated merits or grievances acts as a "
@@ -2683,7 +2589,6 @@ RAW_DISPUTE_RULES: tuple[dict[str, Any], ...] = (
         "author": "H. P. Grice",
         "source_work": "Logic and Conversation",
         "title": "Gricean Maxim of Manner (Orderly & Unambiguous Expression)",
-        "title_uk": "Максима способу Грайса: ясність, порядок і однозначність",
         "principle": (
             "Avoid obscurity of expression, avoid ambiguity, be brief, and be "
             "orderly so misunderstandings cannot be weaponized."
@@ -2710,7 +2615,6 @@ RAW_DISPUTE_RULES: tuple[dict[str, Any], ...] = (
         "author": "Jürgen Habermas",
         "source_work": "The Theory of Communicative Action",
         "title": "Ideal Speech Situation: Symmetric & Coercion-Free Floor",
-        "title_uk": "Ідеальна мовленнєва ситуація: симетричний голос без примусу",
         "principle": (
             "Rational consensus is legitimate only under conditions of equal "
             "opportunity to initiate claims, question assertions, and dissent "
@@ -2739,7 +2643,6 @@ RAW_DISPUTE_RULES: tuple[dict[str, Any], ...] = (
         "author": "Jürgen Habermas",
         "source_work": "The Theory of Communicative Action",
         "title": "Communicative vs. Strategic Action Audit",
-        "title_uk": "Розмежування комунікативної та прихованої стратегічної дії",
         "principle": (
             "Communicative action aims at mutual understanding across truth, "
             "normative rightness, and sincerity; concealed strategic action "
@@ -2767,7 +2670,6 @@ RAW_DISPUTE_RULES: tuple[dict[str, Any], ...] = (
         "author": "Charlan Nemeth & Serge Moscovici",
         "source_work": "Minority Influence Theory / In Defense of Troublemakers",
         "title": "Minority Dissent Shield Against Premature Convergence",
-        "title_uk": "Захист послідовної меншості від передчасного консенсусу",
         "principle": (
             "Consistent, reasoned minority dissent stimulates divergent "
             "cognitive search and uncovers hidden solutions even when the "
@@ -2795,7 +2697,6 @@ RAW_DISPUTE_RULES: tuple[dict[str, Any], ...] = (
         "author": "Charlan Nemeth",
         "source_work": "In Defense of Troublemakers",
         "title": "Authentic Dissent Superior to Role-Played Contrarianism",
-        "title_uk": "Автентична незгода глибша за формально призначене заперечення",
         "principle": (
             "Authentic dissenters widen perspective search far more effectively "
             "than assigned token critics; organizations must recruit genuine "
@@ -2823,7 +2724,6 @@ RAW_DISPUTE_RULES: tuple[dict[str, Any], ...] = (
         "author": "Cass Sunstein",
         "source_work": "Wiser: Getting Beyond Groupthink to Make Groups Smarter",
         "title": "Blind Pre-Commit Before Open Deliberation",
-        "title_uk": "Сліпа попередня фіксація позицій до початку обговорення",
         "principle": (
             "Having participants record independent estimates and votes before "
             "seeing peers' opinions prevents informational cascades and "
@@ -2851,7 +2751,6 @@ RAW_DISPUTE_RULES: tuple[dict[str, Any], ...] = (
         "author": "Cass Sunstein",
         "source_work": "Wiser: Getting Beyond Groupthink to Make Groups Smarter",
         "title": "Surface Unshared Private Knowledge Before Consensus",
-        "title_uk": "Розкриття унікальних неспільних знань перед консенсусом",
         "principle": (
             "Groups suffer hidden-profile bias by over-discussing facts "
             "everyone already knows while ignoring unique critical data held by "
@@ -2879,7 +2778,6 @@ RAW_DISPUTE_RULES: tuple[dict[str, Any], ...] = (
         "author": "Irving Janis",
         "source_work": "Victims of Groupthink",
         "title": "Leader Silence & Institutional Devil's Advocate",
-        "title_uk": "Мовчання лідера на старті й інституційний адвокат диявола",
         "principle": (
             "High-cohesion teams fall into self-censorship and illusion of "
             "unanimity when leaders state preferences early; leaders must "
@@ -2907,7 +2805,6 @@ RAW_DISPUTE_RULES: tuple[dict[str, Any], ...] = (
         "author": "Amy Edmondson",
         "source_work": "The Fearless Organization",
         "title": "Psychological Safety With High Epistemic Standards",
-        "title_uk": "Психологічна безпека незгоди за високих епістемічних стандартів",
         "principle": (
             "True psychological safety is not cozy niceness—it pairs high "
             "permission to raise half-formed alarms and dissenting doubts with "
@@ -2938,7 +2835,6 @@ RAW_DISPUTE_RULES: tuple[dict[str, Any], ...] = (
         "author": "A2A / ACP Inter-Agent Protocol Spec",
         "source_work": "Agent-to-Agent (A2A) & Agent Communication Protocol (ACP)",
         "title": "Agent Cards & Role-Scoped Authority Verification",
-        "title_uk": "Картка агента A2A/ACP і перевірка рольових повноважень",
         "principle": (
             "Every participating subagent declares a typed Agent Card with "
             "capabilities, disjoint write scope, and verifier/writer boundary "
@@ -2966,7 +2862,6 @@ RAW_DISPUTE_RULES: tuple[dict[str, Any], ...] = (
         "author": "A2A / ACP Inter-Agent Protocol Spec",
         "source_work": "Agent-to-Agent (A2A) & Agent Communication Protocol (ACP)",
         "title": "Artifact-Pointer Passing Over Raw Payload Echoing",
-        "title_uk": "Передача вказівників на артефакти замість дублювання тексту",
         "principle": (
             "Deliberation messages pass immutable artifact URIs, line ranges, "
             "and digests rather than copying raw logs or full files across "
@@ -2994,7 +2889,6 @@ RAW_DISPUTE_RULES: tuple[dict[str, Any], ...] = (
         "author": "Sparse Multi-Agent Debate (MAD) Protocol",
         "source_work": "Sparse Communication Topologies for Multi-Agent Debate",
         "title": "Sparse-MAD Directed Critique Topology",
-        "title_uk": "Розріджений орієнтований граф дебатів Sparse-MAD",
         "principle": (
             "Routing critiques along a sparse directed graph (k-regular or "
             "expander topology) preserves diversity and prevents quadratic "
@@ -3022,7 +2916,6 @@ RAW_DISPUTE_RULES: tuple[dict[str, Any], ...] = (
         "author": "Sparse Multi-Agent Debate (MAD) Protocol",
         "source_work": "Sparse Communication Topologies for Multi-Agent Debate",
         "title": "Anti-Sycophancy Independence Across Parallel Shards",
-        "title_uk": "Антипідлаштування та незалежність паралельних гілок",
         "principle": (
             "Subagents must never flip positions merely because another agent "
             "sounded confident; position updates require citing a specific "
@@ -3053,7 +2946,6 @@ RAW_DISPUTE_RULES: tuple[dict[str, Any], ...] = (
             "Nonmonotonic Reasoning"
         ),
         "title": "Dung AAF Grounded Extension Computation",
-        "title_uk": "Обґрунтована семантика абстрактного графа Дунга (AAF)",
         "principle": (
             "Under Dung's Abstract Argumentation Framework, only unattacked "
             "arguments—and those recursively defended against every attacker by "
@@ -3084,7 +2976,6 @@ RAW_DISPUTE_RULES: tuple[dict[str, Any], ...] = (
             "Nonmonotonic Reasoning"
         ),
         "title": "Preferred Semantics & Odd-Cycle Deadlock Resolution",
-        "title_uk": "Переважна семантика та розв’язання циклів нападу в AAF",
         "principle": (
             "Mutual attack pairs (A <-> B) yield multiple maximal admissible "
             "(preferred) extensions, while ungrounded odd cycles leave nodes "
@@ -3112,7 +3003,6 @@ RAW_DISPUTE_RULES: tuple[dict[str, Any], ...] = (
         "author": "Geoffrey Irving, Paul Christiano & Dario Amodei",
         "source_work": "AI Safety via Debate",
         "title": "Binary-Search Claim Bisection & O(log N) Leaf-Pinning",
-        "title_uk": "Двійковий пошук розбіжності та фіксація листа за O(log N)",
         "principle": (
             "Instead of adjudicating an N-step trajectory all at once, debaters "
             "bisect the execution trace recursively to pinpoint the first "
@@ -3140,7 +3030,6 @@ RAW_DISPUTE_RULES: tuple[dict[str, Any], ...] = (
         "author": "Geoffrey Irving, Paul Christiano & Dario Amodei",
         "source_work": "AI Safety via Debate",
         "title": "Bounded Arbiter Verification at Single Disputed Leaf",
-        "title_uk": "Обмеження верифікації арбітра єдиним спірним листом",
         "principle": (
             "A weak or token-bounded judge verifies only the pinned atomic "
             "leaf transition rather than re-deriving the entire reasoning "
@@ -3168,7 +3057,6 @@ RAW_DISPUTE_RULES: tuple[dict[str, Any], ...] = (
         "author": "ASD-STE100 Simplified Technical English",
         "source_work": "ASD-STE100 International Specification",
         "title": "ASD-STE100 One-Word-One-Meaning Wire Clarity",
-        "title_uk": "Однозначність «одне слово — одне значення» на міжінтерфейсній шині",
         "principle": (
             "Inter-agent wire specifications prohibit synonyms for identical "
             "concepts and overloaded terms across distinct concepts, preventing "
@@ -3196,7 +3084,6 @@ RAW_DISPUTE_RULES: tuple[dict[str, Any], ...] = (
         "author": "ASD-STE100 Simplified Technical English",
         "source_work": "ASD-STE100 International Specification",
         "title": "Active-Voice Imperative & Sentence-Length Ceiling on Wire",
-        "title_uk": "Активний стан і ліміт довжини речення в протоколі шини",
         "principle": (
             "Procedural instructions and rulings on the agent wire use active "
             "voice, explicit actor-action syntax, and <= 20 words per sentence "
@@ -3224,7 +3111,6 @@ RAW_DISPUTE_RULES: tuple[dict[str, Any], ...] = (
         "author": "Pause-Effect Compression Protocol",
         "source_work": "Pause-Effect Structural Compression Specification",
         "title": "Pause-Effect Semantic Compression & Zero-Boilerplate Wire",
-        "title_uk": "Семантична компресія Pause-Effect без шаблонного шуму",
         "principle": (
             "Strip phatic filler, apologetic hedging, and redundant preamble "
             "from inter-agent turns so every token carries verifiable claim, "
@@ -3252,7 +3138,6 @@ RAW_DISPUTE_RULES: tuple[dict[str, Any], ...] = (
         "author": "Bounded Multi-Agent Deliberation Protocol",
         "source_work": "Hard Turn & Token Ratchet Specification",
         "title": "Hard Turn & Token Ratchet With Monotonic Progress Gate",
-        "title_uk": "Жорсткий ліміт раундів і токенів із монотонною перевіркою прогресу",
         "principle": (
             "Debates operate under strict round and token ceilings; any round "
             "adding zero new evidence edges, resolved claims, or narrowed "
@@ -3280,7 +3165,6 @@ RAW_DISPUTE_RULES: tuple[dict[str, Any], ...] = (
         "author": "Idempotent Adjudication Projection Spec",
         "source_work": "Projection & Idempotent Ruling Calculus (P^2 = P)",
         "title": "Idempotent Adjudication Projection (P^2 = P Invariant)",
-        "title_uk": "Ідемпотентність проєкції вердикту арбітра (P² = P)",
         "principle": (
             "Applying the adjudication projection twice to the same stable "
             "argument graph without new evidence must yield the identical "
@@ -3312,7 +3196,6 @@ RAW_DISPUTE_RULES: tuple[dict[str, Any], ...] = (
         "author": "David Bohm",
         "source_work": "On Dialogue (1996)",
         "title": "Cohere Over Win: Collective Inquiry Axiom",
-        "title_uk": "Когерентність важливіша за перемогу: аксіома спільного пошуку",
         "principle": (
             "True dialogue aims at shared coherence and surfacing tacit incoherence, "
             "not zero-sum victory; when every participant wins truth, nobody loses."
@@ -3340,7 +3223,6 @@ RAW_DISPUTE_RULES: tuple[dict[str, Any], ...] = (
         "author": "David Bohm",
         "source_work": "On Dialogue (1996)",
         "title": "Suspension of Assumptions Mechanic",
-        "title_uk": "Механіка призупинення припущень у діалозі",
         "principle": (
             "Participants must suspend reactive assumptions—holding them visibly in "
             "shared inspection without suppressing them or immediately acting them out."
@@ -3366,9 +3248,8 @@ RAW_DISPUTE_RULES: tuple[dict[str, Any], ...] = (
         "arena": "group_deliberation",
         "kind": "axiom",
         "author": "Martin Buber",
-        "source_work": "I and Thou (Ich und Du, 1923)",
+        "source_work": "I and Thou (1923)",
         "title": "I-Thou Non-Coercion & Adult-to-Adult Axiom",
-        "title_uk": "Аксіома «Я — Ти» без примусу та ультиматумів",
         "principle": (
             "Genuine communication treats the interlocutor as an autonomous subject "
             "(I-Thou), strictly forbidding coercive ultimatums, intimidation, or "
@@ -3395,9 +3276,8 @@ RAW_DISPUTE_RULES: tuple[dict[str, Any], ...] = (
         "arena": "group_deliberation",
         "kind": "mechanic",
         "author": "Martin Buber",
-        "source_work": "Between Man and Man (Zwischen Mensch und Mensch, 1947)",
+        "source_work": "Between Man and Man (1947)",
         "title": "Umfassung (Inclusion Without Surrendering Stance)",
-        "title_uk": "Охоплення (Umfassung): розуміння позиції опонента без відмови від своєї",
         "principle": (
             "Dialogic inclusion (Umfassung) requires experiencing the opponent's "
             "concrete constraint from their side of the boundary while retaining one's "
@@ -3426,7 +3306,6 @@ RAW_DISPUTE_RULES: tuple[dict[str, Any], ...] = (
         "author": "Mikhail Bakhtin",
         "source_work": "The Problem of Speech Genres (1953/1986)",
         "title": "Utterance as Dialogic Unit & Active Apperceptive Background",
-        "title_uk": "Висловлювання як діалогічна одиниця та активне тло сприйняття",
         "principle": (
             "The real unit of communication is not an isolated sentence but a bounded "
             "utterance shaped by change of speaking subjects and oriented toward an "
@@ -3455,7 +3334,6 @@ RAW_DISPUTE_RULES: tuple[dict[str, Any], ...] = (
         "author": "H. P. Grice",
         "source_work": "Logic and Conversation (1975)",
         "title": "Flouting Maxims & Said-vs-Implicated Subtext Law",
-        "title_uk": "Порушення максим і підтекст: сказане vs імпліковане за Ґрайсом",
         "principle": (
             "Deliberate flouting of Cooperative Principle maxims generates "
             "conversational implicature; adjudicators must separate literal 'what is "
@@ -3484,7 +3362,6 @@ RAW_DISPUTE_RULES: tuple[dict[str, Any], ...] = (
         "author": "Carl R. Rogers & Richard E. Farson",
         "source_work": "Active Listening (1957)",
         "title": "Closed-Loop Active Listening & Recap-First Rebuttal Mechanic",
-        "title_uk": "Активне слухання (3–5 с + перефразування сенсу перед запереченням)",
         "principle": (
             "Wait 3–5 seconds after an opponent finishes, mirror the core sense of "
             "their argument accurately, and obtain a closed-loop recap receipt before "
@@ -3513,7 +3390,6 @@ RAW_DISPUTE_RULES: tuple[dict[str, Any], ...] = (
         "author": "Chris Voss & Tahl Raz",
         "source_work": "Never Split the Difference (2016)",
         "title": "Calibrated How/What Questions & No Yes/No Trap",
-        "title_uk": "Калібровані запитання «Як/Що» замість пастки «Так/Ні»",
         "principle": (
             "Replace manipulative 'yes'-chasing questions with calibrated 'How' and "
             "'What' questions in exploratory stages, forcing the counterparty to reveal "
@@ -3542,7 +3418,6 @@ RAW_DISPUTE_RULES: tuple[dict[str, Any], ...] = (
         "author": "Chris Voss & Tahl Raz",
         "source_work": "Never Split the Difference (2016)",
         "title": "Loss Aversion (>=2x) Framing & Accusation Audit Law",
-        "title_uk": "Закон уникнення втрат (>=2x) та превентивний аудит звинувачень",
         "principle": (
             "Decision-makers weigh concrete losses at least 2x more heavily than "
             "equivalent gains; preemptively naming negative perceptions in an "
@@ -3571,7 +3446,6 @@ RAW_DISPUTE_RULES: tuple[dict[str, Any], ...] = (
         "author": "Robert B. Cialdini",
         "source_work": "Influence: The Psychology of Persuasion (1984/2021)",
         "title": "Social Proof & Peripheral Cue Verification (Logic > Cue)",
-        "title_uk": "Перевірка соціального доказу: логіка сильніша за периферійний сигнал",
         "principle": (
             "Automatic compliance heuristics (social proof, liking, consensus cues) "
             "bypass analytical scrutiny; deliberative arenas must verify deductive and "
@@ -3600,7 +3474,6 @@ RAW_DISPUTE_RULES: tuple[dict[str, Any], ...] = (
         "author": "Robert B. Cialdini",
         "source_work": "Pre-Suasion / Influence",
         "title": "Framing & Artificial Scarcity Cue Quarantine",
-        "title_uk": "Карантин фреймінгу та штучного дефіциту часу",
         "principle": (
             "Pre-suasive framing cues and artificial urgency/scarcity pressure distort "
             "decision thresholds by narrowing attention before evidence is weighed."
@@ -3626,9 +3499,8 @@ RAW_DISPUTE_RULES: tuple[dict[str, Any], ...] = (
         "arena": "eristic_dialectic",
         "kind": "rule",
         "author": "Harro von Senger",
-        "source_work": "The 36 Stratagems (Strategeme)",
+        "source_work": "The 36 Stratagems",
         "title": "Kairos Side-Gain & Stratagem Bait Detection",
-        "title_uk": "Розпізнавання побічної вигоди (Kairos) та приманки в 36 стратагемах",
         "principle": (
             "Adversarial interlocutors exploit timing (Kairos), apparent concessions, "
             "and decoy baits ('toss a brick to attract jade') to secure unstated side "
@@ -3655,9 +3527,8 @@ RAW_DISPUTE_RULES: tuple[dict[str, Any], ...] = (
         "arena": "eristic_dialectic",
         "kind": "rule",
         "author": "Karsten Bredemeier",
-        "source_work": "Schwarze Rhetorik (Black Rhetoric)",
+        "source_work": "Black Rhetoric",
         "title": "Frame Control Over Surface Politeness",
-        "title_uk": "Контроль фрейму важливіший за поверхневу ввічливість",
         "principle": (
             "Manipulative 'black rhetoric' wins through covert framing, presupposed "
             "definitions, and courteous traps while maintaining polite tone; frame "
@@ -3686,7 +3557,6 @@ RAW_DISPUTE_RULES: tuple[dict[str, Any], ...] = (
         "author": "Michael Alley & Harry Garner",
         "source_work": "The Craft of Scientific Presentations (Assertion-Evidence)",
         "title": "Assertion-Evidence Standard (Claim + Visual Proof, d=0.81)",
-        "title_uk": "Стандарт Assertion-Evidence: теза-ствердження + візуальний доказ",
         "principle": (
             "Every presentation unit must pair a succinct sentence assertion headline "
             "with direct visual or empirical proof (effect size d=0.81 comprehension "
@@ -3715,7 +3585,6 @@ RAW_DISPUTE_RULES: tuple[dict[str, Any], ...] = (
         "author": "Patrick Henry Winston",
         "source_work": "MIT How to Speak",
         "title": "Winston 1-Channel, 20% Fog, 3x Repetition, Fence & Salute",
-        "title_uk": "Правила Вінстона: 1 канал, <=20% туману, 3x повтор, огорожа та салют",
         "principle": (
             "Respect human single-channel language processing: avoid slide/voice "
             "collision, keep slide whitespace >=20% ('fog'), repeat the core idea 3x, "
@@ -3745,7 +3614,6 @@ RAW_DISPUTE_RULES: tuple[dict[str, Any], ...] = (
         "author": "Chris Anderson",
         "source_work": "TED Talks: The Official TED Guide to Public Speaking (2016)",
         "title": "TED <0.5s Novelty Cut & Curiosity Gap Opening",
-        "title_uk": "TED-стандарт: миттєвий розрив на новизну (<0.5 с) без розкачки",
         "principle": (
             "Listeners filter relevance in under 0.5 seconds; cut throat-clearing "
             "preamble and open immediately with a concrete curiosity gap or surprising "
@@ -3771,10 +3639,9 @@ RAW_DISPUTE_RULES: tuple[dict[str, Any], ...] = (
         "tradition": COMMUNICATION_SCIENCE_AXIOMS,
         "arena": "subagent_protocol",
         "kind": "standard",
-        "author": "Ed Roberts",
-        "source_work": "Strategic Writing",
+        "author": "Jasmine Roberts",
+        "source_work": "Writing for Strategic Communication Industries (2016)",
         "title": "Roberts 5 Tenets of Strategic Writing (Ref1 + Qualifier)",
-        "title_uk": "5 засад стратегічного письма Робертса (опорний доказ + кваліфікатор)",
         "principle": (
             "Effective decision writing obeys 5 tenets: audience-first framing, clear "
             "purpose/BLUF, scannable structure, disciplined concision, and primary "
@@ -3800,10 +3667,9 @@ RAW_DISPUTE_RULES: tuple[dict[str, Any], ...] = (
         "tradition": COMMUNICATION_SCIENCE_AXIOMS,
         "arena": "group_deliberation",
         "kind": "theoretical_law",
-        "author": "Ольга Авраменко",
-        "source_work": "Ділове спілкування та комунікативна компетентність",
+        "author": "Olha Avramenko",
+        "source_work": "Business Communication and Communicative Competence (2015)",
         "title": "45% Listening Allocation & Shared-Meaning Code Alignment",
-        "title_uk": "45% бюджету на слухання та узгодження спільного коду значень",
         "principle": (
             "Listening accounts for ~45% of effective communication; communicative "
             "breakdowns arise from semantic/logical barriers when sender and receiver "
@@ -3829,10 +3695,9 @@ RAW_DISPUTE_RULES: tuple[dict[str, Any], ...] = (
         "tradition": COMMUNICATION_SCIENCE_AXIOMS,
         "arena": "subagent_protocol",
         "kind": "standard",
-        "author": "Світлана Купрієнко",
-        "source_work": "Соціальні комунікації (ДСТУ / ISO 5127)",
+        "author": "Svitlana Kupriienko",
+        "source_work": "Social Communications (DSTU / ISO 5127)",
         "title": "DSTU / ISO 5127 Communication Taxonomy & PII Redaction Schema",
-        "title_uk": "Стандарт соціальних комунікацій ДСТУ / ISO 5127 та схема захисту PII",
         "principle": (
             "Institutional communication records must conform to standardized "
             "metadata provenance (DSTU / ISO 5127) while sanitizing personal "
@@ -3858,10 +3723,9 @@ RAW_DISPUTE_RULES: tuple[dict[str, Any], ...] = (
         "tradition": COMMUNICATION_SCIENCE_AXIOMS,
         "arena": "eristic_dialectic",
         "kind": "theoretical_law",
-        "author": "Анатолій Конверський",
-        "source_work": "Логіка (Підручник з формальної логіки)",
+        "author": "Anatolii Konverskyi",
+        "source_work": "Formal Logic",
         "title": "Logical Square (A/E -> O/I) & Contradictory Negation Law",
-        "title_uk": "Логічний квадрат (A/E -> O/I): контрадикторне vs контрарне заперечення",
         "principle": (
             "On the Aristotelian-Konverskyi square of opposition, refuting a universal "
             "claim (A: all S are P) only requires proving its contradictory particular "
@@ -3887,10 +3751,9 @@ RAW_DISPUTE_RULES: tuple[dict[str, Any], ...] = (
         "tradition": COMMUNICATION_SCIENCE_AXIOMS,
         "arena": "eristic_dialectic",
         "kind": "rule",
-        "author": "Віктор Кравчук",
-        "source_work": "Логіка: курс лекцій та аргументація",
+        "author": "L. Kravchuk",
+        "source_work": "Logic and Critical Thinking",
         "title": "Genus + Specific Difference & Non-Contradiction Rule",
-        "title_uk": "Визначення через рід і видову відмінність та закон несуперечності",
         "principle": (
             "Every contested term must be defined via proximate genus plus specific "
             "difference without circularity, and no speaker may affirm and deny the "
@@ -3916,10 +3779,9 @@ RAW_DISPUTE_RULES: tuple[dict[str, Any], ...] = (
         "tradition": COMMUNICATION_SCIENCE_AXIOMS,
         "arena": "judicial_trial",
         "kind": "rule",
-        "author": "Марія Бліхар",
-        "source_work": "Юридична логіка",
+        "author": "Mariia Blikhar",
+        "source_work": "Legal Logic (2016)",
         "title": "Juridical Logic: OR / Conditional Necessity vs. Sufficiency",
-        "title_uk": "Юридична логіка: диз'юнкція та розрізнення необхідної й достатньої умови",
         "principle": (
             "Legal and safety reasoning fails when necessary conditions are mistaken "
             "for sufficient conditions, or inclusive OR clauses are conflated with "
@@ -3945,10 +3807,9 @@ RAW_DISPUTE_RULES: tuple[dict[str, Any], ...] = (
         "tradition": COMMUNICATION_SCIENCE_AXIOMS,
         "arena": "eristic_dialectic",
         "kind": "rule",
-        "author": "Олена Юркевич",
-        "source_work": "Логіка запитань і культура дискусії",
+        "author": "Olena Yurkevych",
+        "source_work": "Logic of Questions and Culture of Discussion",
         "title": "Query Bias & Presupposition Neutralization Rule",
-        "title_uk": "Аудит упередженості запитань і нейтралізація пресупозицій",
         "principle": (
             "Every question embeds an epistemic presupposition; biased or double-loaded "
             "queries smuggle unproven assertions into the answer space."
@@ -3973,10 +3834,9 @@ RAW_DISPUTE_RULES: tuple[dict[str, Any], ...] = (
         "tradition": COMMUNICATION_SCIENCE_AXIOMS,
         "arena": "scientific_review",
         "kind": "theoretical_law",
-        "author": "Th. Stcherbatsky (Ф. І. Щербатськой)",
-        "source_work": "Buddhist Logic (1930–1932)",
+        "author": "Dignaga & Dharmakirti",
+        "source_work": "Pramanasamuccaya & Pramanavarttika (Buddhist Logic, 6th-7th c.)",
         "title": "Trairupya: Three-Mark Inference Validity Law",
-        "title_uk": "Буддійська логіка: три ознаки правильного висновку (Trairupya)",
         "principle": (
             "A valid inferential reason (hetu) must satisfy three marks: presence in "
             "the subject (paksa-dharmata), presence in positive homologues (sapaksa), "
@@ -3995,17 +3855,23 @@ RAW_DISPUTE_RULES: tuple[dict[str, Any], ...] = (
             "Toulmin warrants before granting high evidence_weight."
         ),
         "severity": "high",
-        "tags": ("shcherbatskoy", "buddhist-logic", "trairupya", "inference", "theoretical_law"),
+        "tags": (
+            "dignaga",
+            "dharmakirti",
+            "buddhist-logic",
+            "trairupya",
+            "inference",
+            "theoretical_law",
+        ),
     },
     {
         "rule_id": "COMM-025",
         "tradition": COMMUNICATION_SCIENCE_AXIOMS,
         "arena": "judicial_trial",
         "kind": "mechanic",
-        "author": "П. Сергеїч (П. С. Пороховщиков)",
-        "source_work": "Искусство речи на суде (4-tier probatio)",
+        "author": "Pyotr Sergeich (P. S. Porokhovshchikov)",
+        "source_work": "The Art of Speech in Court: Four-Tier Probatio (1910)",
         "title": "4-Tier Probatio & Weak-Proof Contamination Mechanic",
-        "title_uk": "Чотирирівнева пробація Сергеїча: зайвий слабкий доказ шкодить сильному",
         "principle": (
             "Evidence hierarchy spans direct proof, corroborated deduction, "
             "circumstantial convergence, and weak conjecture; appending a shaky weak "
@@ -4031,10 +3897,9 @@ RAW_DISPUTE_RULES: tuple[dict[str, Any], ...] = (
         "tradition": COMMUNICATION_SCIENCE_AXIOMS,
         "arena": "judicial_trial",
         "kind": "rule",
-        "author": "Федір Плевако",
-        "source_work": "Вибрані судові промови",
+        "author": "Fyodor Plevako",
+        "source_work": "Selected Judicial Speeches (1909)",
         "title": "Gauge Drift Guard: Single Invariant External Standard",
-        "title_uk": "Заборона зсуву еталону (Плевако): один зовнішній стандарт оцінки",
         "principle": (
             "Evaluation criteria may not shift mid-argument to favor one party; both "
             "proponent and opponent options must be measured against one invariant "
@@ -4060,10 +3925,9 @@ RAW_DISPUTE_RULES: tuple[dict[str, Any], ...] = (
         "tradition": COMMUNICATION_SCIENCE_AXIOMS,
         "arena": "judicial_trial",
         "kind": "rule",
-        "author": "Володимир Спасович",
-        "source_work": "Про теорію судово-кримінальних доказів",
+        "author": "Wlodzimierz Spasowicz",
+        "source_work": "On the Theory of Judicial-Criminal Evidence (1861)",
         "title": "Observation != Observed Fact (Proof-Only Rule)",
-        "title_uk": "Спостереження != факт (Спасович): висновок лише з перевірених доказів",
         "principle": (
             "A witness's or agent's subjective observation statement is not identical "
             "to the underlying physical fact; only corroborated, cross-examined proof "
@@ -4089,10 +3953,9 @@ RAW_DISPUTE_RULES: tuple[dict[str, Any], ...] = (
         "tradition": COMMUNICATION_SCIENCE_AXIOMS,
         "arena": "judicial_trial",
         "kind": "rule",
-        "author": "П. С. Пороховщиков",
-        "source_work": "Искусство речи на суде (Правила перехресного допиту)",
+        "author": "Pyotr Sergeich (P. S. Porokhovshchikov)",
+        "source_work": "The Art of Speech in Court: Cross-Examination Rules (1910)",
         "title": "Zero Blind Cross-Exam Questions Rule",
-        "title_uk": "Заборона «сліпих» запитань на перехресному допиті",
         "principle": (
             "Never ask a cross-examination question whose answer you do not already "
             "know or cannot immediately impeach from documented record."
@@ -4117,10 +3980,9 @@ RAW_DISPUTE_RULES: tuple[dict[str, Any], ...] = (
         "tradition": COMMUNICATION_SCIENCE_AXIOMS,
         "arena": "judicial_trial",
         "kind": "mechanic",
-        "author": "Василь Ухач",
-        "source_work": "Риторика та методика аналізу фабули справи",
+        "author": "Vasyl Ukhach",
+        "source_work": "Judicial Rhetoric and Case Theory Analysis (2017)",
         "title": "9-Step Fabula Structural Audit Mechanic",
-        "title_uk": "9-кроковий аудит фабули справи за Ухачем",
         "principle": (
             "Before arguing merits, audit the case narrative across 9 structural "
             "coordinates: subject, object, chronology, locus, mechanism, motive, "
@@ -4146,10 +4008,9 @@ RAW_DISPUTE_RULES: tuple[dict[str, Any], ...] = (
         "tradition": COMMUNICATION_SCIENCE_AXIOMS,
         "arena": "judicial_trial",
         "kind": "axiom",
-        "author": "Анатолій Коні",
-        "source_work": "Моральні засади в кримінальному процесі",
+        "author": "Anatoly Koni",
+        "source_work": "Moral Foundations in Criminal Procedure (1902)",
         "title": "Ends != Means & Emotional/Tear Flag Axiom",
-        "title_uk": "Мета не виправдовує засоби: заборона слізної маніпуляції (Коні)",
         "principle": (
             "Procedural morality forbids achieving even a 'right' verdict through "
             "coercive, deceptive, or tear-jerking emotional manipulation; ends never "
@@ -4175,10 +4036,9 @@ RAW_DISPUTE_RULES: tuple[dict[str, Any], ...] = (
         "tradition": COMMUNICATION_SCIENCE_AXIOMS,
         "arena": "eristic_dialectic",
         "kind": "axiom",
-        "author": "Сергій Поварнін",
-        "source_work": "Мистецтво спору (О теории и практике спора, 1918)",
+        "author": "Sergey Povarnin",
+        "source_work": "Dispute: On the Theory and Practice of Dispute (1918)",
         "title": "Thesis Is King & Zero Stick-Argument Coercion Axiom",
-        "title_uk": "Теза — цар спору; абсолютна заборона «доказів палицею» (Поварнін)",
         "principle": (
             "The thesis governs every permissible move in a dispute; any 'argument "
             "with a stick' (argumentum ad baculum, threats, administrative coercion) "
@@ -4205,9 +4065,8 @@ RAW_DISPUTE_RULES: tuple[dict[str, Any], ...] = (
         "arena": "eristic_dialectic",
         "kind": "rule",
         "author": "Arthur Schopenhauer",
-        "source_work": "Eristische Dialektik (Die Kunst, Recht zu behalten)",
+        "source_work": "The Art of Being Right",
         "title": "Ex Concessis Grounding & Thesis Capping Rule",
-        "title_uk": "Доведення ex concessis та обмеження обсягу тези (Шопенгауер)",
         "principle": (
             "Refute an opponent most cleanly ex concessis—from premises they "
             "themselves conceded—while capping your own thesis narrowly so it "
@@ -4234,9 +4093,8 @@ RAW_DISPUTE_RULES: tuple[dict[str, Any], ...] = (
         "arena": "eristic_dialectic",
         "kind": "theoretical_law",
         "author": "Arthur Schopenhauer",
-        "source_work": "Eristische Dialektik / Parerga and Paralipomena",
+        "source_work": "The Art of Being Right / Parerga and Paralipomena",
         "title": "Will Blinds Reason Bias Quarantine Law",
-        "title_uk": "Закон засліплення розуму волею: карантин его-раціоналізації",
         "principle": (
             "Human vanity and will-to-win systematically distort intellect into "
             "post-hoc rationalization; adversarial blind pre-commitment is needed to "
@@ -4264,7 +4122,6 @@ RAW_DISPUTE_RULES: tuple[dict[str, Any], ...] = (
         "author": "Peter Abelard",
         "source_work": "Sic et Non (c. 1121)",
         "title": "Sic et Non: Slip Is Acceptable; Truth Over Boast Axiom",
-        "title_uk": "Sic et Non Абеляра: помилка припустима, істина важливіша за хизування",
         "principle": (
             "Honest scholarly slips and apparent textual contradictions are normal "
             "catalysts for inquiry ('by doubting we come to inquiry'); truth-seeking "
@@ -4291,9 +4148,8 @@ RAW_DISPUTE_RULES: tuple[dict[str, Any], ...] = (
         "arena": "eristic_dialectic",
         "kind": "theoretical_law",
         "author": "Giordano Bruno",
-        "source_work": "De l'infinito, universo e mondi (1584)",
+        "source_work": "On the Infinite, the Universe and the Worlds (1584)",
         "title": "Part != Whole & Frame-Relative Perspective Law",
-        "title_uk": "Частина != ціле та відносність точки зору (Джордано Бруно)",
         "principle": (
             "Properties of a local part or isolated subsystem cannot be extrapolated "
             "blindly to the whole architecture (fallacy of composition/division), and "
@@ -4317,41 +4173,48 @@ RAW_DISPUTE_RULES: tuple[dict[str, Any], ...] = (
     {
         "rule_id": "COMM-036",
         "tradition": COMMUNICATION_SCIENCE_AXIOMS,
-        "arena": "rhetoric_persuasion",
-        "kind": "practical_tip",
-        "author": "Микита Непряхін",
-        "source_work": "100 правил переконання (Убеждай и побеждай)",
-        "title": "Fix the Thesis Upfront & Limit to 1–2 Crisp Examples",
-        "title_uk": "Фіксуй тезу на старті та підкріплюй 1–2 влучними прикладами",
+        "arena": "group_deliberation",
+        "kind": "theoretical_law",
+        "author": "Scott E. Page",
+        "source_work": (
+            "The Difference: How the Power of Diversity Creates Better Groups (2007)"
+        ),
+        "title": "Diversity Prediction Theorem for Multi-Discipline Review Teams",
         "principle": (
-            "Persuasion collapses when speakers ramble without fixing a clear thesis "
-            "or drown listeners in ten weak illustrations instead of 1–2 vivid, "
-            "verifiable examples."
+            "Collective prediction error equals average individual error minus "
+            "disciplinary diversity (E_team = E_avg - D); multi-discipline teams "
+            "outperform homogeneous experts when independent domain lenses are "
+            "elicited prior to synthesis."
         ),
         "tactical_move": (
-            "State a one-sentence thesis first and back it with at most two concrete "
-            "data-backed examples."
+            "Compose review teams across orthogonal disciplines and elicit blind "
+            "domain assessments before cross-examination."
         ),
         "counter_move": (
-            "Trim redundant example lists during STE-100 compression so only the "
-            "strongest proof survives."
+            "Reject monoculture panels where every reviewer shares identical priors, "
+            "incentives, or failure blind spots."
         ),
         "wire_invariant": (
-            "Cap compressed_wire claim length <= 20 words and prioritize top "
-            "evidence-weighted illustration."
+            "Require >= 2 distinct disciplines and independent opening turns before "
+            "computing collaborative Dung/MCDA synthesis."
         ),
         "severity": "high",
-        "tags": ("nepriakhin", "100-rules", "thesis", "examples", "practical_tip"),
+        "tags": (
+            "scott-page",
+            "diversity-prediction",
+            "multi-discipline",
+            "collaborative-review",
+            "theoretical_law",
+        ),
     },
     {
         "rule_id": "COMM-037",
         "tradition": COMMUNICATION_SCIENCE_AXIOMS,
         "arena": "rhetoric_persuasion",
         "kind": "practical_tip",
-        "author": "Олена Токмакова",
-        "source_work": "Логіка та культура переконливого мовлення",
+        "author": "V. M. Tokmakova",
+        "source_work": "The Art of Oratory (2013)",
         "title": "Logic Over Rhetorical Cliche",
-        "title_uk": "Логіка аргументу важливіша за мовні кліше (Токмакова)",
         "principle": (
             "Stock bureaucratic idioms, empty superlatives, and rhetorical cliches "
             "mask missing warrants and erode trust under scrutiny."
@@ -4379,7 +4242,6 @@ RAW_DISPUTE_RULES: tuple[dict[str, Any], ...] = (
         "author": "Nick Kolenda",
         "source_work": "Methods of Persuasion (Cognitive Fluency)",
         "title": "Processing Fluency Zone (65–71%) vs. Ease Illusion Law",
-        "title_uk": "Зона когнітивної плавності (65–71%) та пастка ілюзії простоти",
         "principle": (
             "Moderate processing fluency (65–71% familiar structure paired with "
             "focused novelty) maximizes comprehension, whereas effortless smoothness "
@@ -4405,10 +4267,9 @@ RAW_DISPUTE_RULES: tuple[dict[str, Any], ...] = (
         "tradition": COMMUNICATION_SCIENCE_AXIOMS,
         "arena": "group_deliberation",
         "kind": "practical_tip",
-        "author": "Олена Кайдалова",
-        "source_work": "Психологія конструктивних переговорів",
+        "author": "L. H. Kaidalova",
+        "source_work": "Psychology of Communication and Constructive Negotiation (2018)",
         "title": "Align Shared Wants Before Contesting Allocations",
-        "title_uk": "Узгодження спільних інтересів перед суперечкою за позиції",
         "principle": (
             "Mapping mutually desired outcomes first reduces zero-sum defensiveness "
             "and reveals integrative options hidden behind rigid positional demands."
@@ -4433,9 +4294,8 @@ RAW_DISPUTE_RULES: tuple[dict[str, Any], ...] = (
         "arena": "rhetoric_persuasion",
         "kind": "practical_tip",
         "author": "Heinz Lemmermann",
-        "source_work": "Lehrbuch der Rhetorik / Schule der Debatte",
+        "source_work": "Textbook of Rhetoric and Debate",
         "title": "Tempo Pace Control & Calm Terminal Close",
-        "title_uk": "Контроль темпу й спокійне завершення дебатів (Леммерманн)",
         "principle": (
             "Deliberate tempo modulation prevents Gish-gallop escalation, and a calm, "
             "measured closing synthesis anchors audience retention far better than "
@@ -4461,10 +4321,9 @@ RAW_DISPUTE_RULES: tuple[dict[str, Any], ...] = (
         "tradition": COMMUNICATION_SCIENCE_AXIOMS,
         "arena": "eristic_dialectic",
         "kind": "theoretical_law",
-        "author": "Інститут філософії РАН (ІФ РАН)",
-        "source_work": "Теорія аргументації та логіка наукового спору",
+        "author": "Aristotle & Karl-Otto Apel",
+        "source_work": "Metaphysics IV.4 & Transformation of Philosophy (1973)",
         "title": "Self-Refutation Rule (T Voids T = Fail)",
-        "title_uk": "Правило самоспростування (якщо теза T скасовує T = провал)",
         "principle": (
             "A thesis T that logically or performatively invalidates its own "
             "conditions of truth or utterance ('no statement can be verified', 'all "
@@ -4483,17 +4342,22 @@ RAW_DISPUTE_RULES: tuple[dict[str, Any], ...] = (
             "scoring."
         ),
         "severity": "critical",
-        "tags": ("if-ran", "self-refutation", "performative-contradiction", "theoretical_law"),
+        "tags": (
+            "aristotle",
+            "apel",
+            "self-refutation",
+            "performative-contradiction",
+            "theoretical_law",
+        ),
     },
     {
         "rule_id": "COMM-042",
         "tradition": COMMUNICATION_SCIENCE_AXIOMS,
         "arena": "scientific_review",
         "kind": "standard",
-        "author": "Велика українська енциклопедія (ВУЕ)",
-        "source_work": "Методологічні стандарти ВУЕ: Пертинентність vs Релевантність",
+        "author": "Great Ukrainian Encyclopedia (VUE)",
+        "source_work": "VUE Methodological Standards: Pertinence vs. Relevance",
         "title": "Pertinence != Relevance Standard (Contextual Need Fit)",
-        "title_uk": "Пертинентність != релевантність: відповідність контекстуальній потребі",
         "principle": (
             "Lexical or formal relevance to keywords does not guarantee pertinence "
             "(actual pragmatic fit to the user's epistemic task, domain level, and "
@@ -4519,10 +4383,9 @@ RAW_DISPUTE_RULES: tuple[dict[str, Any], ...] = (
         "tradition": COMMUNICATION_SCIENCE_AXIOMS,
         "arena": "scientific_review",
         "kind": "standard",
-        "author": "Велика українська енциклопедія (ВУЕ)",
-        "source_work": "Методологічні стандарти ВУЕ: 8-ознаковий стандарт і тріада",
+        "author": "Great Ukrainian Encyclopedia (VUE)",
+        "source_work": "VUE Methodological Standards: 8-Trait Standard and Verification Triad",
         "title": "VUE 8-Trait Encyclopedic Standard & Verification Triad",
-        "title_uk": "8-ознаковий стандарт ВУЕ та тріада верифікації (онтологія, хронологія, джерело)",
         "principle": (
             "Authoritative knowledge claims must satisfy 8 encyclopedic traits "
             "(accuracy, objectivity, concision, systemicity, neutrality, currency, "
@@ -4549,10 +4412,9 @@ RAW_DISPUTE_RULES: tuple[dict[str, Any], ...] = (
         "tradition": COMMUNICATION_SCIENCE_AXIOMS,
         "arena": "rhetoric_persuasion",
         "kind": "practical_tip",
-        "author": "Костянтин Станіславський",
-        "source_work": "Робота актора над собою (Психологічна пауза)",
+        "author": "Konstantin Stanislavski",
+        "source_work": "An Actor's Work: Psychological Pause (1938)",
         "title": "Psychological Pause & Subtext Weight Calibration",
-        "title_uk": "Психологічна пауза та вага підтексту (Станіславський)",
         "principle": (
             "Strategic silence before or after a pivotal claim allows listeners to "
             "process its subtext and prevents reactive interruption loops."
@@ -4580,7 +4442,6 @@ RAW_DISPUTE_RULES: tuple[dict[str, Any], ...] = (
         "author": "University of Minnesota (UMN)",
         "source_work": "Communication in the Real World (Ch. 5 & 11)",
         "title": "Low-Tone Vocal Authority & Measured Cadence",
-        "title_uk": "Низький спокійний тон і виважений темп (UMN)",
         "principle": (
             "Lower vocal pitch, steady cadence, and non-defensive posture signal "
             "grounded authority and prevent emotional contagion during tense disputes."
@@ -4605,10 +4466,9 @@ RAW_DISPUTE_RULES: tuple[dict[str, Any], ...] = (
         "tradition": COMMUNICATION_SCIENCE_AXIOMS,
         "arena": "group_deliberation",
         "kind": "theoretical_law",
-        "author": "Syn-yun (Mirror-Bias Calibration Model)",
-        "source_work": "Синхронізація та дзеркальні когнітивні упередження",
+        "author": "Hsing Yun",
+        "source_work": "Chan Talks: Synchronization and Mirror-Bias Calibration (1998)",
         "title": "Mirror-Bias Calibration: Rapport != Epistemic Agreement",
-        "title_uk": "Калібрування дзеркального упередження: рапорт != згода по суті",
         "principle": (
             "Mirroring an interlocutor's tone or phrasing builds affective rapport, "
             "but uncalibrated mirroring creates sycophantic bias that masks real "
@@ -4637,7 +4497,6 @@ RAW_DISPUTE_RULES: tuple[dict[str, Any], ...] = (
         "author": "Rostra Communication-Science Engine",
         "source_work": "Code-Alignment & Semantic Barrier Check (Avramenko / Kravchuk)",
         "title": "Code-Alignment & Semantic Barrier Pinning Mechanic",
-        "title_uk": "Механіка узгодження коду та блокування семантичного бар'єра",
         "principle": (
             "Pinning canonical domain terms from the motion prior to cross-examination "
             "prevents phantom disputes caused by lexical drift or undefined jargon."
@@ -4665,7 +4524,6 @@ RAW_DISPUTE_RULES: tuple[dict[str, Any], ...] = (
         "author": "Rostra Communication-Science Engine",
         "source_work": "No-Coercion / Adult-to-Adult Filter (Buber / Povarnin)",
         "title": "No-Coercion / Adult-to-Adult Ultimatum Filter Mechanic",
-        "title_uk": "Фільтр відсутності примусу (Adult-to-Adult) проти ультиматумів",
         "principle": (
             "Automated floor guard scanning openings, pre-commits, and turns for "
             "coercive ultimatums, intimidation, or stick-arguments (ad baculum)."

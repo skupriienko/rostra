@@ -402,15 +402,17 @@ def test_audit_turn_pozner_dodd_boundaries() -> None:
     empty_q = fallback.audit_turn("", "CROSS_EXAM", "?")
     assert "empty_turn" in empty_q["pozner_dodd_issues"]
 
-    # Open-ended ("why", "how do you feel", "чому") vs safe substring ("somewhat")
+    # Open-ended ("why", "how do you feel") vs safe substring ("somewhat", "feel")
     why_q = fallback.audit_turn("", "CROSS_EXAM", "Why did latency spike?")
     assert "open_ended_question" in why_q["pozner_dodd_issues"]
     feel_q = fallback.audit_turn("", "CROSS_EXAM", "How do you feel about rollout?")
     assert "open_ended_question" in feel_q["pozner_dodd_issues"]
-    uk_q = fallback.audit_turn("", "CROSS_EXAM", "Чому впала пропускна здатність?")
-    assert "open_ended_question" in uk_q["pozner_dodd_issues"]
+    why_embedded = fallback.audit_turn("", "CROSS_EXAM", "Explain why throughput dropped?")
+    assert "open_ended_question" in why_embedded["pozner_dodd_issues"]
     safe_sub = fallback.audit_turn("", "CROSS_EXAM", "Was throughput somewhat lower?")
     assert "open_ended_question" not in safe_sub["pozner_dodd_issues"]
+    safe_feel = fallback.audit_turn("", "CROSS_EXAM", "Did you feel the cache warmed?")
+    assert "open_ended_question" not in safe_feel["pozner_dodd_issues"]
 
     # Compound question
     comp_q = fallback.audit_turn("", "CROSS_EXAM", "Did p99 rise and also memory leak?")
@@ -492,16 +494,16 @@ def test_pin_motion_terms_length_stopwords_and_dedup() -> None:
     """Verify min token length >= 3, stopword filtering, and extra_terms order/dedup."""
     pinned = arenas.pin_motion_terms(
         "Use Rust DB IO API and SQL for cache in UI",
-        extra_terms=("api", "rust", "grpc cache", "go", "для"),
+        extra_terms=("api", "rust", "grpc cache", "go", "with"),
     )
-    # 2-char ('db', 'io', 'in', 'ui', 'go') and stopwords ('use' is 3-char NOT stopword; 'and', 'for', 'для' ARE stopwords)
+    # 2-char ('db', 'io', 'in', 'ui', 'go') and stopwords ('use' is 3-char NOT stopword; 'and', 'for', 'with' ARE stopwords)
     assert "db" not in pinned
     assert "io" not in pinned
     assert "ui" not in pinned
     assert "go" not in pinned
     assert "and" not in pinned
     assert "for" not in pinned
-    assert "для" not in pinned
+    assert "with" not in pinned
     assert pinned == ["use", "rust", "api", "sql", "cache", "grpc"]
 
 
@@ -577,7 +579,7 @@ def test_check_no_coercion_boundaries() -> None:
     assert boundary["coercion_flag"] is False
 
     # Coercive phrases
-    for phrase in ("Accept this or else we abort.", "This is an ultimatum.", "Ультиматум щодо релізу."):
+    for phrase in ("Accept this or else we abort.", "This is an ultimatum.", "This is a non-negotiable demand."):
         flagged = arenas.check_no_coercion(phrase)
         assert flagged["adult_to_adult_valid"] is False
         assert flagged["coercion_flag"] is True

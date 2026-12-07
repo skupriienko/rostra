@@ -1,6 +1,6 @@
 # rostra
 
-`rostra` is a zero-dependency dialectical multi-agent debate protocol, Dung Abstract Argumentation Framework (AF) solver, and adversarial arena engine. It pairs a `#![forbid(unsafe_code)]` Pure Safe Rust worker (`rostra-worker --worker`) with an exact-parity pure-Python fallback, a **164-entry (8-tradition)** cross-tradition catalog of rules, axioms, mechanics, theoretical laws, standards, and practical tips, an A2A-compatible speech-act wire protocol, a 10-command CLI, and an 8-tool Stdio JSON-RPC 2.0 MCP server.
+`rostra` is a zero-dependency dialectical multi-agent debate protocol, Dung Abstract Argumentation Framework (AF) solver, and adversarial arena engine. It pairs a `#![forbid(unsafe_code)]` Pure Safe Rust worker (`rostra-worker --worker`) with an exact-parity pure-Python fallback, a **164-entry (8-tradition)** cross-tradition catalog of rules, axioms, mechanics, theoretical laws, standards, and practical tips, an A2A-compatible speech-act wire protocol, an 11-command CLI, and a 9-tool Stdio JSON-RPC 2.0 MCP server.
 
 ## Key Capabilities
 
@@ -9,8 +9,9 @@
   - `RationaleLayerArena` / `debate_rationale_layers`: L1–L5 subagent counsel + Rules of the Road + Sunstein Blind Pre-Commit + Pozner-Dodd Cross-Exam + Point of Order fallacy strikes + Dung/MCDA ruling + discarded options rationale + minority report.
   - `CodeReviewTribunal` / `run_code_review_tribunal`: Author, Skeptic, Security Sentinel, and Arbiter counsels resolving findings vs. verified mitigations.
   - `RedTeamCrucible` / `run_redteam_crucible`: Red Team Lead, Blue Team Defender, Chaos Verifier, and Crucible Judge evaluating attack vectors vs. defense controls.
+  - `CollaborativeReviewTeam` / `run_collaborative_review` / `build_review_team_charter`: Multi-discipline collaborative review engine across any medium, collaborative tool, arena, or place (`roundtable`, `workshop`, `studio`, `symposium`, `tribunal`, `war_room`, `forum`, or custom media) for any tool, topic, or goal—supporting both `"become"` charter generation and 4-stage blind pre-commit, cross-pollination, Dung/MCDA synthesis, and minority dissent protection.
   - **Executable Communication-Science Mechanics (`arenas.py`):** **Code-Alignment / Semantic Barrier Check** (pinning motion terms prior to cross-examination), **No-Coercion / Adult-to-Adult Filter** (flagging stick-arguments and coercive ultimatums in openings and turns), and **Closed-Loop Recap Receipt** (optional `recap_target` / Rogers-Farson mirror-sense verification in rebuttals).
-- **Bilingual Turn Auditing & Point-of-Order Catalog (`audit_turn_raw` / `audit_turn_with_comm_mechanics`):** Detects 6 fallacy families, thesis drift, sycophancy, Grice novelty deficit, Pozner-Dodd cross-examination violations, coercion/ultimatums, and semantic barriers, mapped to **164 entries across 8 traditions** (`ERIS`, `PARL`, `TRIAL`, `RHET`, `ACAD`, `SOC`, `PROTO`, `COMM` / `COMMUNICATION_SCIENCE_AXIOMS`) and 6 `kind` categories (`axiom`, `rule`, `mechanic`, `theoretical_law`, `standard`, `practical_tip`) filterable via `--kind` / `kind`.
+- **Turn Auditing & Point-of-Order Catalog (`audit_turn_raw` / `audit_turn_with_comm_mechanics`):** Detects 6 fallacy families, thesis drift, sycophancy, Grice novelty deficit, Pozner-Dodd cross-examination violations, coercion/ultimatums, and semantic barriers, mapped to **164 entries across 8 traditions** (`ERIS`, `PARL`, `TRIAL`, `RHET`, `ACAD`, `SOC`, `PROTO`, `COMM` / `COMMUNICATION_SCIENCE_AXIOMS`) and 6 `kind` categories (`axiom`, `rule`, `mechanic`, `theoretical_law`, `standard`, `practical_tip`) filterable via `--kind` / `kind`.
 - **Sparse Wire Compression & Optional Bridges:** Composes STE-100 `@turn` framing with optional `pause-effect`, `eloquence-engine`, `ste-writer`, and `rationale-engine` MCDA (`bridges.py`), with zero-dependency built-in fallbacks.
 - **Leak-Free Pure Safe Rust Worker Bridge:** Line-delimited JSON `--worker` subprocess manager with `weakref.finalize`, `_terminate_proc_safely`, `stderr=DEVNULL`, and `ROSTRA_DISABLE_RUST=1` override.
 
@@ -50,6 +51,14 @@ verdict = rostra.debate_rationale_layers(
     ],
 )
 print(verdict["winner"], verdict["consensus_status"], verdict["receipt_sha256"][:12])
+
+review = rostra.run_collaborative_review(
+    "API Gateway v2",
+    medium="roundtable",
+    target_kind="tool",
+    brief="Zero-downtime rollout with rollback telemetry.",
+)
+print(review["verdict"], review["composite_score"], len(review["action_plan"]))
 ```
 
 ## CLI Usage
@@ -65,13 +74,15 @@ rostra solve --nodes "A,B,C" --edges "A->B,B->C" --json
 rostra debate-rationale --motion "Choose cache backend" --options "Redis,SQLite" --json
 rostra review-code --motion "PR #42" --findings "CWE-78 command injection in helper" --json
 rostra redteam --motion "API Gateway" --attacks "SSRF via webhook" --defenses "Allowlist + metadata block" --json
+rostra review-team "API Gateway v2" --medium roundtable --target-kind tool --json
+rostra collaborate --target "Adopt zero-trust auth" --medium workshop --become --markdown
 rostra benchmark --iterations 100 --json
 rostra mcp
 ```
 
 ## MCP Server (`rostra-mcp`)
 
-Supports JSON-RPC 2.0 over stdio (`protocolVersion`: `"2026-07-28"`, `"2025-11-25"`, `"2024-11-05"`) with a 4 MiB stdin line guard (`MAX_STDIN_LINE_BYTES = 4_194_304`) and 8 tools:
+Supports JSON-RPC 2.0 over stdio (`protocolVersion`: `"2026-07-28"`, `"2025-11-25"`, `"2024-11-05"`) with a 4 MiB stdin line guard (`MAX_STDIN_LINE_BYTES = 4_194_304`) and 9 tools:
 
 - `rostra_rules_catalog`
 - `rostra_audit_turn`
@@ -81,6 +92,7 @@ Supports JSON-RPC 2.0 over stdio (`protocolVersion`: `"2026-07-28"`, `"2025-11-2
 - `rostra_review_tribunal`
 - `rostra_redteam_crucible`
 - `rostra_benchmark`
+- `rostra_collaborative_review`
 
 ## Live Verification
 

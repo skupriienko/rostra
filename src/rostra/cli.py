@@ -15,6 +15,7 @@ from .arenas import (
 )
 from .bridges import compose_wire_compression
 from .mcp_server import query_rules_catalog, serve_mcp_stdio
+from .review_team import render_collaborative_review_markdown, run_collaborative_review
 from .rules_catalog import get_rule, recommend_counter_moves, search_rules
 from .rust_core import benchmark_backends, solve_dung_raw
 
@@ -141,6 +142,44 @@ def _build_parser() -> argparse.ArgumentParser:
     p_red.add_argument("--semantics", default="grounded")
     p_red.add_argument("--json", action="store_true")
 
+    p_rt = sub.add_parser(
+        "review-team",
+        aliases=["collaborate"],
+        help="Build a collaborative multi-discipline review team charter or run a full review",
+    )
+    p_rt.add_argument("target_pos", nargs="?", default=None, help="Target tool, topic, or goal")
+    p_rt.add_argument("--target", "-t", default=None, help="Target tool, topic, or goal")
+    p_rt.add_argument(
+        "--medium",
+        "-m",
+        default="roundtable",
+        help="Collaborative medium, tool, arena, or place",
+    )
+    p_rt.add_argument(
+        "--medium-type",
+        choices=["auto", "medium", "collaborative_tool", "arena", "place"],
+        default="auto",
+    )
+    p_rt.add_argument(
+        "--target-kind",
+        "-k",
+        choices=["auto", "tool", "topic", "goal", "any"],
+        default="auto",
+    )
+    p_rt.add_argument(
+        "--disciplines",
+        "-d",
+        default=None,
+        help="Optional CSV or JSON list of disciplines",
+    )
+    p_rt.add_argument("--brief", default="", help="Optional context brief")
+    p_rt.add_argument("--aspects", default=None, help="Optional CSV or JSON list of aspects")
+    p_rt.add_argument("--mode", choices=["both", "run", "charter"], default="both")
+    p_rt.add_argument("--become", action="store_true", help="Alias for --mode charter")
+    p_rt.add_argument("--semantics", default="grounded")
+    p_rt.add_argument("--markdown", action="store_true", help="Render English Markdown output")
+    p_rt.add_argument("--json", action="store_true")
+
     p_bench = sub.add_parser("benchmark", help="Benchmark Rust worker vs Python fallback latency")
     p_bench.add_argument("--iterations", type=int, default=200)
     p_bench.add_argument("--json", action="store_true")
@@ -232,6 +271,35 @@ def main(argv: list[str] | None = None) -> int:
         def_list = _parse_json_or_csv(args.defenses)
         res = run_redteam_crucible(args.motion, atk_list, def_list, semantics=args.semantics)
         _emit(res, args.json)
+        return 0
+
+    if cmd in {"review-team", "collaborate"}:
+        target = args.target if args.target is not None else args.target_pos
+        if not target or not str(target).strip():
+            err_msg = "target is required (pass positional target or --target)"
+            if args.json:
+                print(json.dumps({"ok": False, "error": err_msg}, ensure_ascii=False))
+            else:
+                print(f"Error: {err_msg}", file=sys.stderr)
+            return 2
+        disciplines = _parse_json_or_csv(args.disciplines) if args.disciplines else None
+        aspects = _parse_json_or_csv(args.aspects) if args.aspects else ()
+        eff_mode = "charter" if args.become else args.mode
+        res = run_collaborative_review(
+            str(target),
+            medium=args.medium,
+            medium_type=args.medium_type,
+            target_kind=args.target_kind,
+            disciplines=disciplines,
+            brief=args.brief,
+            aspects=aspects,
+            mode=eff_mode,
+            semantics=args.semantics,
+        )
+        if args.markdown:
+            print(render_collaborative_review_markdown(res, mode=eff_mode))
+        else:
+            _emit(res, args.json)
         return 0
 
     if cmd == "benchmark":

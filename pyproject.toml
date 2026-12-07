@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "rostra"
-version = "1.0.0"
+version = "1.1.0"
 description = "Zero-dependency dialectical multi-agent debate protocol, Dung argumentation solver, and adversarial arena engine with Pure Safe Rust core, CLI, and MCP server."
 readme = "README.md"
 authors = [

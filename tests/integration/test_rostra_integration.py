@@ -435,6 +435,30 @@ def test_redteam_crucible_defended_and_undefended_vectors() -> None:
             ("ok", "arena", "winner", "mcda_result"),
         ),
         (
+            [
+                "review-team",
+                "Adopt zero-trust API gateway",
+                "--medium",
+                "roundtable",
+                "--target-kind",
+                "tool",
+                "--json",
+            ],
+            ("ok", "verdict", "composite_score", "disciplinary_assessments", "receipt_sha256"),
+        ),
+        (
+            [
+                "collaborate",
+                "--target",
+                "Migrate storage backend",
+                "--medium",
+                "workshop",
+                "--become",
+                "--json",
+            ],
+            ("ok", "mode", "status", "charter", "receipt_sha256"),
+        ),
+        (
             ["benchmark", "--iterations", "5", "--json"],
             ("ok", "iterations", "python_us_per_call", "backend_active"),
         ),
@@ -469,6 +493,149 @@ def test_cli_lookup_text_and_fallacy(capsys: pytest.CaptureFixture[str]) -> None
     assert payload["count"] >= 1
 
 
+def test_cli_review_team_markdown_become_and_missing_target(
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    """Verify CLI review-team/collaborate --markdown, --become, --disciplines, and missing target."""
+    rc_missing = cli_main(["review-team"])
+    captured_missing = capsys.readouterr()
+    assert rc_missing != 0
+    assert "target" in captured_missing.err.lower()
+
+    rc_become_md = cli_main(
+        [
+            "collaborate",
+            "Zero-trust telemetry service",
+            "--medium",
+            "forum",
+            "--disciplines",
+            "Security,Reliability,Ergonomics",
+            "--aspects",
+            "auth,latency",
+            "--become",
+            "--markdown",
+        ]
+    )
+    out_become = capsys.readouterr().out
+    assert rc_become_md == 0
+    assert "# Collaborative Review Team Charter: Zero-trust telemetry service" in out_become
+    assert "## Team Roster" in out_become
+
+    rc_full_md = cli_main(
+        [
+            "review-team",
+            "--target",
+            "Zero-trust telemetry service",
+            "--medium",
+            "Custom Architecture Crucible",
+            "--medium-type",
+            "arena",
+            "--target-kind",
+            "tool",
+            "--disciplines",
+            '["Security","Architecture"]',
+            "--markdown",
+        ]
+    )
+    out_full = capsys.readouterr().out
+    assert rc_full_md == 0
+    assert "# Collaborative Multi-Discipline Review: Zero-trust telemetry service" in out_full
+    assert "## Disciplinary Assessments" in out_full
+    assert "## Verification & Wire Receipt" in out_full
+
+
+def test_collaborative_review_team_live_callback_and_minority_shield() -> None:
+    """Live agent_callback executes blind, cross-exam, rebuttal, and synergy stages."""
+    from rostra.review_team import run_collaborative_review
+
+    seen_stages: list[tuple[str, str]] = []
+
+    def live_callback(
+        stage: str,
+        card: Any,
+        prompt: str,
+        context: dict[str, Any],
+    ) -> dict[str, Any]:
+        del prompt
+        seen_stages.append((stage, str(context.get("substage", ""))))
+        if stage == "blind_assessment":
+            is_sec = "security" in card.role
+            return {
+                "content": (
+                    f"[{card.name}] Assessment of Service Mesh Gate: "
+                    f"{'high auth hardening gap found' if is_sec else 'modular routing passes checks'}."
+                ),
+                "speech_act": "propose",
+                "score": 5.2 if is_sec else 8.8,
+                "severity": "high" if is_sec else "low",
+                "strengths": ["Clear service contract"],
+                "risks": ["Missing mTLS rotation on admin route" if is_sec else "Minor latency jitter"],
+                "recommendations": [
+                    "Enforce mTLS rotation on admin route" if is_sec else "Track p99 histogram"
+                ],
+                "evidence_refs": [f"audit:{card.agent_id}"],
+            }
+        if context.get("substage") == "cross_exam":
+            return {
+                "content": "Does Service Mesh Gate enforce mTLS rotation on admin route?",
+                "speech_act": "cross_exam",
+                "evidence_refs": ["xexam:sec"],
+            }
+        if context.get("substage") == "rebuttal":
+            recap = context.get("recap_target", "")
+            return {
+                "content": (
+                    f"Recapping concern ({recap}): however, Service Mesh Gate needs mTLS rotation."
+                ),
+                "speech_act": "rebut",
+                "evidence_refs": ["recap:arch"],
+            }
+        return {
+            "content": "Pairing architectural modularity with verification checks strengthens rollout.",
+            "speech_act": "rebut",
+            "evidence_refs": ["synergy:pair"],
+        }
+
+    res = run_collaborative_review(
+        "Service Mesh Gate",
+        medium="tribunal",
+        target_kind="tool",
+        brief="Evaluate auth boundaries before production launch",
+        agent_callback=live_callback,
+    )
+    assert res["ok"] is True
+    assert res["verdict"] == "READY_WITH_REVISIONS"
+    assert len(res["minority_reports"]) >= 1
+    assert len(res["unresolved_tensions"]) >= 1
+    assert ("blind_assessment", "") in seen_stages
+    assert ("cross_pollination", "cross_exam") in seen_stages
+    assert ("cross_pollination", "rebuttal") in seen_stages
+    assert ("cross_pollination", "synergy") in seen_stages
+    assert len(res["receipt_sha256"]) == 64
+
+    repeat = run_collaborative_review(
+        "Service Mesh Gate",
+        medium="tribunal",
+        target_kind="tool",
+        brief="Evaluate auth boundaries before production launch",
+        agent_callback=live_callback,
+    )
+    assert repeat["receipt_sha256"] == res["receipt_sha256"]
+
+    blocked = run_collaborative_review(
+        "Legacy Admin Endpoint",
+        medium="tribunal",
+        target_kind="tool",
+        disciplines=[
+            {"discipline": "Security", "score": 2.0, "severity": "critical", "risks": ["CWE-287 bypass"]},
+            {"discipline": "QA", "score": 4.0, "severity": "high", "risks": ["Missing regression suite"]},
+            {"discipline": "Architecture", "score": 9.0, "severity": "low", "strengths": ["Clean interfaces"]},
+        ],
+    )
+    assert blocked["verdict"] == "BLOCKED"
+    assert len(blocked["minority_reports"]) == 1
+
+
 # ---------------------------------------------------------------------------
 # 5. MCP server (rostra.mcp_server)
 # ---------------------------------------------------------------------------
@@ -495,7 +662,7 @@ def test_mcp_protocol_lifecycle_and_all_tools() -> None:
     list_resp = handle_jsonrpc_request({"jsonrpc": "2.0", "id": 3, "method": "tools/list"})
     assert list_resp is not None
     tools = list_resp["result"]["tools"]
-    assert len(tools) == 8
+    assert len(tools) == 9
     assert [t["name"] for t in tools] == [t["name"] for t in MCP_TOOLS]
 
     tool_calls: list[tuple[str, dict[str, Any]]] = [
@@ -520,6 +687,16 @@ def test_mcp_protocol_lifecycle_and_all_tools() -> None:
             },
         ),
         ("rostra_benchmark", {"iterations": 3}),
+        (
+            "rostra_collaborative_review",
+            {
+                "target": "Harden API gateway",
+                "medium": "workshop",
+                "target_kind": "tool",
+                "mode": "both",
+                "markdown": True,
+            },
+        ),
     ]
 
     for idx, (tool_name, args) in enumerate(tool_calls, start=10):

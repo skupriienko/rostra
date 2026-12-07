@@ -38,8 +38,8 @@ _HEDGED_PHRASES = st.sampled_from(
         "Basically, ",
         "As a matter of fact, ",
         "It seems to me that ",
-        "На мою думку, ",
-        "Чесно кажучи, ",
+        "At the end of the day, ",
+        "Needless to say, ",
         "",
     ]
 )

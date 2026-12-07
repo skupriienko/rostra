@@ -25,6 +25,20 @@ from .protocol import (
     SpeechAct,
     ToulminClaim,
 )
+from .review_team import (
+    MEDIUM_CATEGORIES,
+    REVIEW_MEDIA,
+    TARGET_KINDS,
+    CollaborativeMediumProfile,
+    CollaborativeReviewTeam,
+    DisciplineMember,
+    build_review_team_charter,
+    compose_discipline_team,
+    infer_target_kind,
+    render_collaborative_review_markdown,
+    resolve_medium_profile,
+    run_collaborative_review,
+)
 from .rules_catalog import (
     ARENAS,
     DISPUTE_RULES,
@@ -52,18 +66,24 @@ from .wire import (
     encode_turn_wire,
 )
 
-__version__ = "1.0.0"
+__version__ = "1.1.0"
 
 __all__ = [
     "ARENAS",
     "DISPUTE_RULES",
+    "MEDIUM_CATEGORIES",
+    "REVIEW_MEDIA",
     "RULES_BY_ID",
+    "TARGET_KINDS",
     "TRADITIONS",
     "CodeReviewTribunal",
+    "CollaborativeMediumProfile",
+    "CollaborativeReviewTeam",
     "DebateAgentCard",
     "DebateTurn",
     "DebateVerdict",
     "DiscardedOption",
+    "DisciplineMember",
     "DisputeRule",
     "MinorityReport",
     "RationaleLayerArena",
@@ -76,7 +96,9 @@ __all__ = [
     "audit_turn_raw",
     "available_bridges",
     "benchmark_backends",
+    "build_review_team_charter",
     "catalog_summary",
+    "compose_discipline_team",
     "compose_wire_compression",
     "compress_wire_raw",
     "compute_transcript_digest",
@@ -86,9 +108,13 @@ __all__ = [
     "evaluate_mcda_bridge",
     "get_arena_playbook",
     "get_rule",
+    "infer_target_kind",
     "list_rules",
     "recommend_counter_moves",
+    "render_collaborative_review_markdown",
+    "resolve_medium_profile",
     "run_code_review_tribunal",
+    "run_collaborative_review",
     "run_redteam_crucible",
     "search_rules",
     "solve_dung_raw",

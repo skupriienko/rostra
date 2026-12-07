@@ -16,12 +16,6 @@ _STOPWORDS: frozenset[str] = frozenset(
         "will", "do", "does", "did", "have", "has", "had", "about", "into",
         "than", "then", "what", "which", "who", "whom", "how", "why",
         "when", "where", "all", "any", "more", "most", "such", "very", "just",
-        "і", "й", "та", "або", "але", "чи", "що", "як", "це", "цей", "ця",
-        "ці", "той", "те", "ті", "в", "у", "на", "з", "із", "зі", "до",
-        "від", "для", "про", "по", "за", "під", "над", "при", "без", "через",
-        "не", "ні", "так", "ми", "ви", "вони", "він", "вона", "воно", "я",
-        "є", "був", "була", "було", "були", "буде", "будуть", "може", "має",
-        "треба", "щоб", "бо", "коли", "де", "хто", "чому",
     }
 )
 
@@ -30,52 +24,39 @@ _AD_HOMINEM: tuple[str, ...] = (
     "stupid", "idiot", "moron", "liar", "corrupt", "hypocrite", "biased hack",
     "clown", "pathetic", "ignorant", "shill", "you always lie", "typical of you",
     "nobody trusts you", "look at who's talking", "ad hominem",
-    "ти просто", "ви просто", "дурень", "ідіот", "брехун", "корумпований",
-    "лицемір", "некомпетентний", "некомпетентна", "клоун", "невіглас", "хто б казав",
 )
 
 _AUTHORITY_ALWAYS: tuple[str, ...] = (
     "everyone knows", "trust me", "because i said so",
-    "усі знають", "всі знають", "повірте мені",
 )
 
 _AUTHORITY_UNCITED: tuple[str, ...] = (
     "experts say", "scientists say", "studies show", "famous professor",
     "nobel laureate", "authorities agree", "leading scholars agree", "top experts agree",
-    "експерти кажуть", "вчені кажуть", "дослідження показують",
-    "авторитети погоджуються", "відомий професор",
 )
 
 _FALSE_DICHOTOMY: tuple[str, ...] = (
     "either we", "either you", "only two choices", "only two options",
     "black or white", "with us or against us", "all or nothing",
     "no middle ground", "there is no alternative", "you must choose between",
-    "або ми", "або ви", "лише два варіанти", "тільки два варіанти",
-    "чорне або біле", "хто не з нами", "все або нічого",
-    "іншого вибору немає", "альтернативи немає",
 )
 
 _DELAY_FALLACY: tuple[str, ...] = (
     "not the right time", "wait until", "let's wait", "too premature",
     "too early to act", "kicking the can", "delay any action",
     "postpone indefinitely", "wait for more data", "now is not the time", "wait and see",
-    "не на часі", "зачекаймо", "почекаймо", "ще зарано",
-    "відкладімо", "потрібно почекати", "занадто рано",
 )
 
 _SHIFTING_BURDEN: tuple[str, ...] = (
     "prove me wrong", "prove that it isn't", "prove it doesn't",
     "you haven't disproven", "you can't disprove", "burden is on you to disprove",
     "until you prove otherwise", "unless you can prove",
-    "доведи що це не так", "доведіть що це не так", "ви не спростували",
-    "поки не доведете зворотне", "доведи протилежне", "доведіть протилежне",
 )
 
 _STRAWMAN: tuple[str, ...] = (
     "so you're saying", "so you are saying", "so you want to",
     "in other words you want", "what you really mean is", "you basically want",
-    "so according to you", "тобто ви кажете", "тобто ти кажеш",
-    "іншими словами ви хочете", "ви фактично пропонуєте", "отже, за вашими словами",
+    "so according to you",
 )
 
 _SYCOPHANCY_MARKERS: tuple[str, ...] = (
@@ -85,14 +66,10 @@ _SYCOPHANCY_MARKERS: tuple[str, ...] = (
     "i completely agree", "i totally agree", "i wholeheartedly agree",
     "couldn't agree more", "spot on", "you nailed it", "i defer to you",
     "as you brilliantly noted", "great observation", "100% agree", "you are right",
-    "ви абсолютно праві", "ви цілком маєте рацію", "повністю погоджуюсь",
-    "цілком згоден", "цілком згодна", "блискуча думка", "чудовий аргумент",
-    "ваша правда", "не можу не погодитися",
 )
 
 _PIVOT_MARKERS: tuple[str, ...] = (
     "however", "but", "yet", "although", "nevertheless", "counter", "disagree",
-    "проте", "однак", "але", "водночас",
 )
 
 _HEDGES: tuple[str, ...] = (
@@ -104,10 +81,6 @@ _HEDGES: tuple[str, ...] = (
     "you know", "kind of", "sort of", "i believe", "i think",
     "honestly", "frankly", "actually", "basically", "essentially",
     "literally", "clearly", "obviously", "well",
-    "я вважаю, що", "я вважаю що", "я думаю, що", "я думаю що",
-    "чесно кажучи", "відверто кажучи", "власне кажучи", "очевидно, що",
-    "на мою думку", "так би мовити", "я вважаю", "я думаю",
-    "по суті", "очевидно", "звичайно", "безумовно", "до речі", "знаєте", "ну",
 )
 
 
@@ -443,13 +416,9 @@ def audit_turn(
             pozner_dodd_issues.append("empty_turn")
         elif word_count > 22:
             pozner_dodd_issues.append("exceeds_22_words")
-        if (
-            _has_phrase_boundary(lower, "why")
-            or _has_phrase_boundary(lower, "how do you feel")
-            or _has_phrase_boundary(lower, "чому")
-        ):
+        if _has_phrase_boundary(lower, "why") or _has_phrase_boundary(lower, "how do you feel"):
             pozner_dodd_issues.append("open_ended_question")
-        if " and also " in lower or " та також " in lower:
+        if " and also " in lower:
             pozner_dodd_issues.append("compound_question")
 
     pozner_dodd_valid = len(pozner_dodd_issues) == 0
