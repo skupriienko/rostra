@@ -1,6 +1,10 @@
 # rostra
 
-`rostra` is a zero-dependency dialectical multi-agent debate protocol, Dung Abstract Argumentation Framework (AF) solver, and adversarial arena engine. It pairs a `#![forbid(unsafe_code)]` Pure Safe Rust worker (`rostra-worker --worker`) with an exact-parity pure-Python fallback, a **164-entry (8-tradition)** cross-tradition catalog of rules, axioms, mechanics, theoretical laws, standards, and practical tips, an A2A-compatible speech-act wire protocol, an 11-command CLI, and a 9-tool Stdio JSON-RPC 2.0 MCP server.
+[![Version](https://img.shields.io/badge/version-1.1.1-blue.svg)](https://github.com/skupriienko/rostra/releases)
+[![Python 3.10+](https://img.shields.io/badge/python-3.10+-blue.svg)](https://www.python.org/downloads/)
+[![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-blue.svg)](LICENSE)
+
+Multi-agent debates often collapse into sycophantic consensus, circular arguments, or unverified rulings. `rostra` eliminates ungrounded agent agreement with a deterministic Dung Abstract Argumentation Framework (AF) solver, a 164-entry (8-tradition) fallacy and communication-science catalog, four structured adversarial/collaborative arenas, an 11-command CLI, and a 9-tool Stdio JSON-RPC 2.0 MCP server backed by a `#![forbid(unsafe_code)]` Pure Safe Rust worker (`rostra-worker --worker`).
 
 ## Key Capabilities
 
@@ -36,7 +40,7 @@ verdict = rostra.debate_rationale_layers(
             "name": "SafeRustWorker",
             "scores": {"safety": 9.5, "latency": 8.5, "simplicity": 8.0},
             "complexity": 2.0,
-            "evidence": "Zero unsafe blocks; latency < 1 ms p99 across 200 calls.",
+            "evidence": "Zero raw-pointer blocks; latency < 1 ms p99 across 200 calls.",
             "risk": "Pipe serialization adds ~80 us per call.",
             "falsifier": "Rollback if pipe latency > 5 ms p99.",
         },
@@ -104,6 +108,17 @@ PYTHONPATH=src python -m rostra.cli debate-rationale --motion "Adopt Dung AF" --
 PYTHONPATH=src python -m rostra.cli benchmark --iterations 50 --json
 ```
 
+## Technical Architecture & Specialist Reference
+
+- **Dung Grounded Semantics:** `solve_dung_raw` computes grounded extensions via iterative characteristic-function fixpoint over directed attack graphs with reinstatement tracking and minority-shield protection.
+- **Pure-Safe Rust Worker:** `rust/Cargo.toml` (`#![forbid(unsafe_code)]`) compiles `rostra-worker` (`--worker` line-delimited JSON stdio IPC) with `weakref.finalize` cleanup and exact pure-Python fallback (`ROSTRA_DISABLE_RUST=1`).
+- **MCP Server Guardrails:** `rostra-mcp` enforces a 4 MiB stdin line ceiling (`MAX_STDIN_LINE_BYTES = 4_194_304`) across 9 JSON-RPC 2.0 tools.
+- **Specifications:** See [docs/spec.md](docs/spec.md).
+
 ## When NOT to Use
 
 Do **not** use `rostra` as a generic LLM chat wrapper or vector retrieval database. It is built strictly for structured dialectical debate, Dung argumentation resolution, turn auditing, and verifiable multi-agent rulings.
+
+## Maintainer
+
+Serhii Kupriienko (@skupriienko) — https://github.com/skupriienko · https://skupriienko.github.io/

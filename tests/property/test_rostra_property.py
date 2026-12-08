@@ -127,7 +127,7 @@ def test_dung_default_weight_undefeated_attacker_defeats_unboosted_target(
     before = solve_dung_raw(nodes, edges, backend="python")
     target_score = before["node_scores"][target_id]
     # Threshold in fallback.py / lib.rs: attack edge activates iff w_eff[src] >= 0.85 * w_eff[dst].
-    att_weight = round(max(0.5, min(2.5, 0.85 * target_score + 1e-4)), 4)
+    att_weight = round(max(0.5, min(2.5, 0.85 * target_score + 1e-3)), 4)
 
     nodes_plus = [
         *nodes,

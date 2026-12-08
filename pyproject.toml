@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "rostra"
-version = "1.1.0"
-description = "Zero-dependency dialectical multi-agent debate protocol, Dung argumentation solver, and adversarial arena engine with Pure Safe Rust core, CLI, and MCP server."
+version = "1.1.1"
+description = "Eliminates sycophantic multi-agent groupthink and unverified rulings with a Dung Abstract Argumentation solver, 164-entry fallacy/communication-science catalog, and Pure Safe Rust worker."
 readme = "README.md"
 authors = [
     { name = "Serhii Kupriienko", email = "61395455+skupriienko@users.noreply.github.com" }

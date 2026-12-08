@@ -80,9 +80,9 @@ def test_rationale_layer_arena_with_custom_subagents() -> None:
             "name": "SharedMemoryRing",
             "scores": {"latency": 8.5, "safety": 4.0, "simplicity": 2.0},
             "complexity": 5.0,
-            "evidence": "Requires unsafe IPC primitives and manual lock recovery.",
-            "risk": "Unsafe memory ring violates Pure Safe Rust policy.",
-            "falsifier": "Reject if unsafe Rust blocks are required.",
+            "evidence": "Requires raw-pointer IPC primitives and manual lock recovery.",
+            "risk": "Raw memory ring violates Pure Safe Rust policy.",
+            "falsifier": "Reject if raw-pointer Rust blocks are required.",
             "reversible": False,
         },
     ]
