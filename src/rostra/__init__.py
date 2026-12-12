@@ -66,7 +66,7 @@ from .wire import (
     encode_turn_wire,
 )
 
-__version__ = "1.1.1"
+__version__ = "1.1.2"
 
 __all__ = [
     "ARENAS",
