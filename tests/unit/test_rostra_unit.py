@@ -84,7 +84,9 @@ def test_catalog_all_eight_traditions_present() -> None:
         assert len(list_rules(tradition=tradition)) > 0
 
     assert len(list_rules(tradition="comm")) == 48
-    assert len(list_rules(tradition="eristic")) == len(list_rules(tradition=LOGICAL_ERISTIC_DEFENSE))
+    assert len(list_rules(tradition="eristic")) == len(
+        list_rules(tradition=LOGICAL_ERISTIC_DEFENSE)
+    )
 
 
 @pytest.mark.parametrize(
@@ -735,7 +737,7 @@ def test_catalog_author_provenance_and_english_normalization() -> None:
 
 def test_collaborative_review_team_media_kinds_disciplines_and_exports() -> None:
     """CollaborativeReviewTeam supports all media categories, target kinds, custom disciplines, and exports."""
-    assert rostra.__version__ == "1.1.2"
+    assert rostra.__version__ == "1.2.1"
     expected_exports = {
         "CollaborativeMediumProfile",
         "CollaborativeReviewTeam",
@@ -771,7 +773,7 @@ def test_collaborative_review_team_media_kinds_disciplines_and_exports() -> None
     assert forced_type.category == "arena"
 
     # All target kinds (inferred + explicit)
-    assert rostra.TARGET_KINDS == ("tool", "topic", "goal", "any")
+    assert rostra.TARGET_KINDS == ("tool", "topic", "goal", "encyclopedic_article", "any")
     assert rostra.infer_target_kind("Harden REST API Gateway CLI") == "tool"
     assert rostra.infer_target_kind("Empirical methodology for AI governance debate") == "topic"
     assert rostra.infer_target_kind("Achieve Q3 zero-downtime migration milestone") == "goal"

@@ -145,10 +145,7 @@ def _make_adversarial_text(rng: random.Random, *, min_len: int = 0, max_len: int
         return " ".join(chunks[: rng.randint(2, len(chunks))])
     if kind == 5:
         # English debate tokens with mixed punctuation
-        words = [
-            rng.choice(_EN_TOKENS)
-            for _ in range(rng.randint(1, 35))
-        ]
+        words = [rng.choice(_EN_TOKENS) for _ in range(rng.randint(1, 35))]
         suffix = rng.choice(["?", '?"', "!", ".", "", "..."])
         return " ".join(words) + suffix
     if kind == 6:
@@ -216,9 +213,7 @@ def _assert_wire_schema(
     if rust_backend:
         # Rust `split_whitespace()` treats Unicode White_Space (not ASCII FS/GS/RS/US \x1c-\x1f) as delimiters.
         rust_words = [
-            tok
-            for tok in re.split(r"[ \t\n\r\x0b\x0c\u00a0]+", res["clean_claim"].strip())
-            if tok
+            tok for tok in re.split(r"[ \t\n\r\x0b\x0c\u00a0]+", res["clean_claim"].strip()) if tok
         ]
         assert len(rust_words) <= cap
     else:
@@ -232,7 +227,13 @@ def _assert_dung_schema_and_partition(
     strict_partition: bool = True,
 ) -> None:
     assert set(res.keys()) == _DUNG_KEYS
-    for key in ("grounded_ids", "rejected_ids", "undecided_ids", "reinstated_ids", "minority_shield_ids"):
+    for key in (
+        "grounded_ids",
+        "rejected_ids",
+        "undecided_ids",
+        "reinstated_ids",
+        "minority_shield_ids",
+    ):
         assert isinstance(res[key], list)
         assert all(isinstance(item, str) for item in res[key])
 
@@ -264,7 +265,17 @@ def _assert_dung_schema_and_partition(
 def test_fuzz_audit_turn_python_and_rust() -> None:
     """Fuzz audit_turn and audit_turn_raw across 120+ seeded adversarial inputs."""
     rng = random.Random(FUZZ_SEED)
-    acts = ("OPENING", "REBUT", "CLOSING", "CROSS_EXAM", "POI", "cross-exam", "", "UNKNOWN", " poi ")
+    acts = (
+        "OPENING",
+        "REBUT",
+        "CLOSING",
+        "CROSS_EXAM",
+        "POI",
+        "cross-exam",
+        "",
+        "UNKNOWN",
+        " poi ",
+    )
     rust_active = using_rust_backend()
 
     cases: list[tuple[str, str, str, str, bool]] = [
@@ -395,9 +406,27 @@ def test_fuzz_solve_dung_python_and_rust() -> None:
         ([], [("GHOST_1", "GHOST_2", "attack"), ("GHOST_2", "GHOST_3", "support")]),
         (
             [
-                {"id": "W_NEG", "stance": "PRO", "evidence_weight": -100.0, "value_rank": -10.0, "is_minority": True},
-                {"id": "W_ZERO", "stance": "CON", "evidence_weight": 0.0, "value_rank": 0.0, "is_minority": False},
-                {"id": "W_HUGE", "stance": "PRO", "evidence_weight": 1e9, "value_rank": 100.0, "is_minority": True},
+                {
+                    "id": "W_NEG",
+                    "stance": "PRO",
+                    "evidence_weight": -100.0,
+                    "value_rank": -10.0,
+                    "is_minority": True,
+                },
+                {
+                    "id": "W_ZERO",
+                    "stance": "CON",
+                    "evidence_weight": 0.0,
+                    "value_rank": 0.0,
+                    "is_minority": False,
+                },
+                {
+                    "id": "W_HUGE",
+                    "stance": "PRO",
+                    "evidence_weight": 1e9,
+                    "value_rank": 100.0,
+                    "is_minority": True,
+                },
             ],
             [
                 {"source": "W_NEG", "target": "W_HUGE", "relation": "attack"},
@@ -538,7 +567,11 @@ def test_fuzz_mcp_server_stdio_and_jsonrpc() -> None:
         if i < len(malformed_samples):
             line = malformed_samples[i]
         else:
-            raw = _make_adversarial_text(rng, min_len=2, max_len=80).replace("\n", " ").replace("\r", " ")
+            raw = (
+                _make_adversarial_text(rng, min_len=2, max_len=80)
+                .replace("\n", " ")
+                .replace("\r", " ")
+            )
             if not raw.strip():
                 raw = "{broken"
             try:
@@ -589,15 +622,27 @@ def test_fuzz_mcp_server_stdio_and_jsonrpc() -> None:
         if choice == 0:
             req: dict[str, Any] = {"jsonrpc": "2.0", "id": req_id}
         elif choice == 1:
-            req = {"jsonrpc": "2.0", "id": req_id, "method": f"unknown/{idx}", "params": rng.choice([None, [], 123, "bad"])}
+            req = {
+                "jsonrpc": "2.0",
+                "id": req_id,
+                "method": f"unknown/{idx}",
+                "params": rng.choice([None, [], 123, "bad"]),
+            }
         elif choice == 2:
-            req = {"jsonrpc": "2.0", "id": req_id, "method": "ping", "params": rng.choice([None, [], 123, "bad", True])}
+            req = {
+                "jsonrpc": "2.0",
+                "id": req_id,
+                "method": "ping",
+                "params": rng.choice([None, [], 123, "bad", True]),
+            }
         else:
             req = {
                 "jsonrpc": "2.0",
                 "id": req_id,
                 "method": "initialize",
-                "params": {"protocolVersion": rng.choice(["2026-07-28", "1999-01-01", 123, None, ["bad"]])},
+                "params": {
+                    "protocolVersion": rng.choice(["2026-07-28", "1999-01-01", 123, None, ["bad"]])
+                },
             }
         direct = handle_jsonrpc_request(req)
         assert direct is not None
@@ -613,14 +658,29 @@ def test_fuzz_mcp_server_stdio_and_jsonrpc() -> None:
         ({"name": "rostra_audit_turn", "arguments": {}}, True),
         # str(123) coerces cleanly in handle_tool_call -> isError=False
         ({"name": "rostra_audit_turn", "arguments": {"text": 123}}, False),
-        ({"name": "rostra_compress_wire", "arguments": {"claim": "ok", "max_claim_words": "bad"}}, True),
+        (
+            {
+                "name": "rostra_compress_wire",
+                "arguments": {"claim": "ok", "max_claim_words": "bad"},
+            },
+            True,
+        ),
         ({"name": "rostra_solve_dung", "arguments": {"nodes": "not-a-list", "edges": 42}}, True),
         ({"name": "rostra_debate_rationale", "arguments": {"motion": "M", "options": 123}}, True),
         ({"name": "rostra_debate_rationale", "arguments": {"motion": "M", "options": []}}, True),
         # str is a Sequence[str], so _normalize_rationale_options("bad") yields 3 options -> isError=False
-        ({"name": "rostra_debate_rationale", "arguments": {"motion": "M", "options": "bad"}}, False),
+        (
+            {"name": "rostra_debate_rationale", "arguments": {"motion": "M", "options": "bad"}},
+            False,
+        ),
         ({"name": "rostra_review_tribunal", "arguments": {"motion": "M", "findings": None}}, True),
-        ({"name": "rostra_redteam_crucible", "arguments": {"motion": "M", "attack_vectors": 1, "defenses": 2}}, True),
+        (
+            {
+                "name": "rostra_redteam_crucible",
+                "arguments": {"motion": "M", "attack_vectors": 1, "defenses": 2},
+            },
+            True,
+        ),
         ({"name": "rostra_rules_catalog", "arguments": {"limit": "bad"}}, True),
         ({"name": "rostra_benchmark", "arguments": {"iterations": "bad"}}, True),
     ]
@@ -666,13 +726,18 @@ def test_fuzz_mcp_server_stdio_and_jsonrpc() -> None:
                         {"id": f"Thesis_{i}", "stance": "PRO", "evidence_weight": 0.9},
                         {"id": f"Antithesis_{i}", "stance": "CON", "evidence_weight": 0.8},
                     ],
-                    "edges": [{"source": f"Thesis_{i}", "target": f"Antithesis_{i}", "relation": "attack"}],
+                    "edges": [
+                        {"source": f"Thesis_{i}", "target": f"Antithesis_{i}", "relation": "attack"}
+                    ],
                 },
             }
         elif tool_choice == 3:
             params = {
                 "name": "rostra_rules_catalog",
-                "arguments": {"query": rng.choice(["Pozner", "Grice", "Povarnin", "nonexistent_term"]), "limit": 5},
+                "arguments": {
+                    "query": rng.choice(["Pozner", "Grice", "Povarnin", "nonexistent_term"]),
+                    "limit": 5,
+                },
             }
         elif tool_choice == 4:
             params = {

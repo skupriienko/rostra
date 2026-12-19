@@ -465,9 +465,7 @@ def catalog_summary() -> dict[str, Any]:
         tag_counts.update(rule.tags)
 
     authors = sorted({r.author for r in DISPUTE_RULES})
-    top_tags = dict(
-        sorted(tag_counts.items(), key=lambda item: (-item[1], item[0]))[:20]
-    )
+    top_tags = dict(sorted(tag_counts.items(), key=lambda item: (-item[1], item[0]))[:20])
     ordered_kinds = tuple(dict.fromkeys((*KINDS, *sorted(kind_counts))))
 
     return {
@@ -475,9 +473,7 @@ def catalog_summary() -> dict[str, Any]:
         "traditions": {t: tradition_counts.get(t, 0) for t in TRADITIONS},
         "arenas": {a: arena_counts.get(a, 0) for a in ARENAS},
         "kind_counts": {k: kind_counts.get(k, 0) for k in ordered_kinds},
-        "severities": {
-            s: severity_counts.get(s, 0) for s in ("critical", "high", "medium", "low")
-        },
+        "severities": {s: severity_counts.get(s, 0) for s in ("critical", "high", "medium", "low")},
         "unique_authors": len(authors),
         "authors": authors,
         "total_tags": len(tag_counts),

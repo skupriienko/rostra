@@ -113,12 +113,18 @@ def _build_parser() -> argparse.ArgumentParser:
     p_aud.add_argument("--act", default="ASSERT")
     p_aud.add_argument("--prior-text", default="")
     p_aud.add_argument("--evidence-ref", action="store_true")
-    p_aud.add_argument("--recap-target", default="", help="Optional target claim for Closed-Loop Recap Receipt")
+    p_aud.add_argument(
+        "--recap-target", default="", help="Optional target claim for Closed-Loop Recap Receipt"
+    )
     p_aud.add_argument("--json", action="store_true")
 
     p_solve = sub.add_parser("solve", help="Solve a Dung Abstract Argumentation Framework")
-    p_solve.add_argument("--nodes", "--arguments", dest="nodes", required=True, help="JSON list or CSV")
-    p_solve.add_argument("--edges", "--attacks", dest="edges", required=True, help="JSON list or 'A->B,B->C'")
+    p_solve.add_argument(
+        "--nodes", "--arguments", dest="nodes", required=True, help="JSON list or CSV"
+    )
+    p_solve.add_argument(
+        "--edges", "--attacks", dest="edges", required=True, help="JSON list or 'A->B,B->C'"
+    )
     p_solve.add_argument("--json", action="store_true")
 
     p_deb = sub.add_parser("debate-rationale", help="Run RationaleLayerArena (L1..L5 + Dung/MCDA)")
@@ -137,8 +143,12 @@ def _build_parser() -> argparse.ArgumentParser:
 
     p_red = sub.add_parser("redteam", help="Run RedTeamCrucible")
     p_red.add_argument("--motion", required=True)
-    p_red.add_argument("--attacks", required=True, help="JSON list or comma-separated attack vectors")
-    p_red.add_argument("--defenses", required=True, help="JSON list or comma-separated defense controls")
+    p_red.add_argument(
+        "--attacks", required=True, help="JSON list or comma-separated attack vectors"
+    )
+    p_red.add_argument(
+        "--defenses", required=True, help="JSON list or comma-separated defense controls"
+    )
     p_red.add_argument("--semantics", default="grounded")
     p_red.add_argument("--json", action="store_true")
 
@@ -163,7 +173,7 @@ def _build_parser() -> argparse.ArgumentParser:
     p_rt.add_argument(
         "--target-kind",
         "-k",
-        choices=["auto", "tool", "topic", "goal", "any"],
+        choices=["auto", "tool", "topic", "goal", "encyclopedic_article", "any"],
         default="auto",
     )
     p_rt.add_argument(

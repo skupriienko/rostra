@@ -132,7 +132,9 @@ def benchmark_backends(iterations: int = 200) -> dict[str, Any]:
     for _ in range(iters):
         fallback.solve_dung(sample_nodes, sample_edges)
         fallback.audit_turn(sample_motion, "OPENING", sample_text, "", True)
-        fallback.compress_wire("T1", "Pro", "OPENING", "Motion", sample_text, "BENCH-1", "Pipe avoids fork", 20)
+        fallback.compress_wire(
+            "T1", "Pro", "OPENING", "Motion", sample_text, "BENCH-1", "Pipe avoids fork", 20
+        )
     py_us = ((time.perf_counter() - t0) / iters) * 1_000_000.0
 
     rust_avail = using_rust_backend()
@@ -142,8 +144,23 @@ def benchmark_backends(iterations: int = 200) -> dict[str, Any]:
         t1 = time.perf_counter()
         for _ in range(rust_iters):
             solve_dung_raw(sample_nodes, sample_edges, backend="rust")
-            audit_turn_raw(sample_text, motion=sample_motion, act="OPENING", has_evidence_ref=True, backend="rust")
-            compress_wire_raw(sample_text, turn_id="T1", speaker="Pro", act="OPENING", target="Motion", data_ref="BENCH-1", warrant="Pipe avoids fork", backend="rust")
+            audit_turn_raw(
+                sample_text,
+                motion=sample_motion,
+                act="OPENING",
+                has_evidence_ref=True,
+                backend="rust",
+            )
+            compress_wire_raw(
+                sample_text,
+                turn_id="T1",
+                speaker="Pro",
+                act="OPENING",
+                target="Motion",
+                data_ref="BENCH-1",
+                warrant="Pipe avoids fork",
+                backend="rust",
+            )
         rust_us = ((time.perf_counter() - t1) / rust_iters) * 1_000_000.0
 
     speedup = round(py_us / rust_us, 2) if (rust_us is not None and rust_us > 0) else None

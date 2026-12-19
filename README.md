@@ -1,6 +1,6 @@
 # rostra
 
-[![Version](https://img.shields.io/badge/version-1.1.1-blue.svg)](https://github.com/skupriienko/rostra/releases)
+[![Version](https://img.shields.io/badge/version-1.2.0-blue.svg)](https://github.com/skupriienko/rostra/releases)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10+-blue.svg)](https://www.python.org/downloads/)
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-blue.svg)](LICENSE)
 
@@ -13,7 +13,7 @@ Multi-agent debates often collapse into sycophantic consensus, circular argument
   - `RationaleLayerArena` / `debate_rationale_layers`: L1–L5 subagent counsel + Rules of the Road + Sunstein Blind Pre-Commit + Pozner-Dodd Cross-Exam + Point of Order fallacy strikes + Dung/MCDA ruling + discarded options rationale + minority report.
   - `CodeReviewTribunal` / `run_code_review_tribunal`: Author, Skeptic, Security Sentinel, and Arbiter counsels resolving findings vs. verified mitigations.
   - `RedTeamCrucible` / `run_redteam_crucible`: Red Team Lead, Blue Team Defender, Chaos Verifier, and Crucible Judge evaluating attack vectors vs. defense controls.
-  - `CollaborativeReviewTeam` / `run_collaborative_review` / `build_review_team_charter`: Multi-discipline collaborative review engine across any medium, collaborative tool, arena, or place (`roundtable`, `workshop`, `studio`, `symposium`, `tribunal`, `war_room`, `forum`, or custom media) for any tool, topic, or goal—supporting both `"become"` charter generation and 4-stage blind pre-commit, cross-pollination, Dung/MCDA synthesis, and minority dissent protection.
+  - `CollaborativeReviewTeam` / `run_collaborative_review` / `build_review_team_charter`: Multi-discipline collaborative review engine across any medium, collaborative tool, arena, or place (`roundtable`, `workshop`, `studio`, `symposium`, `tribunal`, `war_room`, `forum`, `editorial_board`, or custom media) for any tool, topic, goal, or `encyclopedic_article`—supporting both `"become"` charter generation and 4-stage blind pre-commit, cross-pollination, Dung/MCDA synthesis, and minority dissent protection.
   - **Executable Communication-Science Mechanics (`arenas.py`):** **Code-Alignment / Semantic Barrier Check** (pinning motion terms prior to cross-examination), **No-Coercion / Adult-to-Adult Filter** (flagging stick-arguments and coercive ultimatums in openings and turns), and **Closed-Loop Recap Receipt** (optional `recap_target` / Rogers-Farson mirror-sense verification in rebuttals).
 - **Turn Auditing & Point-of-Order Catalog (`audit_turn_raw` / `audit_turn_with_comm_mechanics`):** Detects 6 fallacy families, thesis drift, sycophancy, Grice novelty deficit, Pozner-Dodd cross-examination violations, coercion/ultimatums, and semantic barriers, mapped to **164 entries across 8 traditions** (`ERIS`, `PARL`, `TRIAL`, `RHET`, `ACAD`, `SOC`, `PROTO`, `COMM` / `COMMUNICATION_SCIENCE_AXIOMS`) and 6 `kind` categories (`axiom`, `rule`, `mechanic`, `theoretical_law`, `standard`, `practical_tip`) filterable via `--kind` / `kind`.
 - **Sparse Wire Compression & Optional Bridges:** Composes STE-100 `@turn` framing with optional `pause-effect`, `eloquence-engine`, `ste-writer`, and `rationale-engine` MCDA (`bridges.py`), with zero-dependency built-in fallbacks.

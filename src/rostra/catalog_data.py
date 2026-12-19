@@ -519,9 +519,7 @@ RAW_DISPUTE_RULES: tuple[dict[str, Any], ...] = (
         "tradition": PARLIAMENTARY_PROCEDURE,
         "arena": "parliamentary",
         "author": "Neill Harvey-Smith",
-        "source_work": (
-            "The Practical Guide to Debating: Worlds Style / British Parliamentary"
-        ),
+        "source_work": ("The Practical Guide to Debating: Worlds Style / British Parliamentary"),
         "title": "Points of Information & Comparative Burden Weighing",
         "principle": (
             "Competitive parliamentary debate forbids ignoring live Points of "
@@ -594,8 +592,7 @@ RAW_DISPUTE_RULES: tuple[dict[str, Any], ...] = (
             "unadorned documentary timeline."
         ),
         "wire_invariant": (
-            "Penalize unverified superlatives and exclamation inflation in "
-            "evidentiary submissions."
+            "Penalize unverified superlatives and exclamation inflation in evidentiary submissions."
         ),
         "severity": "medium",
         "tags": ("trial", "quintilian", "ethos", "restraint"),
@@ -721,8 +718,7 @@ RAW_DISPUTE_RULES: tuple[dict[str, Any], ...] = (
             "prior record, then confront verbatim."
         ),
         "tactical_move": (
-            "Close every escape route before reading the contradicting document "
-            "aloud verbatim."
+            "Close every escape route before reading the contradicting document aloud verbatim."
         ),
         "counter_move": (
             "Verify full surrounding context of the prior statement to expose "
@@ -837,8 +833,7 @@ RAW_DISPUTE_RULES: tuple[dict[str, Any], ...] = (
             "to every exhibit before citing it in argument."
         ),
         "wire_invariant": (
-            "Reject citations referencing artifact_ids lacking verified hash or "
-            "provenance_record."
+            "Reject citations referencing artifact_ids lacking verified hash or provenance_record."
         ),
         "severity": "critical",
         "tags": ("trial", "mauet", "foundation", "provenance"),
@@ -883,12 +878,10 @@ RAW_DISPUTE_RULES: tuple[dict[str, Any], ...] = (
             "distinguish its ratio decidendi cleanly."
         ),
         "tactical_move": (
-            "Cite the opponent's omission of binding adverse authority as a "
-            "fatal candor failure."
+            "Cite the opponent's omission of binding adverse authority as a fatal candor failure."
         ),
         "counter_move": (
-            "Explicitly separate dicta from binding holding and map material "
-            "factual distinctions."
+            "Explicitly separate dicta from binding holding and map material factual distinctions."
         ),
         "wire_invariant": (
             "Require explicit disposition (DISTINGUISH or OVERRULE_REQUEST) for "
@@ -910,8 +903,7 @@ RAW_DISPUTE_RULES: tuple[dict[str, Any], ...] = (
             "witness has zero room to spin."
         ),
         "tactical_move": (
-            "Break compound assertions into single-fact yes/no propositions "
-            "anchored to documents."
+            "Break compound assertions into single-fact yes/no propositions anchored to documents."
         ),
         "counter_move": (
             "Refuse binary yes/no traps on compound or false-premise questions "
@@ -1009,9 +1001,7 @@ RAW_DISPUTE_RULES: tuple[dict[str, Any], ...] = (
         "tradition": TRIAL_ADVOCACY_ADVERSARIAL,
         "arena": "judicial_trial",
         "author": "Rick Friedman & Patrick Malone",
-        "source_work": (
-            "Rules of the Road: A Plaintiff Lawyer's Guide to Proving Liability"
-        ),
+        "source_work": ("Rules of the Road: A Plaintiff Lawyer's Guide to Proving Liability"),
         "title": "Anchor Liability to Universal Operational Rules",
         "principle": (
             "Vague accusations of 'unreasonableness' fail; establish simple, "
@@ -1038,9 +1028,7 @@ RAW_DISPUTE_RULES: tuple[dict[str, Any], ...] = (
         "tradition": TRIAL_ADVOCACY_ADVERSARIAL,
         "arena": "judicial_trial",
         "author": "Rick Friedman & Patrick Malone",
-        "source_work": (
-            "Rules of the Road: A Plaintiff Lawyer's Guide to Proving Liability"
-        ),
+        "source_work": ("Rules of the Road: A Plaintiff Lawyer's Guide to Proving Liability"),
         "title": "Expose Institutional Confusion & Deflection Defenses",
         "principle": (
             "Defending parties often manufacture fog—'it is too complex for "
@@ -1083,8 +1071,7 @@ RAW_DISPUTE_RULES: tuple[dict[str, Any], ...] = (
             "why didn't they...') as a reversal of the burden of proof."
         ),
         "wire_invariant": (
-            "Forbid converting ABSENCE_OF_EVIDENCE or SILENCE into affirmative "
-            "PROOF_OF_FAULT."
+            "Forbid converting ABSENCE_OF_EVIDENCE or SILENCE into affirmative PROOF_OF_FAULT."
         ),
         "severity": "critical",
         "tags": ("trial", "koni", "ethics", "burden-of-proof"),
@@ -1518,8 +1505,7 @@ RAW_DISPUTE_RULES: tuple[dict[str, Any], ...] = (
             "rather than leaving the bridge implicit."
         ),
         "wire_invariant": (
-            "Require every argument object to populate non-empty {claim, "
-            "grounds, warrant} fields."
+            "Require every argument object to populate non-empty {claim, grounds, warrant} fields."
         ),
         "severity": "critical",
         "tags": ("eristic", "toulmin", "warrant", "argument-structure"),
@@ -1599,8 +1585,7 @@ RAW_DISPUTE_RULES: tuple[dict[str, Any], ...] = (
             "that none of those defeaters are active."
         ),
         "wire_invariant": (
-            "Require non-empty rebuttal_conditions[] on every non-tautological "
-            "proposal."
+            "Require non-empty rebuttal_conditions[] on every non-tautological proposal."
         ),
         "severity": "high",
         "tags": ("eristic", "toulmin", "rebuttal", "defeasibility"),
@@ -1680,8 +1665,7 @@ RAW_DISPUTE_RULES: tuple[dict[str, Any], ...] = (
             "from bare repetition of already-answered doubts."
         ),
         "wire_invariant": (
-            "Track active_burden_holder dynamically per scheme critical_question "
-            "state."
+            "Track active_burden_holder dynamically per scheme critical_question state."
         ),
         "severity": "high",
         "tags": ("eristic", "walton", "burden-of-proof", "dialogue-games"),
@@ -1737,8 +1721,7 @@ RAW_DISPUTE_RULES: tuple[dict[str, Any], ...] = (
             "whether any logos syllogism survives."
         ),
         "wire_invariant": (
-            "Require logos_evidence_count >= 1 before allowing motivational or "
-            "urgency framing."
+            "Require logos_evidence_count >= 1 before allowing motivational or urgency framing."
         ),
         "severity": "high",
         "tags": ("rhetoric", "aristotle", "logos-ethos-pathos", "pathos-hijack"),
@@ -1764,8 +1747,7 @@ RAW_DISPUTE_RULES: tuple[dict[str, Any], ...] = (
             "skeptical audience if stated aloud."
         ),
         "wire_invariant": (
-            "Expand suppressed major premises explicitly when auditing compact "
-            "deliberative claims."
+            "Expand suppressed major premises explicitly when auditing compact deliberative claims."
         ),
         "severity": "high",
         "tags": ("rhetoric", "aristotle", "enthymeme", "hidden-premise"),
@@ -1791,8 +1773,7 @@ RAW_DISPUTE_RULES: tuple[dict[str, Any], ...] = (
             "across ideological or faction boundaries."
         ),
         "wire_invariant": (
-            "Evaluate rationale invariance under role-reversal and impartial "
-            "observer framing."
+            "Evaluate rationale invariance under role-reversal and impartial observer framing."
         ),
         "severity": "high",
         "tags": ("rhetoric", "perelman", "universal-audience", "impartiality"),
@@ -1925,9 +1906,7 @@ RAW_DISPUTE_RULES: tuple[dict[str, Any], ...] = (
             "Expose when an engaging narrative has no logical bridge back to "
             "the speaker's actual policy recommendation."
         ),
-        "wire_invariant": (
-            "Require every supporting section to reference root throughline_id."
-        ),
+        "wire_invariant": ("Require every supporting section to reference root throughline_id."),
         "severity": "medium",
         "tags": ("rhetoric", "anderson", "throughline", "coherence"),
     },
@@ -1951,8 +1930,7 @@ RAW_DISPUTE_RULES: tuple[dict[str, Any], ...] = (
             "a viable third hybrid path."
         ),
         "wire_invariant": (
-            "Check contrastive option framing preserves exhaustive coverage of "
-            "viable alternatives."
+            "Check contrastive option framing preserves exhaustive coverage of viable alternatives."
         ),
         "severity": "low",
         "tags": ("rhetoric", "atkinson", "tricolon", "contrastive-pair"),
@@ -2028,8 +2006,7 @@ RAW_DISPUTE_RULES: tuple[dict[str, Any], ...] = (
             "under which failure condition."
         ),
         "counter_move": (
-            "Reject policy proposals whose key commitments rely on unowned "
-            "passive nominalizations."
+            "Reject policy proposals whose key commitments rely on unowned passive nominalizations."
         ),
         "wire_invariant": (
             "Require explicit actor, action_verb, and measurable_object in "
@@ -2059,8 +2036,7 @@ RAW_DISPUTE_RULES: tuple[dict[str, Any], ...] = (
             "match calibrated probabilities in the logic layer."
         ),
         "wire_invariant": (
-            "Verify risk framing aligns quantitatively with documented failure "
-            "probabilities."
+            "Verify risk framing aligns quantitatively with documented failure probabilities."
         ),
         "severity": "low",
         "tags": ("rhetoric", "lancaster", "registers", "framing"),
@@ -2086,8 +2062,7 @@ RAW_DISPUTE_RULES: tuple[dict[str, Any], ...] = (
             "technical boundary conditions."
         ),
         "wire_invariant": (
-            "Keep terminal executive summaries concise and free of nested "
-            "multi-clause ambiguity."
+            "Keep terminal executive summaries concise and free of nested multi-clause ambiguity."
         ),
         "severity": "low",
         "tags": ("rhetoric", "noonan", "cadence", "plain-english"),
@@ -2197,8 +2172,7 @@ RAW_DISPUTE_RULES: tuple[dict[str, Any], ...] = (
             "before inspecting test results."
         ),
         "wire_invariant": (
-            "Reject empirical claims lacking a non-empty falsification_criterion "
-            "predicate."
+            "Reject empirical claims lacking a non-empty falsification_criterion predicate."
         ),
         "severity": "critical",
         "tags": ("science", "popper", "falsifiability", "unfalsifiable"),
@@ -2409,12 +2383,9 @@ RAW_DISPUTE_RULES: tuple[dict[str, Any], ...] = (
             "deny confirmatory claim status."
         ),
         "counter_move": (
-            "Commit preregistration_hash prior to running benchmark suites or "
-            "A/B experiments."
+            "Commit preregistration_hash prior to running benchmark suites or A/B experiments."
         ),
-        "wire_invariant": (
-            "Verify commit_ts(preregistered_metrics) < exec_ts(evaluation_run)."
-        ),
+        "wire_invariant": ("Verify commit_ts(preregistered_metrics) < exec_ts(evaluation_run)."),
         "severity": "critical",
         "tags": ("science", "preregistration", "metrics", "methodology"),
     },
@@ -2438,8 +2409,7 @@ RAW_DISPUTE_RULES: tuple[dict[str, Any], ...] = (
             "awaiting an independent holdout run."
         ),
         "wire_invariant": (
-            "Flag unreported metric switching or slice cherry-picking as "
-            "HARKING_VIOLATION."
+            "Flag unreported metric switching or slice cherry-picking as HARKING_VIOLATION."
         ),
         "severity": "critical",
         "tags": ("science", "harking", "cherry-picking", "p-hacking"),
@@ -2522,8 +2492,7 @@ RAW_DISPUTE_RULES: tuple[dict[str, Any], ...] = (
             "conditions in every turn."
         ),
         "wire_invariant": (
-            "Flag turns violating min_evidence_completeness or exceeding "
-            "information_density floor."
+            "Flag turns violating min_evidence_completeness or exceeding information_density floor."
         ),
         "severity": "high",
         "tags": ("social", "grice", "quantity-maxim", "gish-gallop"),
@@ -2549,8 +2518,7 @@ RAW_DISPUTE_RULES: tuple[dict[str, Any], ...] = (
             "every factual statement."
         ),
         "wire_invariant": (
-            "Block unattributed factual assertions lacking source_pointer or "
-            "CONJECTURE marker."
+            "Block unattributed factual assertions lacking source_pointer or CONJECTURE marker."
         ),
         "severity": "critical",
         "tags": ("social", "grice", "quality-maxim", "epistemic-hygiene"),
@@ -2572,12 +2540,10 @@ RAW_DISPUTE_RULES: tuple[dict[str, Any], ...] = (
             "park off-topic points into an async backlog."
         ),
         "counter_move": (
-            "Explicitly state the bridging relevance link before introducing "
-            "cross-domain context."
+            "Explicitly state the bridging relevance link before introducing cross-domain context."
         ),
         "wire_invariant": (
-            "Require every turn payload to link directly to an active "
-            "agenda_item_id."
+            "Require every turn payload to link directly to an active agenda_item_id."
         ),
         "severity": "high",
         "tags": ("social", "grice", "relation-maxim", "red-herring"),
@@ -2653,8 +2619,7 @@ RAW_DISPUTE_RULES: tuple[dict[str, Any], ...] = (
             "normative legitimacy, speaker sincerity/disclosure)."
         ),
         "counter_move": (
-            "Disclose incentives, constraints, and preferred exit criteria "
-            "transparently upfront."
+            "Disclose incentives, constraints, and preferred exit criteria transparently upfront."
         ),
         "wire_invariant": (
             "Require explicit disclosure of goal_constraints and "
@@ -2738,8 +2703,7 @@ RAW_DISPUTE_RULES: tuple[dict[str, Any], ...] = (
             "shifts can be audited for genuine evidence vs. conformity."
         ),
         "wire_invariant": (
-            "Seal Round-0 agent positions (blind_precommit) prior to cross-agent "
-            "broadcast."
+            "Seal Round-0 agent positions (blind_precommit) prior to cross-agent broadcast."
         ),
         "severity": "critical",
         "tags": ("social", "sunstein", "blind-precommit", "anti-cascade"),
@@ -2872,8 +2836,7 @@ RAW_DISPUTE_RULES: tuple[dict[str, Any], ...] = (
             "inspect primary sources directly."
         ),
         "counter_move": (
-            "Reject bloated inline file dumps and require compact verifiable "
-            "pointers instead."
+            "Reject bloated inline file dumps and require compact verifiable pointers instead."
         ),
         "wire_invariant": (
             "Enforce payload_bytes <= wire_cap and require artifact_pointer "
@@ -2930,8 +2893,7 @@ RAW_DISPUTE_RULES: tuple[dict[str, Any], ...] = (
             "that overturned your prior belief."
         ),
         "wire_invariant": (
-            "Reject position_delta != 0 unless accompanied by non-empty "
-            "persuasive_evidence_ref."
+            "Reject position_delta != 0 unless accompanied by non-empty persuasive_evidence_ref."
         ),
         "severity": "critical",
         "tags": ("protocol", "sparse-mad", "anti-sycophancy", "independence"),
@@ -2942,8 +2904,7 @@ RAW_DISPUTE_RULES: tuple[dict[str, Any], ...] = (
         "arena": "subagent_protocol",
         "author": "Phan Minh Dung",
         "source_work": (
-            "On the Acceptability of Arguments and Its Fundamental Role in "
-            "Nonmonotonic Reasoning"
+            "On the Acceptability of Arguments and Its Fundamental Role in Nonmonotonic Reasoning"
         ),
         "title": "Dung AAF Grounded Extension Computation",
         "principle": (
@@ -2972,8 +2933,7 @@ RAW_DISPUTE_RULES: tuple[dict[str, Any], ...] = (
         "arena": "subagent_protocol",
         "author": "Phan Minh Dung",
         "source_work": (
-            "On the Acceptability of Arguments and Its Fundamental Role in "
-            "Nonmonotonic Reasoning"
+            "On the Acceptability of Arguments and Its Fundamental Role in Nonmonotonic Reasoning"
         ),
         "title": "Preferred Semantics & Odd-Cycle Deadlock Resolution",
         "principle": (
@@ -3044,8 +3004,7 @@ RAW_DISPUTE_RULES: tuple[dict[str, Any], ...] = (
             "window for cheap direct verification."
         ),
         "wire_invariant": (
-            "Restrict final adjudicator inspection cost to O(1) pinned leaf "
-            "evidence payload."
+            "Restrict final adjudicator inspection cost to O(1) pinned leaf evidence payload."
         ),
         "severity": "high",
         "tags": ("protocol", "irving-debate", "bounded-judge", "gish-gallop"),
@@ -3098,8 +3057,7 @@ RAW_DISPUTE_RULES: tuple[dict[str, Any], ...] = (
             "omit which agent role executes the check."
         ),
         "wire_invariant": (
-            "Check directive sentences obey active_voice == True and "
-            "word_count <= 25."
+            "Check directive sentences obey active_voice == True and word_count <= 25."
         ),
         "severity": "medium",
         "tags": ("protocol", "ste100", "active-voice", "clarity"),
@@ -3376,8 +3334,7 @@ RAW_DISPUTE_RULES: tuple[dict[str, Any], ...] = (
             "against recap_target."
         ),
         "wire_invariant": (
-            "Verify recap_receipt.verified == True when recap_target is supplied on "
-            "rebuttal turns."
+            "Verify recap_receipt.verified == True when recap_target is supplied on rebuttal turns."
         ),
         "severity": "critical",
         "tags": ("rogers", "farson", "active-listening", "recap", "mechanic"),
@@ -3624,8 +3581,7 @@ RAW_DISPUTE_RULES: tuple[dict[str, Any], ...] = (
             "unpacking background context."
         ),
         "counter_move": (
-            "Strip phatic introductions and boilerplate disclaimers via Pause-Effect "
-            "compression."
+            "Strip phatic introductions and boilerplate disclaimers via Pause-Effect compression."
         ),
         "wire_invariant": (
             "Enforce zero throat-clearing preamble and high initial grice_novelty_ratio "
@@ -3652,8 +3608,7 @@ RAW_DISPUTE_RULES: tuple[dict[str, Any], ...] = (
             "evidence reference, and qualify scope limits explicitly."
         ),
         "counter_move": (
-            "Reject buried ledes and unqualified universal claims lacking primary "
-            "citation anchors."
+            "Reject buried ledes and unqualified universal claims lacking primary citation anchors."
         ),
         "wire_invariant": (
             "Require data_ref != 'NONE' and explicit Toulmin qualifier/falsifier on "
@@ -3680,8 +3635,7 @@ RAW_DISPUTE_RULES: tuple[dict[str, Any], ...] = (
             "evaluating substantive agreement or disagreement."
         ),
         "counter_move": (
-            "Halt cross-examination when mismatched code definitions create phantom "
-            "contradictions."
+            "Halt cross-examination when mismatched code definitions create phantom contradictions."
         ),
         "wire_invariant": (
             "Populate rules_of_the_road.pinned_motion_terms before Stage 2/3 and audit "
@@ -3914,8 +3868,7 @@ RAW_DISPUTE_RULES: tuple[dict[str, Any], ...] = (
             "stricter bar to your artifact than to their own baseline."
         ),
         "wire_invariant": (
-            "Freeze MCDA weights and pass thresholds in rules_of_the_road prior to "
-            "option scoring."
+            "Freeze MCDA weights and pass thresholds in rules_of_the_road prior to option scoring."
         ),
         "severity": "high",
         "tags": ("plevako", "gauge-drift", "double-standard", "invariant", "rule"),
@@ -3969,8 +3922,7 @@ RAW_DISPUTE_RULES: tuple[dict[str, Any], ...] = (
             "impeachment backing."
         ),
         "wire_invariant": (
-            "Require non-empty evidence_refs on every CROSS_EXAM turn in "
-            "RationaleLayerArena."
+            "Require non-empty evidence_refs on every CROSS_EXAM turn in RationaleLayerArena."
         ),
         "severity": "critical",
         "tags": ("porokhovshchikov", "cross-exam", "no-blind-questions", "impeachment", "rule"),
@@ -4049,12 +4001,10 @@ RAW_DISPUTE_RULES: tuple[dict[str, Any], ...] = (
             "similarity against it."
         ),
         "counter_move": (
-            "Trigger immediate Point of Order strike on thesis drift or coercive "
-            "stick-arguments."
+            "Trigger immediate Point of Order strike on thesis drift or coercive stick-arguments."
         ),
         "wire_invariant": (
-            "Enforce thesis_drift == False and coercion_flag == False on every "
-            "audited floor turn."
+            "Enforce thesis_drift == False and coercion_flag == False on every audited floor turn."
         ),
         "severity": "critical",
         "tags": ("povarnin", "thesis-king", "stick-argument", "no-coercion", "axiom"),
@@ -4105,8 +4055,7 @@ RAW_DISPUTE_RULES: tuple[dict[str, Any], ...] = (
             "public camp cannot silently rewrite evaluation criteria."
         ),
         "counter_move": (
-            "Flag face-saving goalpost shifts that rewrite criteria after initial "
-            "evidence fails."
+            "Flag face-saving goalpost shifts that rewrite criteria after initial evidence fails."
         ),
         "wire_invariant": (
             "Require immutable Stage-2 blind_precommits logged prior to cross-exam."
@@ -4176,9 +4125,7 @@ RAW_DISPUTE_RULES: tuple[dict[str, Any], ...] = (
         "arena": "group_deliberation",
         "kind": "theoretical_law",
         "author": "Scott E. Page",
-        "source_work": (
-            "The Difference: How the Power of Diversity Creates Better Groups (2007)"
-        ),
+        "source_work": ("The Difference: How the Power of Diversity Creates Better Groups (2007)"),
         "title": "Diversity Prediction Theorem for Multi-Discipline Review Teams",
         "principle": (
             "Collective prediction error equals average individual error minus "
@@ -4260,7 +4207,13 @@ RAW_DISPUTE_RULES: tuple[dict[str, Any], ...] = (
             "regardless of prose fluency."
         ),
         "severity": "medium",
-        "tags": ("kolenda", "processing-fluency", "cognitive-ease", "persuasion", "theoretical_law"),
+        "tags": (
+            "kolenda",
+            "processing-fluency",
+            "cognitive-ease",
+            "persuasion",
+            "theoretical_law",
+        ),
     },
     {
         "rule_id": "COMM-039",
@@ -4306,12 +4259,10 @@ RAW_DISPUTE_RULES: tuple[dict[str, Any], ...] = (
             "declarative sentences summarizing open triggers."
         ),
         "counter_move": (
-            "Refuse accelerated rapid-fire topic switching by slowing down to one "
-            "claim per turn."
+            "Refuse accelerated rapid-fire topic switching by slowing down to one claim per turn."
         ),
         "wire_invariant": (
-            "Enforce bounded claim count per turn and calm declarative final_ruling "
-            "formatting."
+            "Enforce bounded claim count per turn and calm declarative final_ruling formatting."
         ),
         "severity": "medium",
         "tags": ("lemmermann", "pace", "calm-close", "de-escalation", "practical_tip"),
@@ -4338,8 +4289,7 @@ RAW_DISPUTE_RULES: tuple[dict[str, Any], ...] = (
             "or bounded domains to avoid paradox."
         ),
         "wire_invariant": (
-            "Reject performatively self-refuting theses at admission before Dung AF "
-            "scoring."
+            "Reject performatively self-refuting theses at admission before Dung AF scoring."
         ),
         "severity": "critical",
         "tags": (
@@ -4424,8 +4374,7 @@ RAW_DISPUTE_RULES: tuple[dict[str, Any], ...] = (
             "the contrast registers cleanly."
         ),
         "counter_move": (
-            "Do not mistake rapid uninterrupted speaking volume for evidentiary "
-            "strength."
+            "Do not mistake rapid uninterrupted speaking volume for evidentiary strength."
         ),
         "wire_invariant": (
             "Separate recap acknowledgment from counter-claim boundary cleanly in "
@@ -4447,16 +4396,14 @@ RAW_DISPUTE_RULES: tuple[dict[str, Any], ...] = (
             "grounded authority and prevent emotional contagion during tense disputes."
         ),
         "tactical_move": (
-            "Keep turn register calm, concise, and free of exclamation-driven "
-            "escalation."
+            "Keep turn register calm, concise, and free of exclamation-driven escalation."
         ),
         "counter_move": (
             "Flag shrill, all-caps, or hyper-aroused rhetoric as emotional noise "
             "without factual weight."
         ),
         "wire_invariant": (
-            "Normalize high-arousal rhetorical formatting before evaluating Dung "
-            "evidence_weight."
+            "Normalize high-arousal rhetorical formatting before evaluating Dung evidence_weight."
         ),
         "severity": "medium",
         "tags": ("umn", "low-tone", "cadence", "vocal-authority", "practical_tip"),
@@ -4533,8 +4480,7 @@ RAW_DISPUTE_RULES: tuple[dict[str, Any], ...] = (
             "reversibility rather than forced-compliance threats."
         ),
         "counter_move": (
-            "Reject coercive turns immediately with Point of Order citing COMM-003 "
-            "and COMM-031."
+            "Reject coercive turns immediately with Point of Order citing COMM-003 and COMM-031."
         ),
         "wire_invariant": (
             "Set coercion_flag=True, adult_to_adult_valid=False, passed=False whenever "

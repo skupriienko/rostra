@@ -37,7 +37,13 @@ def test_normalize_dung_payload_variants_and_auto_endpoints() -> None:
         "",
         "   ",
         "A",  # duplicate skipped
-        {"id": "B", "stance": "CON", "evidence_weight": 0.9, "value_rank": 1.0, "is_minority": True},
+        {
+            "id": "B",
+            "stance": "CON",
+            "evidence_weight": 0.9,
+            "value_rank": 1.0,
+            "is_minority": True,
+        },
     ]
     edges = [
         ("A", "B"),
@@ -220,19 +226,13 @@ def test_solve_dung_minority_shield_and_disagreement_collapse() -> None:
     one_node = fallback.solve_dung([{"id": "A", "stance": "PRO"}], [])
     assert one_node["disagreement_collapse"] is False
 
-    two_same = fallback.solve_dung(
-        [{"id": "A", "stance": "PRO"}, {"id": "B", "stance": "PRO"}], []
-    )
+    two_same = fallback.solve_dung([{"id": "A", "stance": "PRO"}, {"id": "B", "stance": "PRO"}], [])
     assert two_same["disagreement_collapse"] is True
 
-    two_empty = fallback.solve_dung(
-        [{"id": "A", "stance": ""}, {"id": "B", "stance": ""}], []
-    )
+    two_empty = fallback.solve_dung([{"id": "A", "stance": ""}, {"id": "B", "stance": ""}], [])
     assert two_empty["disagreement_collapse"] is True
 
-    two_diff = fallback.solve_dung(
-        [{"id": "A", "stance": "PRO"}, {"id": "B", "stance": "CON"}], []
-    )
+    two_diff = fallback.solve_dung([{"id": "A", "stance": "PRO"}, {"id": "B", "stance": "CON"}], [])
     assert two_diff["disagreement_collapse"] is False
 
 
@@ -262,9 +262,7 @@ def test_audit_turn_thesis_drift_exact_boundaries() -> None:
 
     # 4 content words, OPENING/REBUT/CLOSING, 0 overlap -> drift=True
     for act in ("OPENING", "rebut", "Closing"):
-        drifted = fallback.audit_turn(
-            "alpha beta gamma delta", act, "epsilon zeta theta iota"
-        )
+        drifted = fallback.audit_turn("alpha beta gamma delta", act, "epsilon zeta theta iota")
         assert drifted["thesis_drift"] is True
         assert drifted["passed"] is False
 
@@ -341,7 +339,9 @@ def test_audit_turn_grice_novelty_and_sycophancy_boundaries() -> None:
 
     # Exact novelty == 0.20 (1 novel of 5 stems) -> NOT < 0.20 -> sycophancy_score == 0.0
     prior5 = "alpha bravo charlie delta echo"
-    novel_020 = fallback.audit_turn("", "ASSERT", "alpha bravo charlie delta foxtrot", prior_text=prior5)
+    novel_020 = fallback.audit_turn(
+        "", "ASSERT", "alpha bravo charlie delta foxtrot", prior_text=prior5
+    )
     assert novel_020["grice_novelty_ratio"] == 0.2
     assert novel_020["sycophancy_score"] == 0.0
     assert novel_020["sycophancy_flag"] is False
@@ -426,43 +426,77 @@ def test_audit_turn_pozner_dodd_boundaries() -> None:
 def test_strip_hedges_and_compress_wire_boundaries() -> None:
     """Verify hedge word boundaries, max_claim_words truncation, ste100_ok, and savings_pct."""
     # "well" stripped as standalone hedge, preserved inside "dwelling"
-    assert fallback.strip_hedges("Well, I think that the dwelling stays warm.") == "the dwelling stays warm."
+    assert (
+        fallback.strip_hedges("Well, I think that the dwelling stays warm.")
+        == "the dwelling stays warm."
+    )
     # Nested hedges stripped iteratively
     assert fallback.strip_hedges("Honestly, in my opinion, latency is 4 ms") == "latency is 4 ms"
 
     # Exact max_claim_words == len vs len + 1
     claim_5 = "one two three four five"
     exact_5 = fallback.compress_wire(
-        "T-001", "Pro", "ASSERT", "  ", claim_5, data_ref="  ", warrant="Honestly, fast path", max_claim_words=5
+        "T-001",
+        "Pro",
+        "ASSERT",
+        "  ",
+        claim_5,
+        data_ref="  ",
+        warrant="Honestly, fast path",
+        max_claim_words=5,
     )
     assert exact_5["clean_claim"] == claim_5
     assert exact_5["clean_warrant"] == "fast path"
-    assert exact_5["wire_line"] == "@turn T-001 Pro ASSERT->NONE | C:one two three four five | D:NONE | W:fast path"
+    assert (
+        exact_5["wire_line"]
+        == "@turn T-001 Pro ASSERT->NONE | C:one two three four five | D:NONE | W:fast path"
+    )
     assert exact_5["ste100_ok"] is True
 
     claim_6 = "one two three four five six"
     trunc_5 = fallback.compress_wire(
-        "T-002", "Pro", "REBUT", "T-001", claim_6, data_ref="BENCH-1", warrant="verified", max_claim_words=5
+        "T-002",
+        "Pro",
+        "REBUT",
+        "T-001",
+        claim_6,
+        data_ref="BENCH-1",
+        warrant="verified",
+        max_claim_words=5,
     )
     assert trunc_5["clean_claim"] == "one two three four five"
-    assert trunc_5["wire_line"].startswith("@turn T-002 Pro REBUT->T-001 | C:one two three four five | D:BENCH-1 | W:verified")
+    assert trunc_5["wire_line"].startswith(
+        "@turn T-002 Pro REBUT->T-001 | C:one two three four five | D:BENCH-1 | W:verified"
+    )
     assert trunc_5["ste100_ok"] is True
 
     # max_claim_words <= 0 falls back to cap=20
     words_22 = " ".join(f"w{i}" for i in range(22))
-    cap_fallback = fallback.compress_wire("T-003", "Pro", "ASSERT", "M", words_22, max_claim_words=0)
+    cap_fallback = fallback.compress_wire(
+        "T-003", "Pro", "ASSERT", "M", words_22, max_claim_words=0
+    )
     assert len(cap_fallback["clean_claim"].split()) == 20
     assert cap_fallback["ste100_ok"] is True
 
     # ste100_ok hard ceiling at 25 words
     words_25 = " ".join(f"w{i}" for i in range(25))
     words_26 = " ".join(f"w{i}" for i in range(26))
-    assert fallback.compress_wire("T4", "P", "ASSERT", "M", words_25, max_claim_words=25)["ste100_ok"] is True
-    assert fallback.compress_wire("T5", "P", "ASSERT", "M", words_26, max_claim_words=26)["ste100_ok"] is False
+    assert (
+        fallback.compress_wire("T4", "P", "ASSERT", "M", words_25, max_claim_words=25)["ste100_ok"]
+        is True
+    )
+    assert (
+        fallback.compress_wire("T5", "P", "ASSERT", "M", words_26, max_claim_words=26)["ste100_ok"]
+        is False
+    )
 
     # Punctuation disallowances and empty claim in ste100_ok
-    assert fallback.compress_wire("T6", "P", "ASSERT", "M", "part one; part two")["ste100_ok"] is False
-    assert fallback.compress_wire("T7", "P", "ASSERT", "M", "part one. part two")["ste100_ok"] is False
+    assert (
+        fallback.compress_wire("T6", "P", "ASSERT", "M", "part one; part two")["ste100_ok"] is False
+    )
+    assert (
+        fallback.compress_wire("T7", "P", "ASSERT", "M", "part one. part two")["ste100_ok"] is False
+    )
     empty_w = fallback.compress_wire("T8", "P", "ASSERT", "M", "")
     assert empty_w["ste100_ok"] is False
     assert empty_w["savings_pct"] >= 0.0
@@ -477,10 +511,20 @@ def test_strip_hedges_and_compress_wire_boundaries() -> None:
         data_ref="REF-9",
         warrant="measured p99",
     )
-    expected_pct = round(
-        max(0.0, ((long_prose["raw_tokens_est"] - long_prose["wire_tokens_est"]) / long_prose["raw_tokens_est"]) * 100.0)
-        * 100.0
-    ) / 100.0
+    expected_pct = (
+        round(
+            max(
+                0.0,
+                (
+                    (long_prose["raw_tokens_est"] - long_prose["wire_tokens_est"])
+                    / long_prose["raw_tokens_est"]
+                )
+                * 100.0,
+            )
+            * 100.0
+        )
+        / 100.0
+    )
     assert long_prose["savings_pct"] == expected_pct
     assert long_prose["savings_pct"] > 0.0
 
@@ -532,15 +576,11 @@ def test_check_semantic_alignment_boundaries() -> None:
     assert few_pinned["aligned"] is True
 
     # CROSS_EXAM with 3 pinned terms but only 3 text terms (< 4) -> aligned=True
-    few_text = arenas.check_semantic_alignment(
-        "Alpha beta gamma", pinned, act="CROSS_EXAM"
-    )
+    few_text = arenas.check_semantic_alignment("Alpha beta gamma", pinned, act="CROSS_EXAM")
     assert few_text["aligned"] is True
 
     # CROSS_EXAM with >= 3 pinned and >= 4 text terms and 0 overlap -> barrier detected!
-    bad_xexam = arenas.check_semantic_alignment(
-        "Alpha beta gamma delta", pinned, act="cross-exam"
-    )
+    bad_xexam = arenas.check_semantic_alignment("Alpha beta gamma delta", pinned, act="cross-exam")
     assert bad_xexam["aligned"] is False
     assert bad_xexam["semantic_barrier_flag"] is True
     assert bad_xexam["rule_ids"] == ["COMM-018", "COMM-047"]
@@ -579,7 +619,11 @@ def test_check_no_coercion_boundaries() -> None:
     assert boundary["coercion_flag"] is False
 
     # Coercive phrases
-    for phrase in ("Accept this or else we abort.", "This is an ultimatum.", "This is a non-negotiable demand."):
+    for phrase in (
+        "Accept this or else we abort.",
+        "This is an ultimatum.",
+        "This is a non-negotiable demand.",
+    ):
         flagged = arenas.check_no_coercion(phrase)
         assert flagged["adult_to_adult_valid"] is False
         assert flagged["coercion_flag"] is True
@@ -598,7 +642,9 @@ def test_verify_recap_receipt_overlap_boundaries() -> None:
     two_ok = arenas.verify_recap_receipt("Addressing alpha metrics.", "alpha beta")
     assert two_ok["verified"] is True
     assert two_ok["overlap_ratio"] == 0.5
-    assert arenas.verify_recap_receipt("Addressing gamma metrics.", "alpha beta")["verified"] is False
+    assert (
+        arenas.verify_recap_receipt("Addressing gamma metrics.", "alpha beta")["verified"] is False
+    )
 
     # 4 terms -> min_required=2, 1 match gives 1/4 = 0.25 exact -> >= 0.25 verifies!
     four_exact = arenas.verify_recap_receipt("Discussing alpha only.", "alpha beta gamma delta")
@@ -606,7 +652,9 @@ def test_verify_recap_receipt_overlap_boundaries() -> None:
     assert four_exact["verified"] is True
 
     # 5 terms -> min_required=2, 1 match gives 0.20 < 0.25 -> FAILS!
-    five_fail = arenas.verify_recap_receipt("Discussing alpha only.", "alpha beta gamma delta epsilon")
+    five_fail = arenas.verify_recap_receipt(
+        "Discussing alpha only.", "alpha beta gamma delta epsilon"
+    )
     assert five_fail["overlap_ratio"] == 0.2
     assert five_fail["verified"] is False
 
@@ -731,8 +779,18 @@ def test_rationale_arena_single_vs_multi_options_doors_and_weights(
 
     # Multi option -> minority_report populated, weight scaling invariance, fragile vs stable
     opts = [
-        {"name": "OptA", "scores": {"impact": 9.0, "safety": 8.0}, "complexity": 1.0, "reversible": True},
-        {"name": "OptB", "scores": {"impact": 5.0, "safety": 5.0}, "complexity": 2.0, "reversible": True},
+        {
+            "name": "OptA",
+            "scores": {"impact": 9.0, "safety": 8.0},
+            "complexity": 1.0,
+            "reversible": True,
+        },
+        {
+            "name": "OptB",
+            "scores": {"impact": 5.0, "safety": 5.0},
+            "complexity": 2.0,
+            "reversible": True,
+        },
     ]
     v_unnorm = arena.debate(
         "Select storage engine", opts, weights={"impact": 3.0, "safety": 1.0}, door_type="two_way"
@@ -825,7 +883,10 @@ def test_rationale_arena_point_of_order_callback_strike(monkeypatch: pytest.Monk
         ["OptA", "OptB"],
         agent_turn_fn=bad_l2,
     )
-    assert any(po["target_speaker"] == "L2 Options & Via Negativa Counsel" for po in verdict.points_of_order)
+    assert any(
+        po["target_speaker"] == "L2 Options & Via Negativa Counsel"
+        for po in verdict.points_of_order
+    )
     assert "C-L2" in verdict.rejected_claims
     assert verdict.consensus_status == "grounded_majority"
 

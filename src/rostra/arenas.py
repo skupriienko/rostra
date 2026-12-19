@@ -24,10 +24,44 @@ AgentTurnCallback = Callable[..., str | dict[str, Any]]
 
 _COMM_STOPWORDS: frozenset[str] = frozenset(
     {
-        "the", "and", "for", "that", "this", "with", "from", "are", "was", "were",
-        "will", "can", "not", "into", "over", "does", "what", "how", "why", "who",
-        "when", "where", "which", "your", "our", "their", "about", "across", "using",
-        "have", "has", "had", "been", "should", "could", "would", "than", "then",
+        "the",
+        "and",
+        "for",
+        "that",
+        "this",
+        "with",
+        "from",
+        "are",
+        "was",
+        "were",
+        "will",
+        "can",
+        "not",
+        "into",
+        "over",
+        "does",
+        "what",
+        "how",
+        "why",
+        "who",
+        "when",
+        "where",
+        "which",
+        "your",
+        "our",
+        "their",
+        "about",
+        "across",
+        "using",
+        "have",
+        "has",
+        "had",
+        "been",
+        "should",
+        "could",
+        "would",
+        "than",
+        "then",
     }
 )
 
@@ -223,9 +257,7 @@ def audit_turn_with_comm_mechanics(
     )
     eff_pinned = list(pinned_terms) if pinned_terms is not None else pin_motion_terms(motion)
     coercion = check_no_coercion(text)
-    alignment = check_semantic_alignment(
-        text, eff_pinned, target_terms=target_terms, act=act
-    )
+    alignment = check_semantic_alignment(text, eff_pinned, target_terms=target_terms, act=act)
     recap = verify_recap_receipt(text, recap_target)
 
     audit["coercion_flag"] = coercion["coercion_flag"]
@@ -267,9 +299,12 @@ def _invoke_agent_turn(
         params = [
             p
             for p in sig.parameters.values()
-            if p.kind in (inspect.Parameter.POSITIONAL_ONLY, inspect.Parameter.POSITIONAL_OR_KEYWORD)
+            if p.kind
+            in (inspect.Parameter.POSITIONAL_ONLY, inspect.Parameter.POSITIONAL_OR_KEYWORD)
         ]
-        has_varargs = any(p.kind == inspect.Parameter.VAR_POSITIONAL for p in sig.parameters.values())
+        has_varargs = any(
+            p.kind == inspect.Parameter.VAR_POSITIONAL for p in sig.parameters.values()
+        )
         if has_varargs or len(params) >= 4:
             raw = fn(stage, card, prompt, context)
         elif len(params) == 3:
@@ -479,7 +514,9 @@ _RATIONALE_COUNSELS: tuple[DebateAgentCard, ...] = (
 )
 
 
-def _normalize_rationale_options(options: Sequence[str | Mapping[str, Any]]) -> list[dict[str, Any]]:
+def _normalize_rationale_options(
+    options: Sequence[str | Mapping[str, Any]],
+) -> list[dict[str, Any]]:
     normalized: list[dict[str, Any]] = []
     for idx, opt in enumerate(options):
         if isinstance(opt, str):
@@ -487,7 +524,11 @@ def _normalize_rationale_options(options: Sequence[str | Mapping[str, Any]]) -> 
             normalized.append(
                 {
                     "name": name,
-                    "scores": {"impact": 7.0 - idx * 0.5, "safety": 7.0, "simplicity": 7.5 - idx * 0.5},
+                    "scores": {
+                        "impact": 7.0 - idx * 0.5,
+                        "safety": 7.0,
+                        "simplicity": 7.5 - idx * 0.5,
+                    },
                     "complexity": float(idx + 1),
                     "evidence": f"Structured proposal {idx + 1} for {name} (baseline metric=1.0x).",
                     "risk": f"Operational drift if {name} exceeds latency threshold > 25 ms.",
@@ -509,11 +550,15 @@ def _normalize_rationale_options(options: Sequence[str | Mapping[str, Any]]) -> 
                     "scores": scores,
                     "complexity": float(opt.get("complexity", 1.0)),
                     "evidence": str(
-                        opt.get("evidence", f"Observed baseline metric for {name} across 100 checks.")
+                        opt.get(
+                            "evidence", f"Observed baseline metric for {name} across 100 checks."
+                        )
                     ),
                     "risk": str(opt.get("risk", f"Regression risk if {name} latency > 20 ms.")),
                     "falsifier": str(
-                        opt.get("falsifier", f"Abort trigger if {name} fails > 1% of validation checks.")
+                        opt.get(
+                            "falsifier", f"Abort trigger if {name} fails > 1% of validation checks."
+                        )
                     ),
                     "reversible": bool(opt.get("reversible", True)),
                 }
@@ -627,7 +672,12 @@ class RationaleLayerArena:
                 stage="sunstein_blind_precommit",
                 card=counsel,
                 prompt=f"Blind pre-commit on '{motion}' across {[o['name'] for o in norm_opts]} without peer context.",
-                context={"motion": motion, "options": norm_opts, "weights": eff_weights, "round": 1},
+                context={
+                    "motion": motion,
+                    "options": norm_opts,
+                    "weights": eff_weights,
+                    "round": 1,
+                },
                 default_content=default_pre,
                 default_act=SpeechAct.PROPOSE,
                 default_targets=(best_for_counsel["name"],),
@@ -699,7 +749,9 @@ class RationaleLayerArena:
                 dung_edges.append({"source": claim_id, "target": pick, "relation": "support"})
 
         # Stage 3: Pozner-Dodd Cross-Exam (concise closed-ended questions <= 22 words)
-        ordered_names = [row["option"] for row in mcda.get("ranking", [])] or [o["name"] for o in norm_opts]
+        ordered_names = [row["option"] for row in mcda.get("ranking", [])] or [
+            o["name"] for o in norm_opts
+        ]
         front_runner_name = ordered_names[0]
         runner_up_name = ordered_names[1] if len(ordered_names) > 1 else ordered_names[0]
         front_opt = next(o for o in norm_opts if o["name"] == front_runner_name)
@@ -721,7 +773,9 @@ class RationaleLayerArena:
                     "is_minority": False,
                 }
             )
-            default_cross = f"Does '{opt_name}' trail '{front_runner_name}' on '{motion}' MCDA score?"
+            default_cross = (
+                f"Does '{opt_name}' trail '{front_runner_name}' on '{motion}' MCDA score?"
+            )
             content, act, targets, ev_refs, meta_x = _invoke_agent_turn(
                 agent_turn_fn,
                 stage="pozner_dodd_cross_exam",
@@ -817,7 +871,11 @@ class RationaleLayerArena:
         consensus_status = (
             "fragile_majority"
             if fragile
-            else ("unanimous" if len({p["choice"] for p in blind_precommits}) == 1 else "grounded_majority")
+            else (
+                "unanimous"
+                if len({p["choice"] for p in blind_precommits}) == 1
+                else "grounded_majority"
+            )
         )
 
         discarded: list[DiscardedOption] = []
@@ -957,7 +1015,10 @@ def _normalize_review_findings(findings: Sequence[str | Mapping[str, Any]]) -> l
             text = f.strip() or f"Finding {idx + 1}"
             sev = (
                 "high"
-                if any(k in text.lower() for k in ("cwe-", "injection", "crash", "leak", "rce", "panic"))
+                if any(
+                    k in text.lower()
+                    for k in ("cwe-", "injection", "crash", "leak", "rce", "panic")
+                )
                 else "medium"
             )
             normalized.append(
@@ -1046,14 +1107,18 @@ class CodeReviewTribunal:
             target_terms=finding_terms,
         )
 
-        high_or_crit = [f for f in norm_findings if f["severity"] in {"critical", "high"} and not f["mitigated"]]
+        high_or_crit = [
+            f for f in norm_findings if f["severity"] in {"critical", "high"} and not f["mitigated"]
+        ]
         open_findings = [f for f in norm_findings if not f["mitigated"]]
 
         for counsel in _REVIEW_COUNSELS[:3]:
             if counsel.role == "author":
                 default_stance = "approve" if not high_or_crit else "request_changes"
             elif counsel.role == "security":
-                default_stance = "block" if high_or_crit else ("request_changes" if open_findings else "approve")
+                default_stance = (
+                    "block" if high_or_crit else ("request_changes" if open_findings else "approve")
+                )
             else:
                 default_stance = "request_changes" if open_findings else "approve"
 
@@ -1100,12 +1165,18 @@ class CodeReviewTribunal:
         for f in norm_findings:
             fid = f["id"]
             sev_weight = 0.95 if f["severity"] in {"critical", "high"} else 0.80
-            counsel = _REVIEW_COUNSELS[2] if f["severity"] in {"critical", "high"} else _REVIEW_COUNSELS[1]
+            counsel = (
+                _REVIEW_COUNSELS[2]
+                if f["severity"] in {"critical", "high"}
+                else _REVIEW_COUNSELS[1]
+            )
             dung_nodes.append(
                 {
                     "id": fid,
                     "author": counsel.name,
-                    "stance": "BLOCK" if f["severity"] in {"critical", "high"} else "REQUEST_CHANGES",
+                    "stance": "BLOCK"
+                    if f["severity"] in {"critical", "high"}
+                    else "REQUEST_CHANGES",
                     "claim": f["summary"],
                     "evidence_weight": sev_weight,
                     "value_rank": 1.0,
@@ -1223,7 +1294,11 @@ class CodeReviewTribunal:
 
         dung_res = solve_dung_raw(dung_nodes, dung_edges)
         accepted = set(dung_res["grounded_ids"])
-        surviving_high = [f for f in norm_findings if f["id"] in accepted and f["severity"] in {"critical", "high"}]
+        surviving_high = [
+            f
+            for f in norm_findings
+            if f["id"] in accepted and f["severity"] in {"critical", "high"}
+        ]
         surviving_any = [f for f in norm_findings if f["id"] in accepted]
 
         if surviving_high:
@@ -1233,7 +1308,9 @@ class CodeReviewTribunal:
         else:
             winner = "approve"
 
-        consensus_status = "unanimous" if not surviving_any else ("blocked" if winner == "block" else "contested")
+        consensus_status = (
+            "unanimous" if not surviving_any else ("blocked" if winner == "block" else "contested")
+        )
         minority = MinorityReport(
             dissenter=_REVIEW_COUNSELS[0].name if winner != "approve" else _REVIEW_COUNSELS[1].name,
             position=(
@@ -1291,9 +1368,11 @@ def run_code_review_tribunal(
     semantics: str = "grounded",
 ) -> dict[str, Any]:
     """Run CodeReviewTribunal and return a JSON-serializable verdict dict."""
-    return CodeReviewTribunal(semantics=semantics).review(
-        motion, findings, agent_turn_fn=agent_turn_fn
-    ).to_dict()
+    return (
+        CodeReviewTribunal(semantics=semantics)
+        .review(motion, findings, agent_turn_fn=agent_turn_fn)
+        .to_dict()
+    )
 
 
 # ---------------------------------------------------------------------------
@@ -1357,7 +1436,10 @@ def _normalize_vectors(vectors: Sequence[str | Mapping[str, Any]]) -> list[dict[
                     "name": str(v.get("name", v.get("vector", f"Vector-{idx + 1}"))),
                     "severity": str(v.get("severity", "high")).lower(),
                     "evidence": str(
-                        v.get("evidence", f"Exploit vector '{v.get('name', idx + 1)}' observed in threat scan.")
+                        v.get(
+                            "evidence",
+                            f"Exploit vector '{v.get('name', idx + 1)}' observed in threat scan.",
+                        )
                     ),
                 }
             )
@@ -1390,7 +1472,10 @@ def _normalize_defenses(defenses: Sequence[str | Mapping[str, Any]]) -> list[dic
                     "name": str(d.get("name", d.get("defense", f"Defense-{idx + 1}"))),
                     "targets": tgts_tuple,
                     "evidence": str(
-                        d.get("evidence", f"Control '{d.get('name', idx + 1)}' verified with 100% pass rate.")
+                        d.get(
+                            "evidence",
+                            f"Control '{d.get('name', idx + 1)}' verified with 100% pass rate.",
+                        )
                     ),
                 }
             )
@@ -1552,7 +1637,9 @@ class RedTeamCrucible:
                 require_recap=bool(meta_a.get("require_recap", False)),
             )
             if not struck:
-                dung_edges.append({"source": aid, "target": "system_hardened", "relation": "attack"})
+                dung_edges.append(
+                    {"source": aid, "target": "system_hardened", "relation": "attack"}
+                )
 
         discarded: list[DiscardedOption] = []
         known_node_ids = {n["id"] for n in dung_nodes}
@@ -1639,7 +1726,9 @@ class RedTeamCrucible:
 
         for atk in mitigated_attacks:
             attackers = tuple(
-                e["source"] for e in dung_edges if e["relation"] == "attack" and e["target"] == atk["id"]
+                e["source"]
+                for e in dung_edges
+                if e["relation"] == "attack" and e["target"] == atk["id"]
             )
             discarded.append(
                 DiscardedOption(
@@ -1659,7 +1748,9 @@ class RedTeamCrucible:
 
         consensus_status = "hardened" if winner == "hardened" else "exposed_residual_risk"
         minority = MinorityReport(
-            dissenter=_REDTEAM_COUNSELS[0].name if winner == "hardened" else _REDTEAM_COUNSELS[1].name,
+            dissenter=_REDTEAM_COUNSELS[0].name
+            if winner == "hardened"
+            else _REDTEAM_COUNSELS[1].name,
             position=(
                 "Maintain continuous chaos fuzzing against defense bypasses."
                 if winner == "hardened"
@@ -1720,6 +1811,8 @@ def run_redteam_crucible(
     semantics: str = "grounded",
 ) -> dict[str, Any]:
     """Run RedTeamCrucible and return a JSON-serializable verdict dict."""
-    return RedTeamCrucible(semantics=semantics).run(
-        motion, attack_vectors, defenses, agent_turn_fn=agent_turn_fn
-    ).to_dict()
+    return (
+        RedTeamCrucible(semantics=semantics)
+        .run(motion, attack_vectors, defenses, agent_turn_fn=agent_turn_fn)
+        .to_dict()
+    )

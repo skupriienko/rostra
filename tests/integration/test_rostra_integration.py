@@ -122,8 +122,7 @@ def test_rationale_layer_arena_with_custom_subagents() -> None:
             }
         return {
             "content": (
-                f"Can PersistentPipe execute clean rollback on '{motion}' "
-                "if kill criteria trigger?"
+                f"Can PersistentPipe execute clean rollback on '{motion}' if kill criteria trigger?"
             ),
             "speech_act": "cross_exam",
             "targets": ("PersistentPipe",),
@@ -285,7 +284,14 @@ def test_code_review_tribunal_triage_and_wrapper() -> None:
     # All mitigated -> approve
     approved = run_code_review_tribunal(
         motion,
-        [{"id": "F-ONLY", "summary": "False positive lint warning", "severity": "low", "mitigated": True}],
+        [
+            {
+                "id": "F-ONLY",
+                "summary": "False positive lint warning",
+                "severity": "low",
+                "mitigated": True,
+            }
+        ],
     )
     assert approved["ok"] is True
     assert approved["winner"] == "approve"
@@ -296,7 +302,14 @@ def test_code_review_tribunal_triage_and_wrapper() -> None:
     # Unmitigated medium -> request_changes
     changes = run_code_review_tribunal(
         motion,
-        [{"id": "F-MED", "summary": "Missing retry jitter", "severity": "medium", "mitigated": False}],
+        [
+            {
+                "id": "F-MED",
+                "summary": "Missing retry jitter",
+                "severity": "medium",
+                "mitigated": False,
+            }
+        ],
     )
     assert changes["winner"] == "request_changes"
     assert changes["consensus_status"] == "contested"
@@ -569,7 +582,9 @@ def test_collaborative_review_team_live_callback_and_minority_shield() -> None:
                 "score": 5.2 if is_sec else 8.8,
                 "severity": "high" if is_sec else "low",
                 "strengths": ["Clear service contract"],
-                "risks": ["Missing mTLS rotation on admin route" if is_sec else "Minor latency jitter"],
+                "risks": [
+                    "Missing mTLS rotation on admin route" if is_sec else "Minor latency jitter"
+                ],
                 "recommendations": [
                     "Enforce mTLS rotation on admin route" if is_sec else "Track p99 histogram"
                 ],
@@ -627,9 +642,24 @@ def test_collaborative_review_team_live_callback_and_minority_shield() -> None:
         medium="tribunal",
         target_kind="tool",
         disciplines=[
-            {"discipline": "Security", "score": 2.0, "severity": "critical", "risks": ["CWE-287 bypass"]},
-            {"discipline": "QA", "score": 4.0, "severity": "high", "risks": ["Missing regression suite"]},
-            {"discipline": "Architecture", "score": 9.0, "severity": "low", "strengths": ["Clean interfaces"]},
+            {
+                "discipline": "Security",
+                "score": 2.0,
+                "severity": "critical",
+                "risks": ["CWE-287 bypass"],
+            },
+            {
+                "discipline": "QA",
+                "score": 4.0,
+                "severity": "high",
+                "risks": ["Missing regression suite"],
+            },
+            {
+                "discipline": "Architecture",
+                "score": 9.0,
+                "severity": "low",
+                "strengths": ["Clean interfaces"],
+            },
         ],
     )
     assert blocked["verdict"] == "BLOCKED"
@@ -645,7 +675,12 @@ def test_mcp_protocol_lifecycle_and_all_tools() -> None:
     """Verify initialize, ping, notifications, tools/list, tools/call, and errors."""
     for proto_ver in SUPPORTED_PROTOCOL_VERSIONS:
         init_resp = handle_jsonrpc_request(
-            {"jsonrpc": "2.0", "id": 1, "method": "initialize", "params": {"protocolVersion": proto_ver}}
+            {
+                "jsonrpc": "2.0",
+                "id": 1,
+                "method": "initialize",
+                "params": {"protocolVersion": proto_ver},
+            }
         )
         assert init_resp is not None
         assert init_resp["result"]["protocolVersion"] == proto_ver
@@ -669,14 +704,21 @@ def test_mcp_protocol_lifecycle_and_all_tools() -> None:
         ("rostra_rules_catalog", {"summary": True}),
         (
             "rostra_audit_turn",
-            {"text": "Benchmark proves 2ms p99 latency.", "motion": "Benchmark latency", "has_evidence_ref": True},
+            {
+                "text": "Benchmark proves 2ms p99 latency.",
+                "motion": "Benchmark latency",
+                "has_evidence_ref": True,
+            },
         ),
         ("rostra_compress_wire", {"claim": "Keep persistent pipe open", "turn_id": "T1"}),
         ("rostra_solve_dung", {"nodes": ["A", "B"], "edges": [["A", "B"]]}),
         ("rostra_debate_rationale", {"motion": "Choose cache", "options": ["SQLite", "Redis"]}),
         (
             "rostra_review_tribunal",
-            {"motion": "Patch auth", "findings": [{"id": "F1", "summary": "ok", "mitigated": True}]},
+            {
+                "motion": "Patch auth",
+                "findings": [{"id": "F1", "summary": "ok", "mitigated": True}],
+            },
         ),
         (
             "rostra_redteam_crucible",
@@ -728,7 +770,9 @@ def test_mcp_protocol_lifecycle_and_all_tools() -> None:
     assert "Unknown tool" in err_tool["result"]["content"][0]["text"]
 
     # Unknown JSON-RPC method -> -32601
-    unknown_method = handle_jsonrpc_request({"jsonrpc": "2.0", "id": 100, "method": "tools/unknown"})
+    unknown_method = handle_jsonrpc_request(
+        {"jsonrpc": "2.0", "id": 100, "method": "tools/unknown"}
+    )
     assert unknown_method is not None
     assert unknown_method["error"]["code"] == -32601
 
@@ -736,13 +780,16 @@ def test_mcp_protocol_lifecycle_and_all_tools() -> None:
 def test_mcp_stdio_invalid_json_and_oversized_line_rejection() -> None:
     """Verify serve_mcp_stdio returns -32700 on invalid JSON and -32600 on >4 MiB line."""
     oversized_line = "x" * (MAX_STDIN_LINE_BYTES + 128)
-    stdin_payload = "\n".join(
-        [
-            "{not-valid-json",
-            oversized_line,
-            json.dumps({"jsonrpc": "2.0", "id": 7, "method": "ping"}),
-        ]
-    ) + "\n"
+    stdin_payload = (
+        "\n".join(
+            [
+                "{not-valid-json",
+                oversized_line,
+                json.dumps({"jsonrpc": "2.0", "id": 7, "method": "ping"}),
+            ]
+        )
+        + "\n"
+    )
 
     in_stream = io.StringIO(stdin_payload)
     out_stream = io.StringIO()
@@ -927,5 +974,7 @@ def test_rust_worker_100_cycle_fd_leak_check(monkeypatch: pytest.MonkeyPatch) ->
     gc.collect()
     fds_after = _count_open_fds()
     fd_delta = fds_after - fds_before
-    assert fd_delta == 0, f"FD leak detected: delta={fd_delta} (before={fds_before}, after={fds_after})"
+    assert fd_delta == 0, (
+        f"FD leak detected: delta={fd_delta} (before={fds_before}, after={fds_after})"
+    )
     assert sys.platform.startswith("linux")

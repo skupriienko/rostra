@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Quickstart example for rostra: Dung AF solver, rationale debate, and collaborative review."""
+
 from __future__ import annotations
 
 import rostra
@@ -33,7 +34,12 @@ def main() -> None:
         ],
     )
     assert verdict["winner"] == "SafeRustWorker"
-    print("Debate winner:", verdict["winner"], verdict["consensus_status"], verdict["receipt_sha256"][:12])
+    print(
+        "Debate winner:",
+        verdict["winner"],
+        verdict["consensus_status"],
+        verdict["receipt_sha256"][:12],
+    )
 
     review = rostra.run_collaborative_review(
         "API Gateway v2",
@@ -42,7 +48,12 @@ def main() -> None:
         brief="Zero-downtime rollout with rollback telemetry.",
     )
     assert review["verdict"]
-    print("Collaborative review:", review["verdict"], review["composite_score"], len(review["action_plan"]))
+    print(
+        "Collaborative review:",
+        review["verdict"],
+        review["composite_score"],
+        len(review["action_plan"]),
+    )
 
 
 if __name__ == "__main__":

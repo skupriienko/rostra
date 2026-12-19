@@ -51,8 +51,12 @@ def _dung_graph_strategy(draw: st.DrawFn) -> tuple[list[dict[str, Any]], list[di
     stances = ["PRO", "CON", "ALT"]
     nodes: list[dict[str, Any]] = []
     for i in range(n_nodes):
-        weight = draw(st.floats(min_value=0.05, max_value=2.5, allow_nan=False, allow_infinity=False))
-        value_rank = draw(st.floats(min_value=0.0, max_value=2.0, allow_nan=False, allow_infinity=False))
+        weight = draw(
+            st.floats(min_value=0.05, max_value=2.5, allow_nan=False, allow_infinity=False)
+        )
+        value_rank = draw(
+            st.floats(min_value=0.0, max_value=2.0, allow_nan=False, allow_infinity=False)
+        )
         nodes.append(
             {
                 "id": f"N{i}",
@@ -235,18 +239,25 @@ def test_compress_wire_token_bound_and_idempotency(
         max_claim_words=max_claim_words,
     )
     assert res3["wire_tokens_est"] <= res2["wire_tokens_est"]
-    if res2["clean_claim"] == res1["clean_claim"] and res2["clean_warrant"] == res1["clean_warrant"]:
+    if (
+        res2["clean_claim"] == res1["clean_claim"]
+        and res2["clean_warrant"] == res1["clean_warrant"]
+    ):
         assert res2["wire_line"] == res1["wire_line"]
 
 
 @given(
     claim=st.text(
-        alphabet=st.characters(blacklist_categories=("Cs", "Cc"), min_codepoint=32, max_codepoint=126),
+        alphabet=st.characters(
+            blacklist_categories=("Cs", "Cc"), min_codepoint=32, max_codepoint=126
+        ),
         min_size=1,
         max_size=240,
     ),
     warrant=st.text(
-        alphabet=st.characters(blacklist_categories=("Cs", "Cc"), min_codepoint=32, max_codepoint=126),
+        alphabet=st.characters(
+            blacklist_categories=("Cs", "Cc"), min_codepoint=32, max_codepoint=126
+        ),
         min_size=0,
         max_size=120,
     ),

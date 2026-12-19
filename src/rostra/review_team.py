@@ -23,7 +23,14 @@ from .rust_core import solve_dung_raw
 from .wire import compute_transcript_digest
 
 MEDIUM_CATEGORIES: tuple[str, ...] = ("medium", "collaborative_tool", "arena", "place")
-TARGET_KINDS: tuple[str, ...] = ("tool", "topic", "goal", "any")
+TARGET_KINDS: tuple[str, ...] = ("tool", "topic", "goal", "encyclopedic_article", "any")
+_TARGET_KIND_ALIASES: dict[str, str] = {
+    "encyclopedic": "encyclopedic_article",
+    "encyclopedia": "encyclopedic_article",
+    "encyclopedic_entry": "encyclopedic_article",
+    "\u0435\u043d\u0446\u0438\u043a\u043b\u043e\u043f\u0435\u0434\u0438\u0447\u043d\u0430_\u0441\u0442\u0430\u0442\u0442\u044f": "encyclopedic_article",
+    "\u0435\u043d\u0446\u0438\u043a\u043b\u043e\u043f\u0435\u0434\u0456\u044f": "encyclopedic_article",
+}
 GOVERNING_RULE_IDS: tuple[str, ...] = (
     "COMM-036",
     "SOC-009",
@@ -158,6 +165,14 @@ REVIEW_MEDIA: dict[str, CollaborativeMediumProfile] = {
         decision_rule="traceable_written_synthesis",
         facilitation_norm="Lead with thesis upfront, explicit evidence references, and recap receipts.",
     ),
+    "editorial_board": CollaborativeMediumProfile(
+        medium_id="editorial_board",
+        title="Encyclopedic Editorial & Fact-Checking Board",
+        category="arena",
+        topology="blind_primary_source_peer_review",
+        decision_rule="verifiable_neutral_encyclopedic_consensus",
+        facilitation_norm="Verify primary sources, taxonomic placement, and neutral third-person register before publication.",
+    ),
 }
 
 _MEDIUM_ALIASES: dict[str, str] = {
@@ -182,6 +197,10 @@ _MEDIUM_ALIASES: dict[str, str] = {
     "forum": "forum",
     "async_forum": "forum",
     "rfc_forum": "forum",
+    "editorial_board": "editorial_board",
+    "editorial": "editorial_board",
+    "encyclopedic_board": "editorial_board",
+    "fact_check_board": "editorial_board",
     "collaborative_tool": "workshop",
     "place": "roundtable",
     "arena": "tribunal",
@@ -198,9 +217,30 @@ def _infer_medium_category(medium_key: str) -> str:
     tokens = set(medium_key.split("_"))
     if tokens & {"room", "hall", "lab", "desk", "space", "hub", "place", "table", "roundtable"}:
         return "place"
-    if tokens & {"tool", "board", "canvas", "doc", "docs", "miro", "figma", "notebook", "workshop", "studio", "workspace"}:
+    if tokens & {
+        "tool",
+        "board",
+        "canvas",
+        "doc",
+        "docs",
+        "miro",
+        "figma",
+        "notebook",
+        "workshop",
+        "studio",
+        "workspace",
+    }:
         return "collaborative_tool"
-    if tokens & {"arena", "court", "panel", "crucible", "tribunal", "symposium", "summit", "council"}:
+    if tokens & {
+        "arena",
+        "court",
+        "panel",
+        "crucible",
+        "tribunal",
+        "symposium",
+        "summit",
+        "council",
+    }:
         return "arena"
     return "medium"
 
@@ -236,7 +276,11 @@ def resolve_medium_profile(
         return preset
 
     category = norm_type if norm_type != "auto" else _infer_medium_category(norm_key)
-    title = raw_medium if any(ch.isupper() for ch in raw_medium) else raw_medium.replace("_", " ").replace("-", " ").title()
+    title = (
+        raw_medium
+        if any(ch.isupper() for ch in raw_medium)
+        else raw_medium.replace("_", " ").replace("-", " ").title()
+    )
 
     category_defaults: dict[str, tuple[str, str, str]] = {
         "place": (
@@ -274,41 +318,130 @@ def resolve_medium_profile(
 
 _TOOL_KEYWORDS: frozenset[str] = frozenset(
     {
-        "tool", "cli", "sdk", "mcp", "api", "library", "framework", "service",
-        "platform", "server", "app", "application", "module", "engine", "plugin",
-        "package", "pipeline", "database", "compiler", "linter", "adapter", "agent",
-        "dashboard", "portal", "widget", "runtime", "gateway", "proxy", "connector",
+        "tool",
+        "cli",
+        "sdk",
+        "mcp",
+        "api",
+        "library",
+        "framework",
+        "service",
+        "platform",
+        "server",
+        "app",
+        "application",
+        "module",
+        "engine",
+        "plugin",
+        "package",
+        "pipeline",
+        "database",
+        "compiler",
+        "linter",
+        "adapter",
+        "agent",
+        "dashboard",
+        "portal",
+        "widget",
+        "runtime",
+        "gateway",
+        "proxy",
+        "connector",
     }
 )
 _GOAL_KEYWORDS: frozenset[str] = frozenset(
     {
-        "goal", "objective", "target", "milestone", "okr", "roadmap", "launch",
-        "ship", "migrate", "migration", "deliver", "achieve", "reduce", "increase",
-        "improve", "scale", "rollout", "adopt", "adoption", "strategy", "plan",
-        "initiative", "program", "quarter", "q1", "q2", "q3", "q4",
+        "goal",
+        "objective",
+        "target",
+        "milestone",
+        "okr",
+        "roadmap",
+        "launch",
+        "ship",
+        "migrate",
+        "migration",
+        "deliver",
+        "achieve",
+        "reduce",
+        "increase",
+        "improve",
+        "scale",
+        "rollout",
+        "adopt",
+        "adoption",
+        "strategy",
+        "plan",
+        "initiative",
+        "program",
+        "quarter",
+        "q1",
+        "q2",
+        "q3",
+        "q4",
     }
 )
 _TOPIC_KEYWORDS: frozenset[str] = frozenset(
     {
-        "topic", "thesis", "theory", "essay", "research", "question", "debate",
-        "policy", "ethics", "governance", "paper", "concept", "paradigm",
-        "methodology", "hypothesis", "principle", "analysis", "study", "RFC",
-        "proposal", "tradeoff", "comparison",
+        "topic",
+        "thesis",
+        "theory",
+        "essay",
+        "research",
+        "question",
+        "debate",
+        "policy",
+        "ethics",
+        "governance",
+        "paper",
+        "concept",
+        "paradigm",
+        "methodology",
+        "hypothesis",
+        "principle",
+        "analysis",
+        "study",
+        "RFC",
+        "proposal",
+        "tradeoff",
+        "comparison",
+    }
+)
+_ENCYCLOPEDIC_KEYWORDS: frozenset[str] = frozenset(
+    {
+        "encyclopedia",
+        "encyclopedic",
+        "encyclopedic_article",
+        "encyclopedic_entry",
+        "headword",
+        "lemma",
+        "gazetteer",
+        "compendium",
+        "lexicon",
+        "encyclopaedic",
+        "\u0435\u043d\u0446\u0438\u043a\u043b\u043e\u043f\u0435\u0434\u0456\u044f",
+        "\u0435\u043d\u0446\u0438\u043a\u043b\u043e\u043f\u0435\u0434\u0438\u0447\u043d\u0430",
+        "\u0435\u043d\u0446\u0438\u043a\u043b\u043e\u043f\u0435\u0434\u0438\u0447\u043d\u043e\u0457",
+        "\u0435\u043d\u0446\u0438\u043a\u043b\u043e\u043f\u0435\u0434\u0438\u0447\u043d\u0438\u0439",
+        "\u0441\u0442\u0430\u0442\u0442\u044f",
+        "\u0433\u0430\u0441\u043b\u043e",
+        "\u0434\u043e\u0432\u0456\u0434\u043a\u043e\u0432\u0430",
     }
 )
 
 
 def infer_target_kind(target: str, target_kind: str = "auto") -> str:
-    """Classify target as 'tool', 'topic', 'goal', or 'any' (or validate explicit kind)."""
+    """Classify target as 'tool', 'topic', 'goal', 'encyclopedic_article', or 'any'."""
     raw_kind = str(target_kind or "auto").strip().lower()
     if raw_kind != "auto":
-        if raw_kind not in TARGET_KINDS:
+        norm_kind = _TARGET_KIND_ALIASES.get(raw_kind, raw_kind)
+        if norm_kind not in TARGET_KINDS:
             raise ValueError(
                 f"Unsupported target_kind '{target_kind}'. Expected 'auto' or one of {TARGET_KINDS}."
             )
-        return raw_kind
+        return norm_kind
 
-    tokens = set(re.findall(r"[a-z0-9]+", str(target or "").lower()))
+    tokens = set(re.findall(r"[^\W_]+", str(target or "").lower(), re.UNICODE))
     if not tokens:
         return "any"
 
@@ -316,8 +449,9 @@ def infer_target_kind(target: str, target_kind: str = "auto") -> str:
         "tool": len(tokens & _TOOL_KEYWORDS),
         "goal": len(tokens & _GOAL_KEYWORDS),
         "topic": len(tokens & {k.lower() for k in _TOPIC_KEYWORDS}),
+        "encyclopedic_article": len(tokens & _ENCYCLOPEDIC_KEYWORDS),
     }
-    best_kind = max(("tool", "goal", "topic"), key=lambda k: scores[k])
+    best_kind = max(("tool", "goal", "topic", "encyclopedic_article"), key=lambda k: scores[k])
     if scores[best_kind] == 0:
         return "any"
     top_val = scores[best_kind]
@@ -488,6 +622,56 @@ _DEFAULT_ROSTERS: dict[str, tuple[DisciplineMember, ...]] = {
             default_weight=0.19,
         ),
     ),
+    "encyclopedic_article": (
+        DisciplineMember(
+            member_id="disc-scholar",
+            name="Subject-Matter Scholar",
+            discipline="Subject-Matter Scholarship",
+            focus="Domain accuracy, definitional precision, scope boundaries, and scholarly consensus",
+            evaluation_criteria=("domain_accuracy", "definitional_precision", "scope_completeness"),
+            default_weight=0.22,
+        ),
+        DisciplineMember(
+            member_id="disc-fact-verifier",
+            name="Primary-Source Fact Verifier",
+            discipline="Primary-Source Verification",
+            focus="Chronological accuracy, named-entity verification, and primary-source corroboration",
+            evaluation_criteria=(
+                "primary_source_grounding",
+                "chronology_accuracy",
+                "claim_verifiability",
+            ),
+            default_weight=0.22,
+        ),
+        DisciplineMember(
+            member_id="disc-style-taxonomy",
+            name="Encyclopedic Style & Taxonomy Editor",
+            discipline="Encyclopedic Style & Taxonomy",
+            focus="Genus-differentia lead structure, controlled taxonomy, and reference formatting",
+            evaluation_criteria=("taxonomy_fit", "reference_style", "structural_clarity"),
+            default_weight=0.19,
+        ),
+        DisciplineMember(
+            member_id="disc-bibliography",
+            name="Bibliographic & Citation Auditor",
+            discipline="Bibliographic & Citation Audit",
+            focus="Citation provenance, archival stability, authoritative references, and attribution",
+            evaluation_criteria=(
+                "citation_completeness",
+                "source_authority",
+                "attribution_traceability",
+            ),
+            default_weight=0.18,
+        ),
+        DisciplineMember(
+            member_id="disc-neutrality",
+            name="Epistemic Neutrality & Logic Arbiter",
+            discipline="Epistemic Neutrality & Logic",
+            focus="Impersonal third-person register, balance of viewpoints, and zero promotional framing",
+            evaluation_criteria=("neutral_register", "logical_consistency", "bias_absence"),
+            default_weight=0.19,
+        ),
+    ),
     "any": (
         DisciplineMember(
             member_id="disc-systems",
@@ -649,7 +833,9 @@ def compose_discipline_team(
     disciplines: Sequence[str | Mapping[str, Any]] | None = None,
 ) -> tuple[DisciplineMember, ...]:
     """Compose a 2..12 member multi-discipline review team tailored to the target."""
-    members, _ = _normalize_discipline_specs(target, target_kind=target_kind, disciplines=disciplines)
+    members, _ = _normalize_discipline_specs(
+        target, target_kind=target_kind, disciplines=disciplines
+    )
     return members
 
 
@@ -800,14 +986,24 @@ def _render_charter_markdown(charter: Mapping[str, Any]) -> str:
     pinned = charter.get("pinned_terms", [])
     if pinned:
         lines.append(f"**Pinned Terms:** {', '.join(f'`{t}`' for t in pinned[:15])}")
-    lines.extend(["", "## Team Roster", "", "| Member | Discipline | Weight | Focus |", "| --- | --- | ---: | --- |"])
+    lines.extend(
+        [
+            "",
+            "## Team Roster",
+            "",
+            "| Member | Discipline | Weight | Focus |",
+            "| --- | --- | ---: | --- |",
+        ]
+    )
     for m in charter.get("team_roster", []):
         lines.append(
             f"| {m.get('name', '')} | {m.get('discipline', '')} | {float(m.get('default_weight', 0.0)):.2f} | {m.get('focus', '')} |"
         )
     lines.extend(["", "## Governing Rules", ""])
     for r in charter.get("governing_rules", []):
-        lines.append(f"- **{r.get('rule_id', '')}** ({r.get('severity', 'high')}): {r.get('title', '')} — {r.get('principle', '')}")
+        lines.append(
+            f"- **{r.get('rule_id', '')}** ({r.get('severity', 'high')}): {r.get('title', '')} — {r.get('principle', '')}"
+        )
     return "\n".join(lines)
 
 
@@ -867,7 +1063,11 @@ def _deterministic_specialist_seed(
     """Generate a domain-specific baseline assessment, honoring any explicit custom seed."""
     combined_lower = f"{target} {brief} {' '.join(aspects)}".lower()
     disc_lower = member.discipline.lower()
-    crit_label = member.evaluation_criteria[0].replace("_", " ") if member.evaluation_criteria else "domain rigor"
+    crit_label = (
+        member.evaluation_criteria[0].replace("_", " ")
+        if member.evaluation_criteria
+        else "domain rigor"
+    )
 
     base_score = 7.4
     pos_hits = sum(1 for tok in _POSITIVE_SIGNALS if tok in combined_lower)
@@ -877,19 +1077,17 @@ def _deterministic_specialist_seed(
     base_score += min(1.2, pos_hits * 0.35)
     base_score -= min(2.0, elevated_hits * 0.45)
 
-    is_security_or_risk = any(k in disc_lower for k in ("security", "risk", "counter", "qa", "verification"))
+    is_security_or_risk = any(
+        k in disc_lower for k in ("security", "risk", "counter", "qa", "verification")
+    )
     if crit_hits > 0:
         base_score -= min(4.2, crit_hits * (1.8 if is_security_or_risk else 1.1))
 
     if aspects:
         aspect_phrase = ", ".join(aspects[:2])
-        strength = (
-            f"{member.discipline} validates {crit_label} alignment across '{target}' ({aspect_phrase})."
-        )
+        strength = f"{member.discipline} validates {crit_label} alignment across '{target}' ({aspect_phrase})."
     else:
-        strength = (
-            f"{member.discipline} confirms clear {crit_label} framing for '{target}' ({target_kind})."
-        )
+        strength = f"{member.discipline} confirms clear {crit_label} framing for '{target}' ({target_kind})."
 
     if crit_hits > 0 and is_security_or_risk:
         risk = (
@@ -899,9 +1097,7 @@ def _deterministic_specialist_seed(
         rec = f"Eliminate critical {member.discipline} hazard in '{target}' with automated verification gates."
         severity = "critical"
     elif elevated_hits > 0 or base_score < 7.5:
-        risk = (
-            f"{member.discipline} notes unverified assumptions on {crit_label} for '{target}' under stress."
-        )
+        risk = f"{member.discipline} notes unverified assumptions on {crit_label} for '{target}' under stress."
         rec = f"Add measurable acceptance criteria and guardrails for {crit_label} in '{target}'."
         severity = "high" if base_score < 6.0 else "medium"
     else:
@@ -1242,7 +1438,9 @@ class CollaborativeReviewTeam:
                 )
                 dung_edges.append({"source": po_id, "target": prop_id, "relation": "attack"})
             elif score >= 7.0 and severity not in {"critical", "high"}:
-                dung_edges.append({"source": prop_id, "target": "target_ready", "relation": "support"})
+                dung_edges.append(
+                    {"source": prop_id, "target": "target_ready", "relation": "support"}
+                )
 
             if severity in {"critical", "high"} or score < 6.0:
                 blk_id = f"BLK-{member.member_id}"
@@ -1269,7 +1467,9 @@ class CollaborativeReviewTeam:
                     }
                 )
                 if not struck:
-                    dung_edges.append({"source": blk_id, "target": "target_ready", "relation": "attack"})
+                    dung_edges.append(
+                        {"source": blk_id, "target": "target_ready", "relation": "attack"}
+                    )
 
             assessments.append(
                 {
@@ -1517,7 +1717,11 @@ class CollaborativeReviewTeam:
             verdict = "BLOCKED"
         elif composite_score < 6.0 or len(surviving_high) >= 2:
             verdict = "NEEDS_REDESIGN"
-        elif composite_score < 8.0 or surviving_high or any(a["severity"] in {"medium", "high"} for a in assessments):
+        elif (
+            composite_score < 8.0
+            or surviving_high
+            or any(a["severity"] in {"medium", "high"} for a in assessments)
+        ):
             verdict = "READY_WITH_REVISIONS"
         else:
             verdict = "READY"
@@ -1527,12 +1731,13 @@ class CollaborativeReviewTeam:
         for a in assessments:
             sc = float(a["score"])
             sev = str(a["severity"])
-            is_dissenting_warning = (
-                verdict in {"READY", "READY_WITH_REVISIONS"}
-                and (sev in {"critical", "high"} or sc <= composite_score - 1.5 or sc < 6.0)
+            is_dissenting_warning = verdict in {"READY", "READY_WITH_REVISIONS"} and (
+                sev in {"critical", "high"} or sc <= composite_score - 1.5 or sc < 6.0
             )
             is_optimistic_dissent = (
-                verdict in {"BLOCKED", "NEEDS_REDESIGN"} and sc >= composite_score + 2.0 and sc >= 7.5
+                verdict in {"BLOCKED", "NEEDS_REDESIGN"}
+                and sc >= composite_score + 2.0
+                and sc >= 7.5
             )
             if is_dissenting_warning or is_optimistic_dissent:
                 mr = MinorityReport(
@@ -1553,7 +1758,12 @@ class CollaborativeReviewTeam:
                 minority_reports.append(mr.to_dict())
 
         # Deduplicated, prioritized action plan
-        priority_order = {"critical": (0, "P0"), "high": (1, "P1"), "medium": (2, "P2"), "low": (3, "P3")}
+        priority_order = {
+            "critical": (0, "P0"),
+            "high": (1, "P1"),
+            "medium": (2, "P2"),
+            "low": (3, "P3"),
+        }
         raw_actions: list[tuple[int, float, dict[str, Any]]] = []
         seen_actions: set[str] = set()
         for a in assessments:

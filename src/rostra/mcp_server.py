@@ -113,7 +113,11 @@ MCP_TOOLS: tuple[dict[str, Any], ...] = (
                 "motion": {"type": "string"},
                 "options": {"type": "array"},
                 "weights": {"type": "object"},
-                "door_type": {"type": "string", "enum": ["two_way", "one_way"], "default": "two_way"},
+                "door_type": {
+                    "type": "string",
+                    "enum": ["two_way", "one_way"],
+                    "default": "two_way",
+                },
                 "semantics": {"type": "string", "default": "grounded"},
             },
             "required": ["motion", "options"],
@@ -172,7 +176,7 @@ MCP_TOOLS: tuple[dict[str, Any], ...] = (
                 },
                 "target_kind": {
                     "type": "string",
-                    "enum": ["auto", "tool", "topic", "goal", "any"],
+                    "enum": ["auto", "tool", "topic", "goal", "encyclopedic_article", "any"],
                     "default": "auto",
                 },
                 "disciplines": {"type": "array"},
@@ -328,7 +332,11 @@ def handle_jsonrpc_request(req: dict[str, Any]) -> dict[str, Any] | None:
         return {"jsonrpc": "2.0", "id": req_id, "result": {}}
     if method == "initialize":
         client_ver = str(params.get("protocolVersion", SUPPORTED_PROTOCOL_VERSIONS[0]))
-        chosen = client_ver if client_ver in SUPPORTED_PROTOCOL_VERSIONS else SUPPORTED_PROTOCOL_VERSIONS[0]
+        chosen = (
+            client_ver
+            if client_ver in SUPPORTED_PROTOCOL_VERSIONS
+            else SUPPORTED_PROTOCOL_VERSIONS[0]
+        )
         return {
             "jsonrpc": "2.0",
             "id": req_id,
@@ -407,7 +415,11 @@ def serve_mcp_stdio(stdin: IO[str] | None = None, stdout: IO[str] | None = None)
         try:
             req = json.loads(line)
         except json.JSONDecodeError:
-            err = {"jsonrpc": "2.0", "id": None, "error": {"code": -32700, "message": "Parse error"}}
+            err = {
+                "jsonrpc": "2.0",
+                "id": None,
+                "error": {"code": -32700, "message": "Parse error"},
+            }
             out_stream.write(json.dumps(err) + "\n")
             out_stream.flush()
             continue

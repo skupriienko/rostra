@@ -8,79 +8,233 @@ from typing import Any
 
 _STOPWORDS: frozenset[str] = frozenset(
     {
-        "the", "a", "an", "is", "are", "was", "were", "be", "been", "being",
-        "to", "of", "in", "for", "on", "with", "at", "by", "from", "as",
-        "that", "this", "these", "those", "it", "its", "and", "or", "but",
-        "if", "not", "no", "so", "we", "you", "they", "he", "she", "i",
-        "my", "our", "your", "their", "should", "would", "could", "can",
-        "will", "do", "does", "did", "have", "has", "had", "about", "into",
-        "than", "then", "what", "which", "who", "whom", "how", "why",
-        "when", "where", "all", "any", "more", "most", "such", "very", "just",
+        "the",
+        "a",
+        "an",
+        "is",
+        "are",
+        "was",
+        "were",
+        "be",
+        "been",
+        "being",
+        "to",
+        "of",
+        "in",
+        "for",
+        "on",
+        "with",
+        "at",
+        "by",
+        "from",
+        "as",
+        "that",
+        "this",
+        "these",
+        "those",
+        "it",
+        "its",
+        "and",
+        "or",
+        "but",
+        "if",
+        "not",
+        "no",
+        "so",
+        "we",
+        "you",
+        "they",
+        "he",
+        "she",
+        "i",
+        "my",
+        "our",
+        "your",
+        "their",
+        "should",
+        "would",
+        "could",
+        "can",
+        "will",
+        "do",
+        "does",
+        "did",
+        "have",
+        "has",
+        "had",
+        "about",
+        "into",
+        "than",
+        "then",
+        "what",
+        "which",
+        "who",
+        "whom",
+        "how",
+        "why",
+        "when",
+        "where",
+        "all",
+        "any",
+        "more",
+        "most",
+        "such",
+        "very",
+        "just",
     }
 )
 
 _AD_HOMINEM: tuple[str, ...] = (
-    "you are just", "you're just", "you are incompetent", "you're incompetent",
-    "stupid", "idiot", "moron", "liar", "corrupt", "hypocrite", "biased hack",
-    "clown", "pathetic", "ignorant", "shill", "you always lie", "typical of you",
-    "nobody trusts you", "look at who's talking", "ad hominem",
+    "you are just",
+    "you're just",
+    "you are incompetent",
+    "you're incompetent",
+    "stupid",
+    "idiot",
+    "moron",
+    "liar",
+    "corrupt",
+    "hypocrite",
+    "biased hack",
+    "clown",
+    "pathetic",
+    "ignorant",
+    "shill",
+    "you always lie",
+    "typical of you",
+    "nobody trusts you",
+    "look at who's talking",
+    "ad hominem",
 )
 
 _AUTHORITY_ALWAYS: tuple[str, ...] = (
-    "everyone knows", "trust me", "because i said so",
+    "everyone knows",
+    "trust me",
+    "because i said so",
 )
 
 _AUTHORITY_UNCITED: tuple[str, ...] = (
-    "experts say", "scientists say", "studies show", "famous professor",
-    "nobel laureate", "authorities agree", "leading scholars agree", "top experts agree",
+    "experts say",
+    "scientists say",
+    "studies show",
+    "famous professor",
+    "nobel laureate",
+    "authorities agree",
+    "leading scholars agree",
+    "top experts agree",
 )
 
 _FALSE_DICHOTOMY: tuple[str, ...] = (
-    "either we", "either you", "only two choices", "only two options",
-    "black or white", "with us or against us", "all or nothing",
-    "no middle ground", "there is no alternative", "you must choose between",
+    "either we",
+    "either you",
+    "only two choices",
+    "only two options",
+    "black or white",
+    "with us or against us",
+    "all or nothing",
+    "no middle ground",
+    "there is no alternative",
+    "you must choose between",
 )
 
 _DELAY_FALLACY: tuple[str, ...] = (
-    "not the right time", "wait until", "let's wait", "too premature",
-    "too early to act", "kicking the can", "delay any action",
-    "postpone indefinitely", "wait for more data", "now is not the time", "wait and see",
+    "not the right time",
+    "wait until",
+    "let's wait",
+    "too premature",
+    "too early to act",
+    "kicking the can",
+    "delay any action",
+    "postpone indefinitely",
+    "wait for more data",
+    "now is not the time",
+    "wait and see",
 )
 
 _SHIFTING_BURDEN: tuple[str, ...] = (
-    "prove me wrong", "prove that it isn't", "prove it doesn't",
-    "you haven't disproven", "you can't disprove", "burden is on you to disprove",
-    "until you prove otherwise", "unless you can prove",
+    "prove me wrong",
+    "prove that it isn't",
+    "prove it doesn't",
+    "you haven't disproven",
+    "you can't disprove",
+    "burden is on you to disprove",
+    "until you prove otherwise",
+    "unless you can prove",
 )
 
 _STRAWMAN: tuple[str, ...] = (
-    "so you're saying", "so you are saying", "so you want to",
-    "in other words you want", "what you really mean is", "you basically want",
+    "so you're saying",
+    "so you are saying",
+    "so you want to",
+    "in other words you want",
+    "what you really mean is",
+    "you basically want",
     "so according to you",
 )
 
 _SYCOPHANCY_MARKERS: tuple[str, ...] = (
-    "you are completely right", "you're completely right",
-    "you are totally right", "you're totally right",
-    "you make a great point", "brilliant point", "excellent point",
-    "i completely agree", "i totally agree", "i wholeheartedly agree",
-    "couldn't agree more", "spot on", "you nailed it", "i defer to you",
-    "as you brilliantly noted", "great observation", "100% agree", "you are right",
+    "you are completely right",
+    "you're completely right",
+    "you are totally right",
+    "you're totally right",
+    "you make a great point",
+    "brilliant point",
+    "excellent point",
+    "i completely agree",
+    "i totally agree",
+    "i wholeheartedly agree",
+    "couldn't agree more",
+    "spot on",
+    "you nailed it",
+    "i defer to you",
+    "as you brilliantly noted",
+    "great observation",
+    "100% agree",
+    "you are right",
 )
 
 _PIVOT_MARKERS: tuple[str, ...] = (
-    "however", "but", "yet", "although", "nevertheless", "counter", "disagree",
+    "however",
+    "but",
+    "yet",
+    "although",
+    "nevertheless",
+    "counter",
+    "disagree",
 )
 
 _HEDGES: tuple[str, ...] = (
-    "as a matter of fact", "at the end of the day", "with all due respect",
-    "to tell you the truth", "it is worth noting that", "it seems to me that",
-    "please note that", "needless to say", "if i may say",
-    "in my opinion", "in my view", "to be honest", "it seems that",
-    "it appears that", "i believe that", "i think that", "of course",
-    "you know", "kind of", "sort of", "i believe", "i think",
-    "honestly", "frankly", "actually", "basically", "essentially",
-    "literally", "clearly", "obviously", "well",
+    "as a matter of fact",
+    "at the end of the day",
+    "with all due respect",
+    "to tell you the truth",
+    "it is worth noting that",
+    "it seems to me that",
+    "please note that",
+    "needless to say",
+    "if i may say",
+    "in my opinion",
+    "in my view",
+    "to be honest",
+    "it seems that",
+    "it appears that",
+    "i believe that",
+    "i think that",
+    "of course",
+    "you know",
+    "kind of",
+    "sort of",
+    "i believe",
+    "i think",
+    "honestly",
+    "frankly",
+    "actually",
+    "basically",
+    "essentially",
+    "literally",
+    "clearly",
+    "obviously",
+    "well",
 )
 
 
@@ -187,7 +341,10 @@ def solve_dung(
     w_eff = [0.0] * len(norm_nodes)
     node_scores: dict[str, float] = {}
     for i, n in enumerate(norm_nodes):
-        raw = float(n["evidence_weight"]) * (1.0 + 0.15 * float(n["value_rank"])) + 0.2 * support_sums[i]
+        raw = (
+            float(n["evidence_weight"]) * (1.0 + 0.15 * float(n["value_rank"]))
+            + 0.2 * support_sums[i]
+        )
         clamped = _clamp(raw, 0.05, 2.5)
         w_eff[i] = clamped
         node_scores[n["id"]] = _round6(clamped)
@@ -422,12 +579,7 @@ def audit_turn(
             pozner_dodd_issues.append("compound_question")
 
     pozner_dodd_valid = len(pozner_dodd_issues) == 0
-    passed = (
-        len(fallacies) == 0
-        and not thesis_drift
-        and not sycophancy_flag
-        and pozner_dodd_valid
-    )
+    passed = len(fallacies) == 0 and not thesis_drift and not sycophancy_flag and pozner_dodd_valid
 
     return {
         "passed": passed,
