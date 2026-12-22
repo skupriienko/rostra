@@ -737,7 +737,7 @@ def test_catalog_author_provenance_and_english_normalization() -> None:
 
 def test_collaborative_review_team_media_kinds_disciplines_and_exports() -> None:
     """CollaborativeReviewTeam supports all media categories, target kinds, custom disciplines, and exports."""
-    assert rostra.__version__ == "1.2.1"
+    assert rostra.__version__ == "1.2.2"
     expected_exports = {
         "CollaborativeMediumProfile",
         "CollaborativeReviewTeam",

@@ -130,4 +130,4 @@ def test_zero_internal_or_proprietary_leaks() -> None:
 
 
 def test_rostra_version_1_2_0() -> None:
-    assert rostra.__version__ == "1.2.1"
+    assert rostra.__version__ == "1.2.2"

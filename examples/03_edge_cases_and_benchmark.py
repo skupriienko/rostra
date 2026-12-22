@@ -9,10 +9,10 @@ import rostra
 
 def main() -> None:
     empty_dung = rostra.solve_dung_raw([], [])
-    assert empty_dung["grounded_ids"] == []  # noqa: S101
+    assert empty_dung["grounded_ids"] == []
 
     cycle_dung = rostra.solve_dung_raw(["X", "Y"], [["X", "Y"], ["Y", "X"]])
-    assert cycle_dung["grounded_ids"] == []  # noqa: S101
+    assert cycle_dung["grounded_ids"] == []
     print("Symmetric cycle grounded (expected []):", cycle_dung["grounded_ids"])
 
     t0 = time.perf_counter()

@@ -27,7 +27,7 @@ def main() -> None:
         ["IPC_Safe", "IPC_Raw", "Latency_Claim"],
         [["IPC_Safe", "IPC_Raw"], ["IPC_Raw", "Latency_Claim"]],
     )
-    assert "IPC_Safe" in dung["grounded_ids"]  # noqa: S101
+    assert "IPC_Safe" in dung["grounded_ids"]
     print("Grounded arguments:", dung["grounded_ids"])
 
 
