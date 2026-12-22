@@ -433,6 +433,12 @@ def serve_mcp_stdio(stdin: IO[str] | None = None, stdout: IO[str] | None = None)
 
 
 def main() -> int:
+    if any(arg in {"-h", "--help"} for arg in sys.argv[1:]):
+        sys.stdout.write(
+            f"usage: {SERVER_NAME} [-h]\n\n"
+            f"{SERVER_NAME} ({SERVER_VERSION}) — stdio JSON-RPC 2.0 MCP server.\n"
+        )
+        return 0
     return serve_mcp_stdio()
 
 
