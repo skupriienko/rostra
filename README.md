@@ -6,6 +6,32 @@
 
 Multi-agent debates often collapse into sycophantic consensus, circular arguments, or unverified rulings. `rostra` eliminates ungrounded agent agreement with a deterministic Dung Abstract Argumentation Framework (AF) solver, a 164-entry (8-tradition) fallacy and communication-science catalog, four structured adversarial/collaborative arenas, an 11-command CLI, and a 9-tool Stdio JSON-RPC 2.0 MCP server backed by a `#![forbid(unsafe_code)]` Pure Safe Rust worker (`rostra-worker --worker`).
 
+## The Problem
+
+Unstructured multi-agent debate loops produce sycophantic agreement, circular attacks, and unverified conclusions without formal grounded semantics or fallacy strikes.
+
+```text
+  Motion + Opening Claims + Attacks
+        |
+        v  rostra (audit_turn + Dung AF solver)
+  164-Entry Fallacy/Comm Catalog --> Grounded Extension + Minority Shield
+        |
+        v
+  Verifiable Ruling Receipt (SHA-256)
+```
+
+## Competitive Comparison Matrix
+
+| Capability | `rostra` | `AutoGen` Debate | `CrewAI` | `LangGraph` |
+| :--- | :--- | :--- | :--- | :--- |
+| Runtime dependencies | `0` (pure stdlib) | Heavy (maintenance mode) | Heavy | Heavy |
+| Dung grounded AF solver | Built-in + Safe Rust | None | None | None |
+| 164-entry fallacy/comm catalog | Built-in (8 traditions) | None | None | None |
+| Minority dissent protection | Built-in | None | None | Custom |
+| Built-in Stdio MCP | 9 tools | Separate | Separate | Separate |
+
+See [Architecture](docs/ARCHITECTURE.md) and [Competitive Research](docs/COMPETITIVE_RESEARCH.md).
+
 ## Key Capabilities
 
 - **Dung Grounded Semantics Solver (`solve_dung_raw`):** Evidence-weighted, support-augmented Dung AF solver with reinstatement tracking, minority-shield protection, and disagreement-collapse detection.
